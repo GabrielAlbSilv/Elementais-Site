@@ -4,8 +4,9 @@ Site estático (HTML, CSS e JavaScript puros, sem instalar nada) para apresentar
 para **Windows** e **Android**. Feito para o **GitHub Pages**.
 
 - Publicar: veja **[GUIA_GITHUB_PAGES.md](GUIA_GITHUB_PAGES.md)**.
-- Arquivos do jogo: pasta **[downloads/](downloads/LEIA-ME.md)**.
-- Versão, data, links e trailer: **`assets/js/config.js`**.
+- Jogos para baixar: **Releases** do GitHub. O site mostra sozinho a release mais recente (versão, data,
+  tamanho). Para conferir um envio, abra o site com **`?status`** no fim do endereço (guia, passo 6).
+- Repositório das Releases, nomes dos arquivos, reserva e trailer: **`assets/js/config.js`**.
 - Textos em inglês: `assets/js/i18n.js` (o português está no `index.html`).
 
 As imagens em `assets/img/` saem da arte do próprio jogo (sprites, fundos das áreas, cartões, retratos e

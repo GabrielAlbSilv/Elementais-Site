@@ -71,43 +71,46 @@ Depois acesse `http://localhost:8000` no navegador. Para parar, aperte `Ctrl+C`.
 
 O progresso da publicação aparece na aba **Actions** (um círculo amarelo = publicando, ✔ verde = no ar).
 
-## 5. Colocar os jogos para download
+## 5. Colocar os jogos para download (GitHub Releases)
+
+Os jogos ficam nas **Releases** do repositório (aceitam até 2 GB por arquivo). O site lê sozinho a release mais
+recente: versão, data, tamanho e link de cada arquivo. Não precisa editar nada no site.
 
 1. Gere os builds no Unity:
    - **Windows:** *File › Build Settings › Windows* › Build. Compacte **a pasta inteira** do build em
      `Elementais-Erddran-Windows.zip`.
    - **Android:** *File › Build Settings › Android* › Build → renomeie para `Elementais-Erddran.apk`.
-2. Coloque os dois arquivos na pasta `downloads/` do repositório (pelo navegador: entre na pasta
-   `downloads` no GitHub › **Add file › Upload files**; pelo GitHub Desktop: copie e faça Commit + Push).
-3. O site percebe sozinho: os botões trocam de "EM BREVE" para "BAIXAR" e mostram o tamanho.
+2. No repositório, clique em **Releases** (coluna da direita) › **Draft a new release**.
+3. Em **Choose a tag**, digite a versão (ex.: `v0.3`) e clique em **Create new tag**. Título: "Elementais v0.3".
+4. Arraste o `.zip` e o `.apk` para **Attach binaries**. **Espere as barras de envio terminarem** e só então
+   clique em **Publish release**.
 
-## 6. Lançar uma versão nova
+O nome da tag vira a versão do site (`v0.3` → "Versão 0.3"). Os arquivos são reconhecidos pelo nome: o do Windows
+precisa ter "windows" e terminar em `.zip`; o do Android terminar em `.apk` (padrões em `assets/js/config.js`).
+Se uma release sair só com um dos arquivos, o botão da outra plataforma continua oferecendo a versão anterior
+e avisa isso embaixo do botão.
 
-1. Troque os arquivos em `downloads/` (mesmos nomes).
-2. Edite `assets/js/config.js` (dá para editar direto no GitHub: abra o arquivo › ícone de lápis):
-   ```js
-   versao: "0.2",
-   data: "2027-01-15",
-   ```
-3. **Commit changes**. Em 1 a 3 minutos o site atualiza (se não aparecer, recarregue com `Ctrl+F5`).
+## 6. Conferir se a versão nova subiu certo
 
-## 7. Builds maiores que 100 MB (GitHub Releases)
+Abra o site com **`?status`** no fim do endereço, por exemplo
+`https://SEU-USUARIO.github.io/Elementais-Site/?status`, e role até **Baixar**. Aparece o painel
+**Conferência da release**:
 
-O GitHub não aceita arquivos acima de 100 MB dentro do repositório. Nesse caso:
+- ✓ / ✗ para cada arquivo: se está na release mais recente e se o envio terminou (um envio interrompido
+  aparece como incompleto);
+- tamanho comparado com a versão anterior (diferença grande = talvez seja o build errado) e aviso se o arquivo
+  for idêntico ao da versão anterior;
+- a versão que o site está mostrando para os visitantes;
+- **arraste o `.zip`/`.apk` do seu PC** na área tracejada: o navegador calcula o SHA-256 e compara com o do
+  GitHub. "✓ igual ao arquivo do PC" = o que subiu é exatamente o seu arquivo. Se for o de uma versão antiga,
+  o painel diz qual. Nada é enviado: a conta é feita no próprio navegador.
 
-1. No repositório, clique em **Releases** (coluna da direita) › **Create a new release**.
-2. Em **Choose a tag**, digite `v0.1` e clique em **Create new tag**. Dê um título (ex.: "Elementais v0.1").
-3. Arraste o `.zip` e o `.apk` para a área **Attach binaries** (aceita até 2 GB por arquivo). **Publish release**.
-4. Clique com o botão direito no arquivo publicado › **Copiar endereço do link**.
-5. Cole no `config.js`, no campo `link` da plataforma, e preencha o `tamanho`:
-   ```js
-   windows: {
-     arquivo: "downloads/Elementais-Erddran-Windows.zip",
-     link: "https://github.com/SEU-USUARIO/elementais/releases/download/v0.1/Elementais-Erddran-Windows.zip",
-     tamanho: "180 MB",
-     ...
-   ```
-   Com `link` preenchido, o botão usa o Release e ignora a pasta `downloads/`.
+O site guarda a consulta por 5 minutos; no painel, **Consultar de novo** busca na hora.
+
+## 7. Sem internet / sem Releases (reserva)
+
+Se o GitHub não responder, o site usa o `assets/js/config.js`: `versao` e `data`, o `link` de cada plataforma
+(se preenchido) ou o arquivo na pasta `downloads/` (até 100 MB, que é o limite do GitHub dentro do repositório).
 
 ## 8. Extras (opcional)
 

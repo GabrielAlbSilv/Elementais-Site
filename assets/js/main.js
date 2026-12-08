@@ -26,11 +26,6 @@
       var d = CFG.downloads && CFG.downloads[el.getAttribute("data-req")];
       if (d && d.requisitos) el.textContent = d.requisitos[lang] || d.requisitos.pt;
     });
-    if (CFG.data) {
-      var p = CFG.data.split("-");
-      var dt = new Date(+p[0], +p[1] - 1, +p[2]);
-      $("#dl-date").textContent = dt.toLocaleDateString(T("date.locale"), { day: "numeric", month: "long", year: "numeric" });
-    }
     refreshDownloads();
     galRefresh();
     try { localStorage.setItem("elementais.lang", lang); } catch (e) {}
@@ -38,9 +33,6 @@
   $("#lang").addEventListener("click", function () { setLang(lang === "pt" ? "en" : "pt"); });
 
   /* ------------------------------------------------------------ versao, ano, links */
-  var v = CFG.versao || "0.1";
-  $("#hero-version").textContent = "v" + v;
-  $("#dl-version").textContent = v;
   $("#year").textContent = new Date().getFullYear();
   if (CFG.github) { var gh = $("#github-link"); gh.href = CFG.github; gh.hidden = false; gh.target = "_blank"; gh.rel = "noopener"; }
   if (CFG.trailer) {
@@ -55,23 +47,46 @@
   }
 
   /* ------------------------------------------------------------ downloads */
-  var dlState = {};   // plataforma -> { ok, href, size }
+  // Fonte principal: a release mais recente do GitHub (CFG.releases.repo), lida pela API publica. Cada plataforma
+  // procura o arquivo pelo nome (downloads.<plataforma>.padrao); se a ultima release nao tiver o arquivo daquela
+  // plataforma, oferece a release anterior que tiver. Sem rede/API: volta para versao/data/link/arquivo do config.js.
+  var dlState = {};   // plataforma -> { ok, href, size, ver, date, older }
+  var REL = null;     // { ver, date, latest (objeto da API), list }
   function fmtSize(b) {
     if (!b) return "";
     var mb = b / 1048576;
-    return mb >= 1 ? (mb >= 100 ? Math.round(mb) : mb.toFixed(1)) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+    var n = function (x, d) { return x.toLocaleString(T("date.locale"), { maximumFractionDigits: d }); };
+    return mb >= 1 ? n(mb, mb >= 100 ? 0 : 1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  }
+  function fmtDate(d, time) {
+    if (!d || isNaN(d)) return "";
+    var o = { day: "numeric", month: "long", year: "numeric" };
+    if (time) { o.hour = "2-digit"; o.minute = "2-digit"; }
+    return d.toLocaleString(T("date.locale"), o);
+  }
+  function verOf(tag) { return String(tag || "").replace(/^v/i, ""); }
+  function fill(k, map) { return T(k).replace(/\{(\w+)\}/g, function (m, n) { return map[n] != null ? map[n] : m; }); }
+  function cfgDate() {
+    if (!CFG.data) return null;
+    var p = CFG.data.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]);
   }
   function refreshDownloads() {
+    var ver = REL ? REL.ver : (CFG.versao || "0.1"), date = REL ? REL.date : cfgDate();
+    $("#hero-version").textContent = "v" + ver;
+    $("#dl-version").textContent = ver;
+    $("#dl-date").textContent = fmtDate(date);
     $$("[data-dl]").forEach(function (a) {
-      var s = dlState[a.getAttribute("data-dl")];
-      var label = $("[data-i18n]", a), size = $(".dl-size", a);
+      var k = a.getAttribute("data-dl"), s = dlState[k];
+      var label = $("[data-i18n]", a), size = $(".dl-size", a), info = $('[data-info="' + k + '"]');
       if (s && s.ok) {
         a.classList.remove("is-off");
         a.href = s.href;
         a.removeAttribute("aria-disabled");
         if (!/^https?:/i.test(s.href)) a.setAttribute("download", ""); else a.removeAttribute("download");
         label.textContent = T("dl.get");
-        size.textContent = s.size ? "· " + s.size : "";
+        var sz = typeof s.size === "number" ? fmtSize(s.size) : s.size;   // bytes (Release) ou texto do config.js
+        size.textContent = sz ? "· " + sz : "";
       } else {
         a.classList.add("is-off");
         a.removeAttribute("href");
@@ -79,9 +94,16 @@
         label.textContent = T("dl.soon");
         size.textContent = "";
       }
+      if (!info) return;
+      info.classList.toggle("is-old", !!(s && s.older));
+      if (s && s.ok && s.ver) {
+        info.textContent = s.older ? fill("dl.info.old", { v: s.ver, n: ver })
+                                   : fill("dl.info.ok", { v: s.ver, d: fmtDate(s.date) });
+      } else info.textContent = REL ? fill("dl.info.none", { n: ver }) : "";
     });
+    relcheckRender();
   }
-  function checkDownloads() {
+  function checkDownloads() {   // reserva: arquivos na pasta downloads/ ou link fixo no config.js
     var dls = CFG.downloads || {};
     Object.keys(dls).forEach(function (k) {
       var d = dls[k];
@@ -91,9 +113,147 @@
       fetch(d.arquivo, { method: "HEAD", cache: "no-store" }).then(function (r) {
         if (!r.ok) return;
         var len = +r.headers.get("content-length");
-        dlState[k] = { ok: true, href: d.arquivo, size: d.tamanho || fmtSize(len) };
+        dlState[k] = { ok: true, href: d.arquivo, size: d.tamanho || len };
         refreshDownloads();
       }).catch(function () {});
+    });
+  }
+  function patternOf(k) {
+    try { return new RegExp(((CFG.downloads || {})[k] || {}).padrao || "$^", "i"); } catch (e) { return /$^/; }
+  }
+  // arquivo da plataforma numa release: nome bate com o padrao, upload completo e com tamanho
+  function assetFor(rel, k) {
+    var re = patternOf(k);
+    for (var i = 0; i < (rel.assets || []).length; i++) {
+      var a = rel.assets[i];
+      if (re.test(a.name) && a.state === "uploaded" && a.size > 0) return a;
+    }
+    return null;
+  }
+  function loadReleases(force) {
+    var repo = CFG.releases && CFG.releases.repo;
+    if (!repo || !window.fetch) return Promise.reject(new Error("releases.repo vazio no config.js"));
+    var key = "elementais.releases", hit = null;
+    // guarda a resposta por 5 minutos (a API publica aceita 60 consultas por hora por visitante)
+    try { hit = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
+    if (!force && hit && hit.repo === repo && Date.now() - hit.t < 300000) return Promise.resolve(hit.list);
+    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
+      headers: { Accept: "application/vnd.github+json" }, cache: "no-store"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("GitHub respondeu " + r.status + (r.status === 403 ? " (limite de consultas; tente em alguns minutos)" : ""));
+      return r.json();
+    }).then(function (list) {
+      try { sessionStorage.setItem(key, JSON.stringify({ repo: repo, t: Date.now(), list: list })); } catch (e) {}
+      return list;
+    });
+  }
+  function applyReleases(list) {
+    var rels = (list || []).filter(function (r) { return !r.draft && !r.prerelease; });
+    if (!rels.length) throw new Error("nenhuma release publicada");
+    var latest = rels[0];
+    REL = { ver: verOf(latest.tag_name), date: new Date(latest.published_at), latest: latest, list: rels };
+    Object.keys(CFG.downloads || {}).forEach(function (k) {
+      dlState[k] = { ok: false };
+      for (var i = 0; i < rels.length; i++) {
+        var a = assetFor(rels[i], k);
+        if (a) {
+          dlState[k] = { ok: true, href: a.browser_download_url, size: a.size, ver: verOf(rels[i].tag_name),
+                         date: new Date(rels[i].published_at), older: i > 0 };
+          break;
+        }
+      }
+    });
+    refreshDownloads();
+  }
+  function startDownloads(force) {
+    return loadReleases(force).then(applyReleases).catch(function (e) {
+      REL = null;
+      if (relcheck) relcheck.error = (e && e.message) || "sem resposta";
+      checkDownloads();
+      refreshDownloads();
+    });
+  }
+
+  /* ------------------------------------------------------------ conferencia da release (?status) */
+  // Painel para o autor conferir uma versao nova: abra o site com ?status no fim do endereco. So em portugues.
+  var relcheck = /[?&]status\b/.test(location.search) ? { hashes: {} } : null;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function relcheckRender() {
+    var box = $("#relcheck");
+    if (!relcheck || !box) return;
+    box.hidden = false;
+    if (!REL) {
+      box.innerHTML = "<h3>Conferência da release</h3><p class=\"rc-bad\">" + (relcheck.error
+        ? "✗ Não consegui ler as Releases do GitHub (" + esc(relcheck.error) + "). Confira a internet e o campo <code>releases.repo</code> do config.js."
+        : "Consultando o GitHub...") + "</p>";
+      return;
+    }
+    var L = REL.latest, prev = REL.list[1], rows = [], checks = [];
+    function ok(c, txt, warn) {
+      checks.push('<li class="' + (c ? "rc-ok" : warn ? "rc-warn" : "rc-bad") + '">' + (c ? "✓ " : warn ? "! " : "✗ ") + txt + "</li>");
+    }
+    ok(true, "Release mais recente: <b>" + esc(L.tag_name) + "</b> (" + esc(L.name || "sem título") + "), publicada em " +
+       esc(fmtDate(new Date(L.published_at), true)));
+    Object.keys(CFG.downloads || {}).forEach(function (k) {
+      var a = assetFor(L, k), re = patternOf(k), any = null;
+      (L.assets || []).forEach(function (x) { if (re.test(x.name)) any = x; });
+      var nome = k === "windows" ? "Windows" : k === "android" ? "Android" : k;
+      if (a) {
+        ok(true, nome + ": <b>" + esc(a.name) + "</b> enviado por completo (" + fmtSize(a.size) + ")");
+        var pa = prev && assetFor(prev, k);
+        if (pa) {
+          var r = a.size / pa.size, normal = r > 0.6 && r < 1.6;
+          ok(normal, nome + ": tamanho " + (r >= 1 ? "+" : "") + Math.round((r - 1) * 100) + "% em relação à " + esc(prev.tag_name) +
+             (normal ? "" : " — diferença grande, confira se é o build certo"), true);
+          if (a.digest && a.digest === pa.digest) ok(false, nome + ": o arquivo é IDÊNTICO ao da " + esc(prev.tag_name) + " — subiu o build antigo?");
+        }
+      } else if (any) ok(false, nome + ": <b>" + esc(any.name) + "</b> está incompleto (estado: " + esc(any.state) + ") — envie de novo");
+      else ok(false, nome + ": nenhum arquivo nesta release com o nome esperado (padrão <code>" + esc(CFG.downloads[k].padrao) + "</code>)");
+    });
+    if (prev) ok(verOf(L.tag_name) !== verOf(prev.tag_name), "Versão anterior: " + esc(prev.tag_name));
+    ok(true, "O site está mostrando a versão <b>" + esc(REL.ver) + "</b>");
+    (L.assets || []).forEach(function (a) {
+      var h = relcheck.hashes[a.name], hs = "";
+      if (h) hs = h === "..." ? " · calculando..."
+        : (a.digest === "sha256:" + h ? ' <span class="rc-ok">✓ igual ao arquivo do PC</span>' : ' <span class="rc-bad">✗ diferente do arquivo do PC' + oldMatch(h) + "</span>");
+      rows.push("<tr><td>" + esc(a.name) + "</td><td>" + fmtSize(a.size) + "<small>" + a.size.toLocaleString("pt-BR") + " bytes</small></td><td>" +
+        esc(a.state) + "</td><td>" + esc(fmtDate(new Date(a.updated_at), true)) + "</td><td><code>" +
+        esc((a.digest || "—").replace("sha256:", "").slice(0, 12)) + "</code>" + hs + "</td><td>" + a.download_count + "</td></tr>");
+    });
+    box.innerHTML = "<h3>Conferência da release</h3><ul class=\"rc-list\">" + checks.join("") + "</ul>" +
+      "<div class=\"rc-table\"><table><thead><tr><th>Arquivo</th><th>Tamanho</th><th>Estado</th><th>Enviado em</th><th>SHA-256</th><th>Baixados</th></tr></thead><tbody>" +
+      rows.join("") + "</tbody></table></div>" +
+      "<label class=\"rc-drop\" id=\"rc-drop\"><input type=\"file\" multiple hidden>Arraste aqui o .zip / .apk do seu PC (ou clique) para conferir se é " +
+      "exatamente o arquivo que subiu. Nada é enviado: a conta é feita no próprio navegador.</label>" +
+      "<p class=\"rc-foot\"><button type=\"button\" class=\"btn btn--ghost\" id=\"rc-reload\">Consultar de novo</button>" +
+      "<a href=\"https://github.com/" + esc(CFG.releases.repo) + "/releases\" target=\"_blank\" rel=\"noopener\">Abrir as Releases</a></p>";
+    var drop = $("#rc-drop"), input = $("input", drop);
+    function take(files) { Array.prototype.forEach.call(files, hashFile); }
+    input.addEventListener("change", function () { take(input.files); });
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("is-over"); });
+    drop.addEventListener("drop", function (e) { e.preventDefault(); drop.classList.remove("is-over"); take(e.dataTransfer.files); });
+    $("#rc-reload").addEventListener("click", function () {
+      try { sessionStorage.removeItem("elementais.releases"); } catch (e) {}
+      startDownloads(true);
+    });
+  }
+  // o arquivo do PC e de uma release antiga? (ajuda a perceber que subiu/separou o build errado)
+  function oldMatch(h) {
+    for (var i = 1; i < REL.list.length; i++)
+      for (var j = 0; j < (REL.list[i].assets || []).length; j++)
+        if (REL.list[i].assets[j].digest === "sha256:" + h) return " (o do PC é o da " + esc(REL.list[i].tag_name) + ")";
+    return "";
+  }
+  function hashFile(f) {
+    if (!window.crypto || !crypto.subtle) { alert("Este navegador não calcula SHA-256 aqui (precisa de https)."); return; }
+    var L = REL && REL.latest, match = L && (L.assets || []).filter(function (a) { return a.name === f.name; })[0];
+    if (!match) { alert("“" + f.name + "” não tem o mesmo nome de nenhum arquivo da " + (L ? L.tag_name : "release") + "."); return; }
+    relcheck.hashes[f.name] = "...";
+    relcheckRender();
+    f.arrayBuffer().then(function (buf) { return crypto.subtle.digest("SHA-256", buf); }).then(function (d) {
+      relcheck.hashes[f.name] = Array.prototype.map.call(new Uint8Array(d), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      relcheckRender();
     });
   }
 
@@ -342,6 +502,6 @@
   var saved = null;
   try { saved = localStorage.getItem("elementais.lang"); } catch (e) {}
   var nl = (navigator.language || "pt").toLowerCase();
-  checkDownloads();
+  startDownloads();
   setLang(saved || (nl.indexOf("pt") === 0 ? "pt" : "en"));
 })();

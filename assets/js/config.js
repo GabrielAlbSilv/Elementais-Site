@@ -1,5 +1,15 @@
 /* =====================================================================
-   CONFIGURACAO DO SITE — edite so este arquivo a cada versao nova.
+   CONFIGURACAO DO SITE
+   ---------------------------------------------------------------------
+   VERSOES NOVAS: publique uma Release no GitHub (repositorio abaixo) com
+   o .zip e o .apk anexados. O site le sozinho a release mais recente:
+   versao (nome da tag, ex.: v0.3), data, tamanho e link de cada arquivo.
+   Nao precisa mexer neste arquivo a cada versao.
+   Para conferir se subiu certo: abra o site com ?status no fim do
+   endereco (ex.: .../Elementais-Site/?status).
+
+   Se o GitHub nao responder, o site usa a reserva abaixo: versao/data,
+   "link" ou o arquivo na pasta downloads/.
    ---------------------------------------------------------------------
    Downloads: coloque os arquivos na pasta  downloads/  com os nomes de
    "arquivo" abaixo (ou mude os nomes aqui). O site confere sozinho se o
@@ -8,20 +18,27 @@
    o link em "link" (ele ganha do "arquivo").
    ===================================================================== */
 window.ELEMENTAIS = {
+  releases: {
+    repo: "GabrielAlbSilv/Elementais-Site"   // <usuario>/<repositorio> das Releases; vazio = nao consulta o GitHub
+  },
+
+  // reserva (so quando o GitHub nao responde)
   versao: "0.1",
   data: "2026-12-07",                 // AAAA-MM-DD da versao publicada
 
   downloads: {
     windows: {
+      padrao: "windows.*\\.zip$",     // nome do arquivo na Release (expressao regular, sem diferenciar maiusculas)
       arquivo: "downloads/Elementais-Erddran-Windows.zip",
-      link: "https://github.com/GabrielAlbSilv/Elementais-Site/releases/download/v0.2/Elementais-Erddran-Windows.zip",                       // ex.: https://github.com/<usuario>/<repo>/releases/download/v0.1/Elementais-Windows.zip
-      tamanho: "43.4 MB",                    // ex.: "85 MB" (vazio = o site tenta descobrir sozinho)
+      link: "",                       // ex.: https://github.com/<usuario>/<repo>/releases/download/v0.1/Elementais-Windows.zip
+      tamanho: "",                    // ex.: "85 MB" (vazio = o site tenta descobrir sozinho)
       requisitos: { pt: "Windows 10 / 11 (64 bits)", en: "Windows 10 / 11 (64-bit)" }
     },
     android: {
+      padrao: "\\.apk$",
       arquivo: "downloads/Elementais-Erddran.apk",
-      link: "https://github.com/GabrielAlbSilv/Elementais-Site/releases/download/v0.2/Elementais-Erddran.apk",
-      tamanho: "41.5 MB",
+      link: "",
+      tamanho: "",
       requisitos: { pt: "APK · Android", en: "APK · Android" }
     }
   },
