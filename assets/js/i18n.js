@@ -7,6 +7,8 @@ window.I18N = {
   pt: {
     "dl.soon": "Em breve",
     "dl.get": "Baixar",
+    "gal.play": "Reproduzir",
+    "gal.where": "Fortaleza Delta",
     "lang.other": "EN",
     "date.locale": "pt-BR"
   },
@@ -85,6 +87,19 @@ window.I18N = {
 
     "gal.kicker": "In-game images",
     "gal.title": "Gallery",
+    "gal.pause": "Pause",
+    "gal.play": "Play",
+    "gal.where": "Delta Fortress",
+    "gal.cripta.a": "Crypt", "gal.cripta.t": "Crypt of the Fallen", "gal.cripta.d": "The Dead Knight, warden of the Crypt, waits among bones and souls of cyan light.",
+    "gal.salao.a": "Safe Room", "gal.salao.t": "Hall of Convergence", "gal.salao.d": "The council table, the point's three swords and the knight's painting: the burning heart of the fortress.",
+    "gal.galeria.a": "Trap Gallery", "gal.galeria.t": "Gallery of Traps", "gal.galeria.d": "Spikes on the floor, platforms hanging from chains and ghouls lurking in the rust.",
+    "gal.biblioteca.a": "Library", "gal.biblioteca.t": "Ruined Library", "gal.biblioteca.d": "Skeletons watch over the high shelves. The only way up is by the hanging planks.",
+    "gal.engrenagens.a": "Gear House", "gal.engrenagens.t": "House of Gears", "gal.engrenagens.d": "Brass, oil and amber furnaces. The mechanisms still turn — and so do the dead.",
+    "gal.ossuario.a": "Ossuary", "gal.ossuario.t": "Ossuary", "gal.ossuario.d": "Walls of skulls and bones in the faint light of candles.",
+    "gal.celas.a": "Cells", "gal.celas.t": "Dungeon Cells", "gal.celas.d": "Where it all begins: cold stone, rats and the first sword.",
+    "gal.arquivo.a": "Library", "gal.arquivo.t": "Forbidden Archive", "gal.arquivo.d": "Books no one should read, kept by those who no longer read anything.",
+    "gal.quartel.a": "Barracks", "gal.quartel.t": "Guards' Barracks", "gal.quartel.d": "Set tables, barrels and the armory — still watched by the guard that never left.",
+    "gal.poco.a": "Well", "gal.poco.t": "The Well of Chains", "gal.poco.d": "Moss, slime and a long descent through chains and planks.",
 
     "dl.kicker": "Test build",
     "dl.title": "Download and play",

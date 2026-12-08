@@ -198,20 +198,63 @@
 
 <!-- ================================================================ GALERIA -->
 <section class="gallery" id="galeria">
-  <div class="wrap">
-    <p class="kicker reveal" data-i18n="gal.kicker">Imagens do jogo</p>
-    <h2 class="display reveal" data-i18n="gal.title">Galeria</h2>
+  <div class="wrap gallery__head">
+    <div>
+      <p class="kicker reveal" data-i18n="gal.kicker">Imagens do jogo</p>
+      <h2 class="display reveal" data-i18n="gal.title">Galeria</h2>
+    </div>
+    <p class="gallery__count reveal" aria-hidden="true"><span id="g-cur">01</span><span class="gallery__sep">/</span><span id="g-total">10</span></p>
   </div>
-  <div class="shots wrap" id="shots">
-    <button type="button" class="shot shot--big" data-full="assets/img/prints/cripta.png"><img src="assets/img/prints/cripta.png" alt="" class="px" loading="lazy"><span data-i18n="area.cripta">Cripta</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/salao.png"><img src="assets/img/prints/salao_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.convergencia">Sala Segura</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/biblioteca.png"><img src="assets/img/prints/biblioteca_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.biblioteca">Biblioteca</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/engrenagens.png"><img src="assets/img/prints/engrenagens_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.engrenagens">Casa das Engrenagens</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/ossuario.png"><img src="assets/img/prints/ossuario_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.ossuario">Ossuário</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/celas.png"><img src="assets/img/prints/celas_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.celas">Celas</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/quartel.png"><img src="assets/img/prints/quartel_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.quartel">Quartel</span></button>
-    <button type="button" class="shot" data-full="assets/img/prints/poco.png"><img src="assets/img/prints/poco_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.poco">Poço</span></button>
+
+  <!-- imagem em destaque: troca sozinha (pausa ao passar o mouse/tocar), setas, arrastar e tela cheia -->
+  <div class="stage wrap reveal" id="stage" aria-roledescription="carrossel" aria-label="Galeria">
+    <div class="stage__frame">
+      <img class="px stage__img is-on" alt="" src="assets/img/prints/cripta.png">
+      <img class="px stage__img" alt="" aria-hidden="true">
+      <button type="button" class="stage__nav prev" aria-label="Anterior">‹</button>
+      <button type="button" class="stage__nav next" aria-label="Próximo">›</button>
+      <button type="button" class="stage__zoom" aria-label="Tela cheia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4Zm11-5h5v5h-2V6h-3V4ZM6 15v3h3v2H4v-5h2Zm12 0h2v5h-5v-2h3v-3Z"/></svg>
+      </button>
+      <div class="stage__bar" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="stage__info" aria-live="polite">
+      <p class="kicker" id="g-area"></p>
+      <h3 class="stage__title" id="g-title"></h3>
+      <p class="stage__desc" id="g-desc"></p>
+      <button type="button" class="stage__play" id="g-play" aria-pressed="true">
+        <span class="i-pause" aria-hidden="true"></span><span data-i18n="gal.pause">Pausar</span>
+      </button>
+    </div>
   </div>
+
+  <!-- miniaturas: a ordem aqui e a ordem da galeria. data-key = textos em gal.<key>.* (pt aqui, en no i18n.js) -->
+  <div class="thumbs" id="thumbs" role="tablist" aria-label="Imagens">
+    <button type="button" class="thumb" role="tab" data-key="cripta" data-full="assets/img/prints/cripta.png"><img src="assets/img/prints/cripta_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="salao" data-full="assets/img/prints/salao.png"><img src="assets/img/prints/salao_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="galeria" data-full="assets/img/prints/galeria.png"><img src="assets/img/prints/galeria_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="biblioteca" data-full="assets/img/prints/biblioteca.png"><img src="assets/img/prints/biblioteca_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="engrenagens" data-full="assets/img/prints/engrenagens.png"><img src="assets/img/prints/engrenagens_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="ossuario" data-full="assets/img/prints/ossuario.png"><img src="assets/img/prints/ossuario_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="celas" data-full="assets/img/prints/celas.png"><img src="assets/img/prints/celas_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="arquivo" data-full="assets/img/prints/arquivo.png"><img src="assets/img/prints/arquivo_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="quartel" data-full="assets/img/prints/quartel.png"><img src="assets/img/prints/quartel_mini.png" alt="" class="px" loading="lazy"></button>
+    <button type="button" class="thumb" role="tab" data-key="poco" data-full="assets/img/prints/poco.png"><img src="assets/img/prints/poco_mini.png" alt="" class="px" loading="lazy"></button>
+  </div>
+  <!-- textos de cada imagem (portugues); o ingles fica no i18n.js -->
+  <div hidden>
+    <span data-i18n="gal.cripta.a">Cripta</span><span data-i18n="gal.cripta.t">Cripta dos Caídos</span><span data-i18n="gal.cripta.d">O Cavaleiro Morto, guardião da Cripta, espera entre ossos e almas de luz ciano.</span>
+    <span data-i18n="gal.salao.a">Sala Segura</span><span data-i18n="gal.salao.t">Salão da Convergência</span><span data-i18n="gal.salao.d">A mesa do conselho, as três espadas do ponto e o quadro do cavaleiro: o coração aceso da fortaleza.</span>
+    <span data-i18n="gal.galeria.a">Galeria das Armadilhas</span><span data-i18n="gal.galeria.t">Galeria das Armadilhas</span><span data-i18n="gal.galeria.d">Espinhos no chão, plataformas presas por correntes e carniçais à espreita na ferrugem.</span>
+    <span data-i18n="gal.biblioteca.a">Biblioteca</span><span data-i18n="gal.biblioteca.t">Biblioteca Arruinada</span><span data-i18n="gal.biblioteca.d">Esqueletos vigiam as estantes do alto. Para subir, só pelas tábuas penduradas.</span>
+    <span data-i18n="gal.engrenagens.a">Casa das Engrenagens</span><span data-i18n="gal.engrenagens.t">Casa das Engrenagens</span><span data-i18n="gal.engrenagens.d">Latão, óleo e fornalhas âmbar. Os mecanismos ainda giram — e os mortos também.</span>
+    <span data-i18n="gal.ossuario.a">Ossuário</span><span data-i18n="gal.ossuario.t">Ossuário</span><span data-i18n="gal.ossuario.d">Paredes de crânios e fêmures, à luz fraca das velas.</span>
+    <span data-i18n="gal.celas.a">Celas</span><span data-i18n="gal.celas.t">Celas do Calabouço</span><span data-i18n="gal.celas.d">Onde tudo começa: pedra fria, ratos e a primeira espada.</span>
+    <span data-i18n="gal.arquivo.a">Biblioteca</span><span data-i18n="gal.arquivo.t">Arquivo Proibido</span><span data-i18n="gal.arquivo.d">Livros que ninguém deveria ler, guardados por quem já não lê mais nada.</span>
+    <span data-i18n="gal.quartel.a">Quartel</span><span data-i18n="gal.quartel.t">Quartel dos Guardas</span><span data-i18n="gal.quartel.d">Mesas postas, barris e o arsenal — ainda vigiados pela guarda que nunca saiu.</span>
+    <span data-i18n="gal.poco.a">Poço</span><span data-i18n="gal.poco.t">O Poço das Correntes</span><span data-i18n="gal.poco.d">Musgo, limo e uma longa descida por correntes e tábuas.</span>
+  </div>
+
   <div class="trailer wrap" id="trailer" hidden>
     <div class="trailer__frame"></div>
   </div>

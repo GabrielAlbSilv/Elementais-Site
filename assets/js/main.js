@@ -32,6 +32,7 @@
       $("#dl-date").textContent = dt.toLocaleDateString(T("date.locale"), { day: "numeric", month: "long", year: "numeric" });
     }
     refreshDownloads();
+    galRefresh();
     try { localStorage.setItem("elementais.lang", lang); } catch (e) {}
   }
   $("#lang").addEventListener("click", function () { setLang(lang === "pt" ? "en" : "pt"); });
@@ -164,32 +165,133 @@
     });
   });
 
-  /* ------------------------------------------------------------ visualizador de imagens */
-  var lb = $("#lightbox"), lbImg = $("img", lb), shots = $$("#shots .shot"), cur = 0;
-  function show(i) {
-    cur = (i + shots.length) % shots.length;
-    lbImg.src = shots[cur].getAttribute("data-full");
-    lbImg.alt = $("span", shots[cur]).textContent;
+  /* ------------------------------------------------------------ galeria: palco + miniaturas */
+  var thumbs = $$("#thumbs .thumb"), strip = $("#thumbs"), stage = $("#stage");
+  var layers = $$(".stage__img", stage), info = $(".stage__info", stage), bar = $(".stage__bar span", stage);
+  var playBtn = $("#g-play"), cur = 0, swapT = 0;
+  var DUR = 6500, elapsed = 0, lastT = 0, userPaused = reduce, hover = false, visible = false, lbOpen = false;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function key(i) { return thumbs[i].getAttribute("data-key"); }
+  function setInfo(i) {
+    var k = key(i);
+    var area = T("gal." + k + ".a"), title = T("gal." + k + ".t");
+    // a area ja e o nome da sala: mostra a fortaleza no lugar (sem repetir)
+    $("#g-area").textContent = area.toLowerCase() === title.toLowerCase() ? T("gal.where") : area;
+    $("#g-title").textContent = T("gal." + k + ".t");
+    $("#g-desc").textContent = T("gal." + k + ".d");
+    $("#g-cur").textContent = pad(i + 1);
+    layers.forEach(function (l) { if (l.classList.contains("is-on")) l.alt = T("gal." + k + ".t"); });
   }
-  function openLb(i) { show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $(".lightbox__close", lb).focus(); }
-  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; shots[cur].focus(); }
-  shots.forEach(function (s, i) { s.addEventListener("click", function () { openLb(i); }); });
+  function galRefresh() {
+    if (!thumbs.length) return;
+    setInfo(cur);
+    thumbs.forEach(function (t, i) { t.setAttribute("aria-label", T("gal." + key(i) + ".t")); });
+    $("[data-i18n]", playBtn).textContent = T(userPaused ? "gal.play" : "gal.pause");
+  }
+  function go(i, fromUser) {
+    i = (i + thumbs.length) % thumbs.length;
+    elapsed = 0;
+    if (i === cur && !fromUser) return;
+    var on = layers[0].classList.contains("is-on") ? layers[0] : layers[1];
+    var off = on === layers[0] ? layers[1] : layers[0];
+    var src = thumbs[i].getAttribute("data-full");
+    cur = i;
+    var swap = function () {
+      if (cur !== i) return;
+      off.classList.add("is-on"); off.removeAttribute("aria-hidden");
+      on.classList.remove("is-on"); on.setAttribute("aria-hidden", "true");
+    };
+    if (on.getAttribute("src") !== src) {
+      off.onload = swap;
+      off.src = src;
+      if (off.complete && off.naturalWidth) swap();
+    }
+    info.classList.add("is-swap");
+    clearTimeout(swapT);
+    swapT = setTimeout(function () { setInfo(i); info.classList.remove("is-swap"); }, 260);
+    thumbs.forEach(function (t, k) {
+      t.classList.toggle("is-on", k === i);
+      t.setAttribute("aria-selected", k === i ? "true" : "false");
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    // mantem a miniatura visivel rolando so a fileira (sem mexer na pagina)
+    var t = thumbs[i], sl = strip.scrollLeft, w = strip.clientWidth;
+    var left = t.offsetLeft - strip.offsetLeft, right = left + t.offsetWidth;
+    if (left < sl + 40 || right > sl + w - 40) strip.scrollTo({ left: left - (w - t.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    new Image().src = thumbs[(i + 1) % thumbs.length].getAttribute("data-full");   // ja carrega a proxima
+  }
+  if (thumbs.length) {
+    $("#g-total").textContent = pad(thumbs.length);
+    thumbs.forEach(function (t, i) { t.addEventListener("click", function () { go(i, true); }); });
+    strip.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1), true); thumbs[cur].focus();
+      }
+    });
+    $(".stage__nav.prev", stage).addEventListener("click", function () { go(cur - 1, true); });
+    $(".stage__nav.next", stage).addEventListener("click", function () { go(cur + 1, true); });
+    $(".stage__frame", stage).addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") go(cur + 1, true); else if (e.key === "ArrowLeft") go(cur - 1, true);
+    });
+    playBtn.addEventListener("click", function () {
+      userPaused = !userPaused; elapsed = 0;
+      playBtn.setAttribute("aria-pressed", userPaused ? "false" : "true");
+      galRefresh();
+    });
+    var frame = $(".stage__frame", stage);
+    frame.addEventListener("mouseenter", function () { hover = true; });
+    frame.addEventListener("mouseleave", function () { hover = false; });
+    // arrastar para os lados (dedo ou mouse) troca a imagem
+    var px = null, py = 0;
+    frame.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; px = e.clientX; py = e.clientY; });
+    frame.addEventListener("pointerup", function (e) {
+      if (px === null) return;
+      var dx = e.clientX - px, dy = e.clientY - py; px = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), true);
+      else if (Math.abs(dx) < 6 && Math.abs(dy) < 6) openLb(cur);      // toque/clique simples = tela cheia
+    });
+    frame.addEventListener("pointercancel", function () { px = null; });
+    $(".stage__zoom", stage).addEventListener("click", function () { openLb(cur); });
+    if ("IntersectionObserver" in window)
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(frame);
+    else visible = true;
+    var loop = function (now) {
+      var dt = lastT ? now - lastT : 0; lastT = now;
+      var running = !userPaused && !hover && visible && !lbOpen && !document.hidden;
+      if (running) { elapsed += dt; if (elapsed >= DUR) go(cur + 1, false); }
+      bar.style.width = (userPaused ? 0 : Math.min(100, elapsed / DUR * 100)).toFixed(2) + "%";
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    playBtn.setAttribute("aria-pressed", userPaused ? "false" : "true");
+    go(0, true);
+  }
+
+  /* ------------------------------------------------------------ visualizador em tela cheia */
+  var lb = $("#lightbox"), lbImg = $("img", lb), lbCur = 0;
+  function show(i) {
+    lbCur = (i + thumbs.length) % thumbs.length;
+    lbImg.src = thumbs[lbCur].getAttribute("data-full");
+    lbImg.alt = T("gal." + key(lbCur) + ".t");
+  }
+  function openLb(i) { show(i); lbOpen = true; lb.hidden = false; document.body.style.overflow = "hidden"; $(".lightbox__close", lb).focus(); }
+  function closeLb() { lb.hidden = true; lbOpen = false; document.body.style.overflow = ""; if (lbCur !== cur) go(lbCur, true); $(".stage__zoom", stage).focus(); }
   $(".lightbox__close", lb).addEventListener("click", closeLb);
-  $(".lightbox__nav.prev", lb).addEventListener("click", function () { show(cur - 1); });
-  $(".lightbox__nav.next", lb).addEventListener("click", function () { show(cur + 1); });
+  $(".lightbox__nav.prev", lb).addEventListener("click", function () { show(lbCur - 1); });
+  $(".lightbox__nav.next", lb).addEventListener("click", function () { show(lbCur + 1); });
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
     if (e.key === "Escape") closeLb();
-    else if (e.key === "ArrowLeft") show(cur - 1);
-    else if (e.key === "ArrowRight") show(cur + 1);
+    else if (e.key === "ArrowLeft") show(lbCur - 1);
+    else if (e.key === "ArrowRight") show(lbCur + 1);
   });
   var tx = null;
   lb.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchend", function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) show(lbCur + (dx < 0 ? 1 : -1));
   });
 
   /* ------------------------------------------------------------ brasas no heroi (luz de tocha) */
