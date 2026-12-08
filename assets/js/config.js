@@ -30,15 +30,15 @@ window.ELEMENTAIS = {
     windows: {
       padrao: "windows.*\\.zip$",     // nome do arquivo na Release (expressao regular, sem diferenciar maiusculas)
       arquivo: "downloads/Elementais-Erddran-Windows.zip",
-      link: "",                       // ex.: https://github.com/<usuario>/<repo>/releases/download/v0.1/Elementais-Windows.zip
-      tamanho: "",                    // ex.: "85 MB" (vazio = o site tenta descobrir sozinho)
+      link: "https://github.com/GabrielAlbSilv/Elementais-Site/releases/download/v0.2/Elementais-Erddran-Windows.zip",                       // ex.: https://github.com/<usuario>/<repo>/releases/download/v0.1/Elementais-Windows.zip
+      tamanho: "43.4 MB",                    // ex.: "85 MB" (vazio = o site tenta descobrir sozinho)
       requisitos: { pt: "Windows 10 / 11 (64 bits)", en: "Windows 10 / 11 (64-bit)" }
     },
     android: {
       padrao: "\\.apk$",
       arquivo: "downloads/Elementais-Erddran.apk",
-      link: "",
-      tamanho: "",
+      link: "https://github.com/GabrielAlbSilv/Elementais-Site/releases/download/v0.2/Elementais-Erddran.apk",
+      tamanho: "41.5 MB",
       requisitos: { pt: "APK · Android", en: "APK · Android" }
     }
   },
