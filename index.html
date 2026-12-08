@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elementais: Erddran</title>
+  <meta name="description" content="Elementais: Erddran — plataforma 2D em pixel art, sombria e metroidvania. Baixe para Windows e Android.">
+  <meta name="theme-color" content="#0b0a12">
+  <link rel="icon" type="image/png" href="assets/img/ui/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/ui/icone.png">
+  <!-- cartao ao compartilhar o link (WhatsApp, Discord, redes) -->
+  <meta property="og:title" content="Elementais: Erddran">
+  <meta property="og:description" content="Acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows e Android.">
+  <meta property="og:image" content="assets/img/prints/cripta.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ================================================================ NAVEGACAO -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#topo" aria-label="Elementais: Erddran">
+    <img src="assets/img/ui/logo_1x.png" alt="Elementais: Erddran" width="200" height="48">
+  </a>
+  <nav class="nav__links" id="menu" aria-label="Seções">
+    <a href="#jogo" data-i18n="nav.game">O Jogo</a>
+    <a href="#hanna" data-i18n="nav.hanna">Hanna</a>
+    <a href="#fortaleza" data-i18n="nav.world">A Fortaleza</a>
+    <a href="#inimigos" data-i18n="nav.enemies">Inimigos</a>
+    <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+    <a href="#baixar" class="nav__cta" data-i18n="nav.download">Baixar</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="topo">
+
+<!-- ================================================================ HEROI -->
+<section class="hero" aria-label="Elementais: Erddran">
+  <div class="hero__art">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/img/ui/hero_mobile.png">
+      <img src="assets/img/ui/hero.png" alt="" class="px">
+    </picture>
+  </div>
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="hero__shade"></div>
+  <div class="hero__content">
+    <p class="kicker" data-i18n="hero.kicker">Capítulo I — A Fortaleza Delta</p>
+    <h1 class="hero__logo">
+      <img src="assets/img/ui/logo.png" alt="Elementais: Erddran" class="px" width="800" height="192">
+    </h1>
+    <p class="hero__tag" data-i18n="hero.tag">Acorde sem nada. Saia com tudo.</p>
+    <div class="hero__actions">
+      <a class="btn btn--gold" href="#baixar" data-i18n="hero.download">Baixar agora</a>
+      <a class="btn btn--ghost" href="#galeria" data-i18n="hero.see">Ver imagens</a>
+    </div>
+    <p class="hero__platforms"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip" id="hero-version">v0.1</span></p>
+  </div>
+  <a class="scroll-cue" href="#jogo" aria-label="Rolar"><span></span></a>
+</section>
+
+<!-- ================================================================ INTRO -->
+<section class="intro" id="jogo">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="intro.kicker">Floresta Queimada · Fortaleza Delta</p>
+    <h2 class="display reveal" data-i18n="intro.title">Uma fortaleza esquecida. Uma prisioneira sem nada.</h2>
+    <p class="lead reveal" data-i18n="intro.text">Elementais: Erddran é um jogo de plataforma 2D em pixel art, sombrio e cheio de segredos. Você acorda nas celas de um castelo em ruínas e precisa encontrar espada, escudo e armadura enquanto enfrenta os mortos-vivos que ainda guardam seus corredores.</p>
+  </div>
+  <figure class="wide reveal">
+    <img src="assets/img/prints/celas.png" alt="" class="px" loading="lazy">
+    <figcaption data-i18n="cap.cells">As Celas — onde tudo começa.</figcaption>
+  </figure>
+</section>
+
+<!-- ================================================================ HANNA -->
+<section class="hero-char theme-hanna" id="hanna">
+  <div class="char__bg" style="background-image:url(assets/img/areas/fundo_celas.png)"></div>
+  <div class="wrap char">
+    <div class="char__text">
+      <p class="kicker reveal" data-i18n="hanna.kicker">A protagonista</p>
+      <h2 class="name reveal">Hanna</h2>
+      <p class="lead reveal" data-i18n="hanna.text">Ela acordou nas celas sem lembrar de como chegou ali. Tudo o que vestir e empunhar, ela terá que encontrar, comprar ou arrancar dos mortos da fortaleza.</p>
+      <ul class="facts reveal">
+        <li data-i18n="hanna.f1">Cada peça de armadura aparece no corpo: elmo, peitoral, botas, capa e roupas.</li>
+        <li data-i18n="hanna.f2">Placas ou cota de malha: mais proteção, mais peso, menos fôlego.</li>
+        <li data-i18n="hanna.f3">Qualquer arma em qualquer mão: espadas, espadões, lanças, arcos e escudos.</li>
+      </ul>
+    </div>
+    <div class="char__art reveal">
+      <img src="assets/img/personagens/hanna_rosto.png" alt="Retrato da Hanna" class="px portrait" loading="lazy">
+      <div class="lineup">
+        <figure><img src="assets/img/personagens/hanna.png" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look1">Prisioneira</figcaption></figure>
+        <figure><img src="assets/img/personagens/hanna_malha.png" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look2">Cota de malha</figcaption></figure>
+        <figure><img src="assets/img/personagens/hanna_placas.png" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look3">Armadura de placas</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="duo wrap">
+    <img src="assets/img/prints/engrenagens.png" alt="" class="px reveal" loading="lazy">
+    <img src="assets/img/prints/cripta.png" alt="" class="px reveal" loading="lazy">
+  </div>
+</section>
+
+<!-- ================================================================ CLETUS -->
+<section class="hero-char theme-cletus" id="cletus">
+  <div class="char__bg" style="background-image:url(assets/img/ui/salao_pintado.jpg)"></div>
+  <div class="wrap char char--flip">
+    <div class="char__text">
+      <p class="kicker reveal" data-i18n="cletus.kicker">O vendedor</p>
+      <h2 class="name reveal">Cletus</h2>
+      <p class="lead reveal" data-i18n="cletus.text">Sentado no chão, debruçado sobre seus mapas, ele só se levanta quando há moedas na conversa. Compra o que você encontrou, vende o que você precisa e, de vez em quando, solta uma dica que vale ouro.</p>
+      <ul class="facts reveal">
+        <li data-i18n="cletus.f1">Comprar, vender e recomprar — com a carteira dele, que um dia esvazia.</li>
+        <li data-i18n="cletus.f2">Diálogos com retratos, expressões e voz própria.</li>
+      </ul>
+    </div>
+    <div class="char__art reveal">
+      <img src="assets/img/personagens/cletus_rosto.png" alt="Retrato do Cletus" class="px portrait" loading="lazy">
+      <div class="lineup"><figure><img src="assets/img/personagens/cletus.png" alt="" class="px" loading="lazy"></figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SALA SEGURA -->
+<section class="banner" id="convergencia">
+  <img src="assets/img/prints/salao.png" alt="" class="px banner__img" loading="lazy">
+  <div class="banner__text wrap">
+    <p class="kicker reveal" data-i18n="safe.kicker">Salão da Convergência</p>
+    <h2 class="display reveal" data-i18n="safe.title">Acenda as runas. Descanse. Volte mais forte.</h2>
+    <p class="lead reveal" data-i18n="safe.text">Os Pontos de Convergência Rúnica curam, consertam o equipamento e, com o salão aceso, levam você de um ponto a outro. Na Sala Segura ficam a Forja Rúnica, o baú que guarda tudo e o Cletus.</p>
+  </div>
+</section>
+
+<!-- ================================================================ FORTALEZA (AREAS) -->
+<section class="areas" id="fortaleza">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="areas.kicker">Oito áreas e um salão</p>
+    <h2 class="display reveal" data-i18n="areas.title">A Fortaleza Delta</h2>
+    <p class="lead reveal" data-i18n="areas.text">Cada área tem sua luz, sua pedra, seus perigos e seus segredos: paredes falsas, portas trancadas, salas escondidas. O mapa só aparece para quem encontra a mesa de cartografia.</p>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Áreas">
+    <article class="area" data-area="celas"><img src="assets/img/areas/celas.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.celas">Celas</h3><p data-i18n="area.celas.d">Pedra fria e luz pálida.</p></article>
+    <article class="area" data-area="poco"><img src="assets/img/areas/poco.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.poco">Poço</h3><p data-i18n="area.poco.d">Úmido, coberto de musgo e limo.</p></article>
+    <article class="area" data-area="quartel"><img src="assets/img/areas/quartel.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.quartel">Quartel</h3><p data-i18n="area.quartel.d">Madeira, tochas e o arsenal.</p></article>
+    <article class="area" data-area="biblioteca"><img src="assets/img/areas/biblioteca.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.biblioteca">Biblioteca</h3><p data-i18n="area.biblioteca.d">Penumbra arroxeada e livros antigos.</p></article>
+    <article class="area" data-area="galeria"><img src="assets/img/areas/galeria.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.galeria">Galeria das Armadilhas</h3><p data-i18n="area.galeria.d">Ferrugem, espinhos e dardos.</p></article>
+    <article class="area" data-area="engrenagens"><img src="assets/img/areas/engrenagens.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.engrenagens">Casa das Engrenagens</h3><p data-i18n="area.engrenagens.d">Latão, óleo e fornalhas âmbar.</p></article>
+    <article class="area" data-area="cripta"><img src="assets/img/areas/cripta.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.cripta">Cripta</h3><p data-i18n="area.cripta.d">Ossos e almas em luz ciano.</p></article>
+    <article class="area" data-area="ossuario"><img src="assets/img/areas/ossuario.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.ossuario">Ossuário</h3><p data-i18n="area.ossuario.d">Paredes de crânios à luz de vela.</p></article>
+    <article class="area" data-area="convergencia"><img src="assets/img/areas/convergencia.png" alt="" class="px" loading="lazy"><h3 data-i18n="area.convergencia">Sala Segura</h3><p data-i18n="area.convergencia.d">O coração aceso da fortaleza.</p></article>
+  </div>
+  <div class="rail-nav wrap">
+    <button type="button" class="arrow" data-rail="-1" aria-label="Anterior">‹</button>
+    <button type="button" class="arrow" data-rail="1" aria-label="Próximo">›</button>
+  </div>
+</section>
+
+<!-- ================================================================ INIMIGOS -->
+<section class="enemies" id="inimigos">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="enemies.kicker">Os que ainda guardam a fortaleza</p>
+    <h2 class="display reveal" data-i18n="enemies.title">Eles não esqueceram como lutar.</h2>
+    <p class="lead reveal" data-i18n="enemies.text">Os mortos perseguem, procuram quem sumiu de vista, saltam vãos, sobem escadas, erguem o escudo e fogem quando estão perdendo. E ficam mais fortes à medida que você fica.</p>
+    <div class="bestiary">
+      <figure class="foe reveal"><img src="assets/img/personagens/esqueleto.png" alt="" class="px" loading="lazy"><figcaption data-i18n="foe.skeleton">Esqueleto</figcaption></figure>
+      <figure class="foe reveal"><img src="assets/img/personagens/carnical.png" alt="" class="px" loading="lazy"><figcaption data-i18n="foe.zombie">Carniçal</figcaption></figure>
+      <figure class="foe reveal"><img src="assets/img/personagens/arqueiro.png" alt="" class="px" loading="lazy"><figcaption data-i18n="foe.archer">Esqueleto Arqueiro</figcaption></figure>
+      <figure class="foe reveal"><img src="assets/img/personagens/morcego.png" alt="" class="px" loading="lazy"><figcaption data-i18n="foe.bat">Morcego</figcaption></figure>
+      <figure class="foe reveal"><img src="assets/img/personagens/rato.png" alt="" class="px" loading="lazy"><figcaption data-i18n="foe.rat">Rato</figcaption></figure>
+      <figure class="foe foe--boss reveal"><img src="assets/img/personagens/cavaleiro_morto.png" alt="" class="px" loading="lazy"><figcaption><span data-i18n="foe.boss">Cavaleiro Morto</span><small data-i18n="foe.boss.t">Guardião da Cripta</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SISTEMAS -->
+<section class="features">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="feat.kicker">Como se joga</p>
+    <h2 class="display reveal" data-i18n="feat.title">Cada golpe conta.</h2>
+    <div class="grid">
+      <article class="card reveal"><h3 data-i18n="feat.1.t">Combate de precisão</h3><p data-i18n="feat.1.d">Golpes que seguem o mouse, investidas, golpe no pulo que quebra a postura e quique para baixo sobre os inimigos.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.2.t">Arcos e lanças em 180°</h3><p data-i18n="feat.2.d">Mire em qualquer direção, flutue no ar ao puxar a corda e arremesse a lança — depois vá buscá-la.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.3.t">Armadura peça por peça</h3><p data-i18n="feat.3.d">Cada peça absorve parte do dano e se desgasta. O peso muda sua velocidade e o fôlego decide a luta.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.4.t">Forja Rúnica</h3><p data-i18n="feat.4.d">Restaure armas quebradas e melhore armas e armaduras até +20 com XP e fragmentos de ferro.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.5.t">Explore e descubra</h3><p data-i18n="feat.5.d">Paredes falsas, portas trancadas, sub-salas secretas e um mapa que se revela conforme você anda.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse e controle no Windows; controles de toque ajustáveis no Android. Conquistas e cinco espaços de save.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ GALERIA -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="gal.kicker">Imagens do jogo</p>
+    <h2 class="display reveal" data-i18n="gal.title">Galeria</h2>
+  </div>
+  <div class="shots wrap" id="shots">
+    <button type="button" class="shot shot--big" data-full="assets/img/prints/cripta.png"><img src="assets/img/prints/cripta.png" alt="" class="px" loading="lazy"><span data-i18n="area.cripta">Cripta</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/salao.png"><img src="assets/img/prints/salao_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.convergencia">Sala Segura</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/biblioteca.png"><img src="assets/img/prints/biblioteca_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.biblioteca">Biblioteca</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/engrenagens.png"><img src="assets/img/prints/engrenagens_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.engrenagens">Casa das Engrenagens</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/ossuario.png"><img src="assets/img/prints/ossuario_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.ossuario">Ossuário</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/celas.png"><img src="assets/img/prints/celas_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.celas">Celas</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/quartel.png"><img src="assets/img/prints/quartel_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.quartel">Quartel</span></button>
+    <button type="button" class="shot" data-full="assets/img/prints/poco.png"><img src="assets/img/prints/poco_mini.png" alt="" class="px" loading="lazy"><span data-i18n="area.poco">Poço</span></button>
+  </div>
+  <div class="trailer wrap" id="trailer" hidden>
+    <div class="trailer__frame"></div>
+  </div>
+</section>
+
+<!-- ================================================================ DOWNLOAD -->
+<section class="download" id="baixar">
+  <div class="download__bg" style="background-image:url(assets/img/prints/cripta.png)"></div>
+  <div class="wrap">
+    <img src="assets/img/ui/ponto.png" alt="" class="px download__icon reveal" loading="lazy">
+    <p class="kicker reveal" data-i18n="dl.kicker">Versão de teste</p>
+    <h2 class="display reveal" data-i18n="dl.title">Baixe e jogue</h2>
+    <p class="lead reveal"><span data-i18n="dl.version">Versão</span> <strong id="dl-version">0.1</strong> · <span id="dl-date"></span></p>
+    <div class="platforms">
+      <article class="platform reveal" data-platform="windows">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>
+        <h3>Windows</h3>
+        <p class="req" data-req="windows">Windows 10 / 11 (64 bits)</p>
+        <a class="btn btn--gold dl-btn" href="#" data-dl="windows"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+        <p class="note" data-i18n="dl.win.note">Descompacte o .zip e abra o executável. Se o Windows avisar, clique em “Mais informações” › “Executar assim mesmo”.</p>
+      </article>
+      <article class="platform reveal" data-platform="android">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38L16.9 9.13a11.4 11.4 0 0 0-9.8 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/></svg>
+        <h3>Android</h3>
+        <p class="req" data-req="android">APK · Android</p>
+        <a class="btn btn--gold dl-btn" href="#" data-dl="android"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+        <p class="note" data-i18n="dl.apk.note">Abra o .apk no celular e permita “instalar apps desconhecidos” para o navegador quando o Android pedir.</p>
+      </article>
+    </div>
+    <p class="fine reveal" data-i18n="dl.fine">Jogo em desenvolvimento: espere mudanças, falhas e muito mais por vir.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ================================================================ RODAPE -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="assets/img/ui/logo_1x.png" alt="Elementais: Erddran" class="px" width="200" height="48">
+    <p><span data-i18n="foot.made">Feito com Unity e Blender, desenhado pixel a pixel.</span></p>
+    <p class="foot__links"><a href="#topo" data-i18n="foot.top">Voltar ao topo</a><a href="#" id="github-link" hidden>GitHub</a></p>
+    <p class="fine">© <span id="year">2026</span> Elementais: Erddran</p>
+  </div>
+</footer>
+
+<!-- visualizador das imagens -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem">
+  <button type="button" class="lightbox__close" aria-label="Fechar">×</button>
+  <button type="button" class="lightbox__nav prev" aria-label="Anterior">‹</button>
+  <img alt="" class="px">
+  <button type="button" class="lightbox__nav next" aria-label="Próximo">›</button>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* =====================================================================
+   CONFIGURACAO DO SITE — edite so este arquivo a cada versao nova.
+   ---------------------------------------------------------------------
+   Downloads: coloque os arquivos na pasta  downloads/  com os nomes de
+   "arquivo" abaixo (ou mude os nomes aqui). O site confere sozinho se o
+   arquivo existe: se nao existir, o botao aparece como "EM BREVE".
+   Arquivo maior que 100 MB nao cabe no GitHub: suba em um Release e cole
+   o link em "link" (ele ganha do "arquivo").
+   ===================================================================== */
+window.ELEMENTAIS = {
+  versao: "0.1",
+  data: "2026-12-07",                 // AAAA-MM-DD da versao publicada
+
+  downloads: {
+    windows: {
+      arquivo: "downloads/Elementais-Erddran-Windows.zip",
+      link: "",                       // ex.: https://github.com/<usuario>/<repo>/releases/download/v0.1/Elementais-Windows.zip
+      tamanho: "",                    // ex.: "85 MB" (vazio = o site tenta descobrir sozinho)
+      requisitos: { pt: "Windows 10 / 11 (64 bits)", en: "Windows 10 / 11 (64-bit)" }
+    },
+    android: {
+      arquivo: "downloads/Elementais-Erddran.apk",
+      link: "",
+      tamanho: "",
+      requisitos: { pt: "APK · Android", en: "APK · Android" }
+    }
+  },
+
+  trailer: "",                        // ID de um video do YouTube (ex.: "dQw4w9WgXcQ"); vazio = sem trailer
+  github: ""                          // link do repositorio (aparece no rodape); vazio = escondido
+};
