@@ -10,14 +10,14 @@
   <link rel="apple-touch-icon" href="assets/img/ui/icone.ico">
   <!-- cartao ao compartilhar o link (WhatsApp, Discord, redes) -->
   <meta property="og:title" content="Elementais: Erddran">
-  <meta property="og:description" content="Acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows e Android.">
+  <meta property="og:description" content="Escolha sua classe e acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows e Android.">
   <meta property="og:image" content="assets/img/prints/cripta.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -29,9 +29,11 @@
   <nav class="nav__links" id="menu" aria-label="Seções">
     <a href="#jogo" data-i18n="nav.game">O Jogo</a>
     <a href="#hanna" data-i18n="nav.hanna">Hanna</a>
+    <a href="#classes" data-i18n="nav.classes">Classes</a>
     <a href="#fortaleza" data-i18n="nav.world">A Fortaleza</a>
     <a href="#inimigos" data-i18n="nav.enemies">Inimigos</a>
     <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+    <a href="#trilha" data-i18n="nav.music">Trilha</a>
     <a href="#baixar" class="nav__cta" data-i18n="nav.download">Baixar</a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
@@ -53,7 +55,7 @@
   <canvas class="embers" id="embers" aria-hidden="true"></canvas>
   <div class="hero__shade"></div>
   <div class="hero__content">
-    <p class="kicker" data-i18n="hero.kicker">Capítulo I — A Fortaleza Delta</p>
+    <p class="kicker" data-i18n="hero.kicker">Prólogo — Fortaleza Delta</p>
     <h1 class="hero__logo">
       <img src="assets/img/ui/logo.png" alt="Elementais: Erddran" class="px" width="800" height="192">
     </h1>
@@ -91,13 +93,15 @@
       <ul class="facts reveal">
         <li data-i18n="hanna.f1">Cada peça de armadura aparece no corpo: elmo, peitoral, botas, capa e roupas.</li>
         <li data-i18n="hanna.f2">Placas ou cota de malha: mais proteção, mais peso, menos fôlego.</li>
-        <li data-i18n="hanna.f3">Qualquer arma em qualquer mão: espadas, espadões, lanças, arcos e escudos.</li>
+        <li data-i18n="hanna.f3">Qualquer arma em qualquer mão: espadas, espadões, lanças, arcos, adagas e escudos.</li>
+        <li data-i18n="hanna.f4">Sprites redesenhados à mão: rosto limpo, olhos visíveis e retratos com expressões que mudam com a luta.</li>
       </ul>
     </div>
     <div class="char__art reveal">
       <img src="assets/img/personagens/hanna_rosto.png?v=2" alt="Retrato da Hanna" class="px portrait" loading="lazy">
       <div class="lineup">
         <figure><img src="assets/img/personagens/hanna.png?v=2" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look1">Prisioneira</figcaption></figure>
+        <figure><img src="assets/img/personagens/hanna_ladino.png" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look4">Ladra</figcaption></figure>
         <figure><img src="assets/img/personagens/hanna_malha.png?v=2" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look2">Cota de malha</figcaption></figure>
         <figure><img src="assets/img/personagens/hanna_placas.png?v=2" alt="" class="px" loading="lazy"><figcaption data-i18n="hanna.look3">Armadura de placas</figcaption></figure>
       </div>
@@ -106,6 +110,79 @@
   <div class="duo wrap">
     <img src="assets/img/prints/engrenagens.png" alt="" class="px reveal" loading="lazy">
     <img src="assets/img/prints/cripta.png" alt="" class="px reveal" loading="lazy">
+  </div>
+</section>
+
+<!-- ================================================================ CLASSES -->
+<section class="classes" id="classes">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="cls.kicker">Novo jogo</p>
+    <h2 class="display reveal" data-i18n="cls.title">Quem era a Hanna antes da cela?</h2>
+    <p class="lead reveal" data-i18n="cls.text">Ao começar uma partida você cria a personagem: vê a Hanna vestida e armada, anda, corre, pula e golpeia na prévia, e escolhe a classe entre silhuetas que só ganham cor quando você as abre. Cada classe tem atributos, roupa, itens iniciais, uma habilidade especial e uma árvore de habilidades próprias.</p>
+    <div class="class-grid">
+      <article class="class-card class-card--soldier reveal">
+        <img src="assets/img/personagens/hanna_soldado.png" alt="" class="px class-card__art" loading="lazy">
+        <div class="class-card__body">
+          <h3 data-i18n="cls.sol.name">Soldado</h3>
+          <p class="class-card__tag" data-i18n="cls.sol.tag">Sua posição e seu exército são desconhecidos, mas os instintos da guerra permanecem em algum lugar dentro de você.</p>
+          <dl class="stats"><div><dt>VIG</dt><dd>10</dd></div><div><dt>RES</dt><dd>10</dd></div><div><dt>FOR</dt><dd>10</dd></div><div><dt>DES</dt><dd>10</dd></div><div><dt>SOR</dt><dd>10</dd></div></dl>
+          <p class="class-card__kit"><strong data-i18n="cls.kit">Saco inicial</strong> <span data-i18n="cls.sol.kit">Espada Reta Quebrada, 3 poções de cura e 1 de vigor. Roupa de prisioneiro.</span></p>
+          <p class="class-card__skill"><strong data-i18n="cls.sol.skill">Intimidar</strong> <span data-i18n="cls.sol.skill.d">Um grito de guerra: em combate pode fazer monstros fugirem; fora dele, dá força extra por um tempo.</span></p>
+        </div>
+      </article>
+      <article class="class-card class-card--rogue reveal">
+        <img src="assets/img/personagens/hanna_ladino.png" alt="" class="px class-card__art" loading="lazy">
+        <div class="class-card__body">
+          <h3 data-i18n="cls.rog.name">Ladino</h3>
+          <p class="class-card__tag" data-i18n="cls.rog.tag">Ágil e sorrateiro, você nunca perde a oportunidade de dar o golpe final, mas um dia a sua sorte acabou.</p>
+          <dl class="stats"><div><dt>VIG</dt><dd>3</dd></div><div><dt>RES</dt><dd>20</dd></div><div><dt>FOR</dt><dd>5</dd></div><div><dt>DES</dt><dd>20</dd></div><div><dt>SOR</dt><dd>1</dd></div></dl>
+          <p class="class-card__kit"><strong data-i18n="cls.kit">Saco inicial</strong> <span data-i18n="cls.rog.kit">Adaga que apara golpes, 20 facas de arremesso, 1 poção de cura e 3 de vigor. Roupa de ladrão desgastada.</span></p>
+          <p class="class-card__skill"><strong data-i18n="cls.rog.skill">Roubar</strong> <span data-i18n="cls.rog.skill.d">Leve moedas e itens dos NPCs num minijogo de nervos. Se ele perceber, empurra você e sobe os preços para sempre.</span></p>
+        </div>
+      </article>
+    </div>
+    <div class="shots">
+      <figure class="reveal"><img src="assets/img/telas/criar_personagem.png" alt="" class="px" loading="lazy"><figcaption data-i18n="cls.cap1">Criar personagem</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/telas/escolher_classe_ladino.png" alt="" class="px" loading="lazy"><figcaption data-i18n="cls.cap2">Escolher classe</figcaption></figure>
+      <figure class="reveal"><img src="assets/img/telas/vinheta_prologo.png" alt="" class="px" loading="lazy"><figcaption data-i18n="cls.cap3">A tela escurece, um estrondo, e começa o Prólogo.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ HABILIDADES -->
+<section class="skills" id="habilidades">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="sk.kicker">Habilidades especiais</p>
+    <h2 class="display reveal" data-i18n="sk.title">Cada classe resolve as coisas do seu jeito.</h2>
+    <div class="skill reveal">
+      <img src="assets/img/telas/roubo_minijogo.png" alt="" class="px" loading="lazy">
+      <div>
+        <h3 data-i18n="sk.steal.t">Roubar — Ladino</h3>
+        <p data-i18n="sk.steal.d">Escolha a carteira do Cletus, algo que ele vende ou algo que comprou de você. Segure o quadrado no verde por dez segundos sem tocar as pontas; depois, a Sorte e a Destreza decidem se ele percebe. Armas, chaves e armaduras são as mais difíceis.</p>
+        <ul class="facts">
+          <li data-i18n="sk.steal.f1">Uma tentativa por descanso num Ponto de Convergência.</li>
+          <li data-i18n="sk.steal.f2">Pega no flagra: empurrão, xingamento e preços 20% mais caros para sempre.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skill skill--flip reveal">
+      <img src="assets/img/telas/dialogo_intimidar.png" alt="" class="px" loading="lazy">
+      <div>
+        <h3 data-i18n="sk.intim.t">Intimidar — Soldado</h3>
+        <p data-i18n="sk.intim.d">Tecla própria e botão no celular. Em combate, os monstros por perto podem fugir de medo; fora dele, a Hanna ganha força por alguns segundos, mais com Vigor e Força altos. A recarga de dois minutos só corre longe da luta, marcada sem números logo abaixo da armadura.</p>
+        <ul class="facts">
+          <li data-i18n="sk.intim.f1">Na conversa, o Cletus para de ser grosso e às vezes dá desconto.</li>
+          <li data-i18n="sk.intim.f2">Insista demais e ele foge da sala até a Hanna morrer.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="skill reveal">
+      <img src="assets/img/telas/arvore_ladino.png" alt="" class="px" loading="lazy">
+      <div>
+        <h3 data-i18n="sk.tree.t">Árvore de habilidades</h3>
+        <p data-i18n="sk.tree.d">A habilidade especial é a raiz da árvore da classe e já vem desbloqueada; quatro níveis crescem a partir dela, como Dedos Ágeis e Segunda Chance no roubo ou Fôlego de Veterana e Brado de Guerra no grito. Subir de nível e gastar pontos agora acontece nos Pontos de Convergência.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -120,6 +197,7 @@
       <ul class="facts reveal">
         <li data-i18n="cletus.f1">Comprar, vender e recomprar — com a carteira dele, que um dia esvazia.</li>
         <li data-i18n="cletus.f2">Diálogos com retratos, expressões e voz própria.</li>
+        <li data-i18n="cletus.f3">Lembra de tudo: de quem tentou roubá-lo e de quem gritou com ele.</li>
       </ul>
     </div>
     <div class="char__art reveal">
@@ -135,7 +213,7 @@
   <div class="banner__text wrap">
     <p class="kicker reveal" data-i18n="safe.kicker">Salão da Convergência</p>
     <h2 class="display reveal" data-i18n="safe.title">Acenda as runas. Descanse. Volte mais forte.</h2>
-    <p class="lead reveal" data-i18n="safe.text">Os Pontos de Convergência Rúnica curam, consertam o equipamento e, com o salão aceso, levam você de um ponto a outro. Na Sala Segura ficam a Forja Rúnica, o baú que guarda tudo e o Cletus.</p>
+    <p class="lead reveal" data-i18n="safe.text">Os Pontos de Convergência Rúnica curam, consertam o equipamento, abrem a subida de nível e a árvore de habilidades e, com o salão aceso, levam você de um ponto a outro. Na Sala Segura ficam a Forja Rúnica, o baú que guarda tudo e o Cletus.</p>
   </div>
 </section>
 
@@ -191,7 +269,10 @@
       <article class="card reveal"><h3 data-i18n="feat.3.t">Armadura peça por peça</h3><p data-i18n="feat.3.d">Cada peça absorve parte do dano e se desgasta. O peso muda sua velocidade e o fôlego decide a luta.</p></article>
       <article class="card reveal"><h3 data-i18n="feat.4.t">Forja Rúnica</h3><p data-i18n="feat.4.d">Restaure armas quebradas e melhore armas e armaduras até +20 com XP e fragmentos de ferro.</p></article>
       <article class="card reveal"><h3 data-i18n="feat.5.t">Explore e descubra</h3><p data-i18n="feat.5.d">Paredes falsas, portas trancadas, sub-salas secretas e um mapa que se revela conforme você anda.</p></article>
-      <article class="card reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse e controle no Windows; controles de toque ajustáveis no Android. Conquistas e cinco espaços de save.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse e controle no Windows; controles de toque ajustáveis no Android. Avisos com tamanho e opacidade ajustáveis, conquistas e cinco espaços de save.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.7.t">Moedas que se perdem</h3><p data-i18n="feat.7.d">Moedas de cobre, prata e ouro brilham no chão — e se partem se caírem nos espinhos. Ao morrer, elas ficam na sua sombra.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.8.t">Inimigos à sua altura</h3><p data-i18n="feat.8.d">Vida, dano e equipamento dos inimigos crescem com o seu nível e os seus atributos. Morcegos vêm em três tamanhos.</p></article>
+      <article class="card reveal"><h3 data-i18n="feat.9.t">Som de fantasia sombria</h3><p data-i18n="feat.9.d">Música orquestral com coro e efeitos sonoros densos: metal, pedra e madeira no lugar dos bipes de 8 bits.</p></article>
     </div>
   </div>
 </section>
@@ -260,6 +341,35 @@
   </div>
 </section>
 
+<!-- ================================================================ TRILHA -->
+<section class="music" id="trilha">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="mus.kicker">Trilha sonora original</p>
+    <h2 class="display reveal" data-i18n="mus.title">Ouça a fortaleza.</h2>
+    <p class="lead reveal" data-i18n="mus.text">Orquestra, coro, sinos e tímpanos, compostos para o jogo. Cada tema tem identidade própria e emenda no começo para tocar sem fim.</p>
+    <div class="tracks">
+      <article class="track reveal">
+        <h3 data-i18n="mus.t1">Tema do Título</h3>
+        <p data-i18n="mus.t1.d">Ré menor, lento: cordas, coro, violino solo e sinos.</p>
+        <audio controls preload="none" src="assets/audio/music_title.wav"></audio>
+        <small>1:11</small>
+      </article>
+      <article class="track reveal">
+        <h3 data-i18n="mus.t2">Fortaleza Delta</h3>
+        <p data-i18n="mus.t2.d">Mi frígio em 3/4: começa grave no fagote, cresce até os metais e o coro e volta ao silêncio.</p>
+        <audio controls preload="none" src="assets/audio/music_dungeon.wav"></audio>
+        <small>3:00</small>
+      </article>
+      <article class="track reveal">
+        <h3 data-i18n="mus.t3">Cavaleiro Morto</h3>
+        <p data-i18n="mus.t3.d">A luta contra o chefe: ostinato de cordas, tímpanos e metais.</p>
+        <audio controls preload="none" src="assets/audio/music_boss.wav"></audio>
+        <small>0:37</small>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ================================================================ DOWNLOAD -->
 <section class="download" id="baixar">
   <div class="download__bg" style="background-image:url(assets/img/prints/cripta.png)"></div>
@@ -313,7 +423,7 @@
 </div>
 
 <script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/i18n.js?v=2"></script>
+<script src="assets/js/i18n.js?v=3"></script>
 <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
