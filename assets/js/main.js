@@ -101,7 +101,64 @@
                                    : fill("dl.info.ok", { v: s.ver, d: fmtDate(s.date) });
       } else info.textContent = REL ? fill("dl.info.none", { n: ver }) : "";
     });
+    renderHistory();
     relcheckRender();
+  }
+  // Historico: uma linha por release publicada (mais nova no topo, em destaque), com o arquivo de cada plataforma
+  // e as notas da release (texto da Release no GitHub), recolhidas. Sem resposta do GitHub = escondido.
+  var PLAT = { windows: "Windows", android: "Android" };
+  function renderHistory() {
+    var box = $("#history"), ol = $("#history-list");
+    if (!box) return;
+    if (!REL || !REL.list.length) { box.hidden = true; return; }
+    box.hidden = false;
+    ol.textContent = "";
+    REL.list.forEach(function (rel, i) {
+      var li = document.createElement("li");
+      li.className = "hist" + (i === 0 ? " hist--latest" : "");
+      var head = document.createElement("div");
+      head.className = "hist__head";
+      var v = document.createElement("strong");
+      v.className = "hist__ver";
+      v.textContent = "v" + verOf(rel.tag_name);
+      head.appendChild(v);
+      if (i === 0) {
+        var badge = document.createElement("span");
+        badge.className = "hist__badge";
+        badge.textContent = T("dl.hist.latest");
+        head.appendChild(badge);
+      }
+      var d = document.createElement("span");
+      d.className = "hist__date";
+      d.textContent = fmtDate(new Date(rel.published_at));
+      head.appendChild(d);
+      li.appendChild(head);
+      var files = document.createElement("div");
+      files.className = "hist__files";
+      Object.keys(CFG.downloads || {}).forEach(function (k) {
+        var a = assetFor(rel, k);
+        if (!a) return;
+        var link = document.createElement("a");
+        link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
+        link.href = a.browser_download_url;
+        link.textContent = (PLAT[k] || k) + " · " + fmtSize(a.size);
+        files.appendChild(link);
+      });
+      li.appendChild(files);
+      var body = String(rel.body || "").trim();
+      if (body) {
+        var det = document.createElement("details");
+        det.className = "hist__notes";
+        var sum = document.createElement("summary");
+        sum.textContent = T("dl.hist.notes");
+        var txt = document.createElement("p");
+        txt.textContent = body.replace(/\r/g, "");   // texto puro (sem interpretar HTML da release)
+        det.appendChild(sum);
+        det.appendChild(txt);
+        li.appendChild(det);
+      }
+      ol.appendChild(li);
+    });
   }
   function checkDownloads() {   // reserva: arquivos na pasta downloads/ ou link fixo no config.js
     var dls = CFG.downloads || {};
@@ -137,7 +194,7 @@
     // guarda a resposta por 5 minutos (a API publica aceita 60 consultas por hora por visitante)
     try { hit = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
     if (!force && hit && hit.repo === repo && Date.now() - hit.t < 300000) return Promise.resolve(hit.list);
-    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
+    return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
       headers: { Accept: "application/vnd.github+json" }, cache: "no-store"
     }).then(function (r) {
       if (!r.ok) throw new Error("GitHub respondeu " + r.status + (r.status === 403 ? " (limite de consultas; tente em alguns minutos)" : ""));
@@ -149,6 +206,7 @@
   }
   function applyReleases(list) {
     var rels = (list || []).filter(function (r) { return !r.draft && !r.prerelease; });
+    rels.sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });   // mais nova primeiro
     if (!rels.length) throw new Error("nenhuma release publicada");
     var latest = rels[0];
     REL = { ver: verOf(latest.tag_name), date: new Date(latest.published_at), latest: latest, list: rels };

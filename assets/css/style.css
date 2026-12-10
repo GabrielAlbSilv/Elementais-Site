@@ -437,6 +437,30 @@ a { color: var(--gold); }
   .skill--flip img { order: 0; }
 }
 
+/* ---------------------------------------------------------------- historico de versoes */
+.history { max-width: 880px; margin: 10px auto 30px; text-align: left; }
+.history h3 { font: 700 clamp(20px, 1vw + 14px, 26px)/1.2 var(--display); color: var(--gold); margin: 0 0 .2em; text-align: center; }
+.history__lead { color: var(--mute); text-align: center; margin: 0 0 1.4em; font-size: .92em; }
+.history__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hist { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .6em 1.2em; padding: 14px 18px; border-radius: var(--radius);
+  background: rgba(18, 16, 28, .8); box-shadow: inset 0 0 0 1px rgba(233, 207, 154, .12); }
+.hist--latest { background: linear-gradient(90deg, rgba(233, 207, 154, .1), rgba(18, 16, 28, .85) 60%); box-shadow: inset 0 0 0 1px rgba(233, 207, 154, .45), 0 0 30px -12px rgba(240, 149, 74, .5); padding: 18px 20px; }
+.hist__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3em .8em; }
+.hist__ver { font: 700 20px/1 var(--display); color: var(--ink); }
+.hist--latest .hist__ver { font-size: 24px; color: var(--gold); }
+.hist__badge { font: 400 10px/1 var(--pixel); letter-spacing: .12em; text-transform: uppercase; color: #120f1a; background: var(--gold); padding: .45em .7em; border-radius: 3px; }
+.hist__date { color: var(--mute); font-size: .85em; }
+.hist__files { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.hist__dl { padding: .7em 1.1em; font-size: 11px; white-space: nowrap; }
+.hist__notes { grid-column: 1 / -1; color: var(--mute); font-size: .9em; }
+.hist__notes summary { cursor: pointer; font: 400 11px/1.4 var(--pixel); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.hist__notes p { white-space: pre-line; margin: .6em 0 0; }
+@media (max-width: 560px) {
+  .hist { grid-template-columns: 1fr; }
+  .hist__files { justify-content: flex-start; }
+  .hist__dl { flex: 1; text-align: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
