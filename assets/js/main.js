@@ -26,6 +26,10 @@
       var d = CFG.downloads && CFG.downloads[el.getAttribute("data-req")];
       if (d && d.requisitos) el.textContent = d.requisitos[lang] || d.requisitos.pt;
     });
+    $$("[data-mp-req]").forEach(function (el) {
+      var d = MPDL[el.getAttribute("data-mp-req")];
+      if (d && d.requisitos) el.textContent = d.requisitos[lang] || d.requisitos.pt;
+    });
     refreshDownloads();
     galRefresh();
     try { localStorage.setItem("elementais.lang", lang); } catch (e) {}
@@ -51,6 +55,13 @@
   // procura o arquivo pelo nome (downloads.<plataforma>.padrao); se a ultima release nao tiver o arquivo daquela
   // plataforma, oferece a release anterior que tiver. Sem rede/API: volta para versao/data/link/arquivo do config.js.
   var dlState = {};   // plataforma -> { ok, href, size, ver, date, older }
+  // MULTIPLAYER (beta): releases com tag "mp-v..." (CFG.multiplayer.tag) ficam so na aba Multiplayer; as outras so na offline
+  var MPCFG = CFG.multiplayer || {}, MPDL = MPCFG.downloads || {};
+  var MPTAG = String(MPCFG.tag || "mp-v").toLowerCase();
+  function isMp(rel) { return String(rel.tag_name || "").toLowerCase().indexOf(MPTAG) === 0; }
+  function mpVer(tag) { return String(tag || "").replace(/^mp-?/i, "").replace(/^v\.?/i, ""); }
+  var MP = null;      // { ver, date, list } das releases do multiplayer
+  var mpState = {};   // plataforma -> { ok, href, size, ver, date, older }
   var REL = null;     // { ver, date, latest (objeto da API), list }
   function fmtSize(b) {
     if (!b) return "";
@@ -64,7 +75,7 @@
     if (time) { o.hour = "2-digit"; o.minute = "2-digit"; }
     return d.toLocaleString(T("date.locale"), o);
   }
-  function verOf(tag) { return String(tag || "").replace(/^v/i, ""); }
+  function verOf(tag) { return String(tag || "").replace(/^v\.?/i, ""); }   // "v0.3", "v.0.3.18" -> "0.3..."
   function fill(k, map) { return T(k).replace(/\{(\w+)\}/g, function (m, n) { return map[n] != null ? map[n] : m; }); }
   function cfgDate() {
     if (!CFG.data) return null;
@@ -102,26 +113,35 @@
       } else info.textContent = REL ? fill("dl.info.none", { n: ver }) : "";
     });
     renderHistory();
+    refreshMp();
     relcheckRender();
   }
   // Historico: uma linha por release publicada (mais nova no topo, em destaque), com o arquivo de cada plataforma
   // e as notas da release (texto da Release no GitHub), recolhidas. Sem resposta do GitHub = escondido.
   var PLAT = { windows: "Windows", android: "Android" };
   function renderHistory() {
-    var box = $("#history"), ol = $("#history-list");
+    histInto($("#history"), $("#history-list"), REL && REL.list, CFG.downloads || {}, verOf, false);
+  }
+  function histInto(box, ol, list, dls, vfn, beta) {
     if (!box) return;
-    if (!REL || !REL.list.length) { box.hidden = true; return; }
+    if (!list || !list.length) { box.hidden = true; return; }
     box.hidden = false;
     ol.textContent = "";
-    REL.list.forEach(function (rel, i) {
+    list.forEach(function (rel, i) {
       var li = document.createElement("li");
       li.className = "hist" + (i === 0 ? " hist--latest" : "");
       var head = document.createElement("div");
       head.className = "hist__head";
       var v = document.createElement("strong");
       v.className = "hist__ver";
-      v.textContent = "v" + verOf(rel.tag_name);
+      v.textContent = "v" + vfn(rel.tag_name);
       head.appendChild(v);
+      if (beta) {
+        var bt = document.createElement("span");
+        bt.className = "hist__badge hist__badge--beta";
+        bt.textContent = T("mp.hist.beta");
+        head.appendChild(bt);
+      }
       if (i === 0) {
         var badge = document.createElement("span");
         badge.className = "hist__badge";
@@ -135,8 +155,8 @@
       li.appendChild(head);
       var files = document.createElement("div");
       files.className = "hist__files";
-      Object.keys(CFG.downloads || {}).forEach(function (k) {
-        var a = assetFor(rel, k);
+      Object.keys(dls).forEach(function (k) {
+        var a = assetFor(rel, k, dls);
         if (!a) return;
         var link = document.createElement("a");
         link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
@@ -175,12 +195,12 @@
       }).catch(function () {});
     });
   }
-  function patternOf(k) {
-    try { return new RegExp(((CFG.downloads || {})[k] || {}).padrao || "$^", "i"); } catch (e) { return /$^/; }
+  function patternOf(k, dls) {
+    try { return new RegExp(((dls || CFG.downloads || {})[k] || {}).padrao || "$^", "i"); } catch (e) { return /$^/; }
   }
   // arquivo da plataforma numa release: nome bate com o padrao, upload completo e com tamanho
-  function assetFor(rel, k) {
-    var re = patternOf(k);
+  function assetFor(rel, k, dls) {
+    var re = patternOf(k, dls);
     for (var i = 0; i < (rel.assets || []).length; i++) {
       var a = rel.assets[i];
       if (re.test(a.name) && a.state === "uploaded" && a.size > 0) return a;
@@ -205,7 +225,8 @@
     });
   }
   function applyReleases(list) {
-    var rels = (list || []).filter(function (r) { return !r.draft && !r.prerelease; });
+    applyMp(list);
+    var rels = (list || []).filter(function (r) { return !r.draft && !r.prerelease && !isMp(r); });
     rels.sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });   // mais nova primeiro
     if (!rels.length) throw new Error("nenhuma release publicada");
     var latest = rels[0];
@@ -223,9 +244,78 @@
     });
     refreshDownloads();
   }
+  // multiplayer: so tags "mp-v...", pre-release vale (e beta)
+  function applyMp(list) {
+    var rels = (list || []).filter(function (r) { return !r.draft && isMp(r); });
+    rels.sort(function (a, b) { return new Date(b.published_at) - new Date(a.published_at); });
+    MP = rels.length ? { ver: mpVer(rels[0].tag_name), date: new Date(rels[0].published_at), list: rels } : null;
+    mpState = {};
+    Object.keys(MPDL).forEach(function (k) {
+      mpState[k] = { ok: false };
+      for (var i = 0; i < rels.length; i++) {
+        var a = assetFor(rels[i], k, MPDL);
+        if (a) {
+          mpState[k] = { ok: true, href: a.browser_download_url, size: a.size, ver: mpVer(rels[i].tag_name),
+                         date: new Date(rels[i].published_at), older: i > 0 };
+          break;
+        }
+      }
+    });
+  }
+  function refreshMp() {
+    var vEl = $("#mp-version");
+    if (!vEl) return;
+    vEl.textContent = MP ? MP.ver : "\u2014";
+    $("#mp-date").textContent = MP ? fmtDate(MP.date) : "";
+    $("#mp-date-sep").hidden = !MP;
+    $$("[data-mpdl]").forEach(function (a) {
+      var k = a.getAttribute("data-mpdl"), s = mpState[k];
+      var label = $("[data-i18n]", a), size = $(".dl-size", a), info = $('[data-mp-info="' + k + '"]');
+      if (s && s.ok) {
+        a.classList.remove("is-off");
+        a.href = s.href;
+        a.removeAttribute("aria-disabled");
+        label.textContent = T("dl.get");
+        size.textContent = s.size ? "\u00b7 " + fmtSize(s.size) : "";
+      } else {
+        a.classList.add("is-off");
+        a.removeAttribute("href");
+        a.setAttribute("aria-disabled", "true");
+        label.textContent = T("dl.soon");
+        size.textContent = "";
+      }
+      if (!info) return;
+      info.classList.toggle("is-old", !!(s && s.older));
+      if (s && s.ok) info.textContent = s.older ? fill("dl.info.old", { v: s.ver, n: MP.ver }) : fill("dl.info.ok", { v: s.ver, d: fmtDate(s.date) });
+      else info.textContent = T("mp.info.none");
+    });
+    histInto($("#mp-history"), $("#mp-history-list"), MP && MP.list, MPDL, mpVer, true);
+  }
+  // abas Offline / Multiplayer (setas do teclado; #multiplayer no endereco abre a do multiplayer)
+  var tabs = $$(".dl-tab");
+  function showTab(name, focus) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      $("#" + b.getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) b.focus();
+    });
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      showTab(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].getAttribute("data-tab"), true);
+    });
+  });
+  if (/^#multiplayer\b/i.test(location.hash)) showTab("mp");
   function startDownloads(force) {
     return loadReleases(force).then(applyReleases).catch(function (e) {
       REL = null;
+      MP = null; mpState = {};
       if (relcheck) relcheck.error = (e && e.message) || "sem resposta";
       checkDownloads();
       refreshDownloads();

@@ -377,6 +377,12 @@
     <img src="assets/img/ui/ponto.png" alt="" class="px download__icon reveal" loading="lazy">
     <p class="kicker reveal" data-i18n="dl.kicker">Versão de teste</p>
     <h2 class="display reveal" data-i18n="dl.title">Baixe e jogue</h2>
+    <!-- abas: versao offline (tags v0.3.x) e MULTIPLAYER BETA (tags mp-v...; main.js, isMp) -->
+    <div class="dl-tabs reveal" role="tablist" aria-label="Versões">
+      <button type="button" class="dl-tab is-on" role="tab" id="tab-off" aria-selected="true" aria-controls="dl-off" data-tab="off"><span data-i18n="dl.tab.off">Versão offline</span></button>
+      <button type="button" class="dl-tab" role="tab" id="tab-mp" aria-selected="false" aria-controls="dl-mp" data-tab="mp" tabindex="-1"><span data-i18n="dl.tab.mp">Multiplayer</span> <span class="beta-tag">BETA</span></button>
+    </div>
+    <div class="dl-panel" id="dl-off" role="tabpanel" aria-labelledby="tab-off">
     <p class="lead reveal"><span data-i18n="dl.version">Versão</span> <strong id="dl-version">0.1</strong> · <span id="dl-date"></span></p>
     <div class="platforms">
       <article class="platform reveal" data-platform="windows">
@@ -404,6 +410,39 @@
     </div>
     <!-- conferencia da release: so aparece com ?status no endereco (main.js, relcheckRender) -->
     <div class="relcheck" id="relcheck" hidden></div>
+    </div>
+
+    <!-- MULTIPLAYER (beta): releases com tag mp-v..., separadas da versao offline -->
+    <div class="dl-panel" id="dl-mp" role="tabpanel" aria-labelledby="tab-mp" hidden>
+      <div class="beta-box">
+        <p class="beta-box__title"><span class="beta-tag">BETA</span> <span data-i18n="mp.beta.title">Multiplayer em teste</span></p>
+        <p data-i18n="mp.beta.text">O modo multiplayer ainda está em beta: espere quedas de conexão, falhas e mudanças grandes entre uma versão e outra. Para a experiência completa e estável, jogue a versão offline.</p>
+        <p class="beta-box__fine" data-i18n="mp.beta.tags">As versões do multiplayer têm numeração própria (tags mp-v…) e não substituem nem atualizam a versão offline.</p>
+      </div>
+      <p class="lead"><span data-i18n="mp.version">Versão beta</span> <strong id="mp-version">—</strong><span id="mp-date-sep" hidden> · </span><span id="mp-date"></span></p>
+      <div class="platforms">
+        <article class="platform platform--beta" data-mp-platform="windows">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>
+          <h3>Windows <span class="beta-tag">BETA</span></h3>
+          <p class="req" data-mp-req="windows">Windows 10 / 11 (64 bits)</p>
+          <a class="btn btn--gold dl-btn" href="#" data-mpdl="windows"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+          <p class="dl-info" data-mp-info="windows" aria-live="polite"></p>
+          <p class="note" data-i18n="dl.win.note">Descompacte o .zip e abra o executável. Se o Windows avisar, clique em “Mais informações” › “Executar assim mesmo”.</p>
+        </article>
+        <article class="platform platform--beta" data-mp-platform="android">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38L16.9 9.13a11.4 11.4 0 0 0-9.8 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/></svg>
+          <h3>Android <span class="beta-tag">BETA</span></h3>
+          <p class="req" data-mp-req="android">APK · Android</p>
+          <a class="btn btn--gold dl-btn" href="#" data-mpdl="android"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+          <p class="dl-info" data-mp-info="android" aria-live="polite"></p>
+          <p class="note" data-i18n="dl.apk.note">Abra o .apk no celular e permita “instalar apps desconhecidos” para o navegador quando o Android pedir.</p>
+        </article>
+      </div>
+      <div class="history" id="mp-history" hidden>
+        <h3 data-i18n="mp.hist.title">Histórico do multiplayer (beta)</h3>
+        <ol class="history__list" id="mp-history-list"></ol>
+      </div>
+    </div>
     <p class="fine reveal" data-i18n="dl.fine">Jogo em desenvolvimento: espere mudanças, falhas e muito mais por vir.</p>
   </div>
 </section>
