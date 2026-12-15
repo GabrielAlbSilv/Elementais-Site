@@ -43,17 +43,6 @@ window.ELEMENTAIS = {
     }
   },
 
-  // MULTIPLAYER (BETA): aba propria nos downloads. Publique as releases do multiplayer com a tag comecando por
-  // "mp-v" (ex.: mp-v0.1.0, mp-v0.1.1). Releases com essa tag NUNCA aparecem na versao offline, e as tags normais
-  // (v0.3.18...) nunca aparecem no multiplayer. Pode marcar a release como "pre-release" no GitHub (o site mostra igual).
-  multiplayer: {
-    tag: "mp-v",                      // comeco da tag das releases do multiplayer (sem diferenciar maiusculas)
-    downloads: {
-      windows: { padrao: "windows.*\\.zip$", requisitos: { pt: "Windows 10 / 11 (64 bits)", en: "Windows 10 / 11 (64-bit)" } },
-      android: { padrao: "\\.apk$", requisitos: { pt: "APK · Android", en: "APK · Android" } }
-    }
-  },
-
   trailer: "",                        // ID de um video do YouTube (ex.: "dQw4w9WgXcQ"); vazio = sem trailer
   github: ""                          // link do repositorio (aparece no rodape); vazio = escondido
 };

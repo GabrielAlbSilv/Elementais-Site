@@ -305,26 +305,16 @@ a { color: var(--gold); }
 .dl-info { margin: .7em 0 0; min-height: 1.4em; font: 400 11px/1.4 var(--pixel); letter-spacing: .08em; color: #8fd6a0; }
 .dl-info.is-old { color: var(--torch); }
 
-/* abas dos downloads: versao offline x multiplayer (beta) */
-.dl-tabs { display: inline-flex; gap: 6px; padding: 6px; margin: clamp(24px, 3vw, 40px) auto 0; border-radius: var(--radius);
-  background: rgba(18, 16, 28, .85); box-shadow: inset 0 0 0 1px rgba(233, 207, 154, .2); flex-wrap: wrap; justify-content: center; }
-.dl-tab { display: inline-flex; align-items: center; gap: .6em; padding: .85em 1.3em; border: 0; border-radius: calc(var(--radius) - 2px);
-  background: transparent; color: var(--mute); font: 400 12px/1 var(--pixel); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
-  transition: background .2s, color .2s; }
-.dl-tab:hover, .dl-tab:focus-visible { color: var(--ink); }
-.dl-tab.is-on { background: var(--gold); color: #1a1208; }
+/* aviso de beta */
 .beta-tag { display: inline-block; padding: .35em .55em .3em; border-radius: 4px; background: #6fd6e8; color: #08131a;
   font: 400 10px/1 var(--pixel); letter-spacing: .14em; vertical-align: middle; }
 .platform h3 .beta-tag { font-size: 11px; margin-left: .3em; }
-.dl-panel[hidden] { display: none; }
-.beta-box { max-width: 760px; margin: clamp(24px, 3vw, 40px) auto 0; padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius); text-align: left;
+.beta-box { max-width: 760px; margin: clamp(24px, 3vw, 40px) auto clamp(14px, 2vw, 24px); padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius); text-align: left;
   background: rgba(10, 30, 38, .82); box-shadow: inset 0 0 0 1px rgba(111, 214, 232, .5); }
 .beta-box p { margin: 0 0 .7em; }
 .beta-box p:last-child { margin-bottom: 0; }
 .beta-box__title { font: 700 22px/1.2 var(--display); color: #a8ecf5; display: flex; align-items: center; gap: .6em; flex-wrap: wrap; }
 .beta-box__fine { color: var(--mute); font-size: .88em; }
-.platform--beta { box-shadow: inset 0 0 0 1px rgba(111, 214, 232, .4), 0 30px 60px -30px #000; }
-.hist__badge.hist__badge--beta { background: #6fd6e8; color: #08131a; }
 
 /* conferencia da release (?status): painel do autor */
 .relcheck { text-align: left; max-width: 880px; margin: 10px auto 30px; padding: clamp(18px, 2.4vw, 30px); border-radius: var(--radius);
