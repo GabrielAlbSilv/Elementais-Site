@@ -319,13 +319,15 @@
   }
 
   /* ------------------------------------------------------------ navegacao */
-  var nav = $("#nav"), burger = $("#burger"), lastY = 0;
+  var nav = $("#nav"), progress = $("#progress"), burger = $("#burger"), lastY = 0;
   function onScroll() {
     var y = window.scrollY;
     nav.classList.toggle("is-solid", y > 40);
     var hide = y > window.innerHeight * 0.9 && y > lastY + 4 && !nav.classList.contains("is-open");
     if (hide) nav.classList.add("is-hidden"); else if (y < lastY - 4 || y < 80) nav.classList.remove("is-hidden");
     lastY = y;
+    var full = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (full > 0 ? Math.min(1, y / full) : 0).toFixed(4) + ")";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -515,48 +517,111 @@
     if (Math.abs(dx) > 50) show(lbCur + (dx < 0 ? 1 : -1));
   });
 
-  /* ------------------------------------------------------------ brasas no heroi (luz de tocha) */
-  var cv = $("#embers");
-  if (cv && !reduce) {
-    var ctx = cv.getContext("2d"), parts = [], W = 0, H = 0, running = true, dpr = 1;
-    var resize = function () {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(90, W / 18));
-      while (parts.length < n) parts.push(spawn(true));
-      parts.length = n;
-    };
-    var spawn = function (any) {
-      return {
-        x: Math.random() * W, y: any ? Math.random() * H : H + 10,
-        s: Math.random() < 0.8 ? 2 : 4,                    // quadradinhos de pixel
-        vy: 18 + Math.random() * 40, vx: -8 + Math.random() * 16,
-        w: Math.random() * 6.28, life: 0.5 + Math.random() * 0.5,
-        c: Math.random() < 0.7 ? "255,140,60" : "255,210,120"
-      };
-    };
-    var last = performance.now();
-    var tick = function (now) {
+  /* ------------------------------------------------------------ personagens e cenas animados */
+  // no HTML fica o quadro parado (.png); com movimento liberado troca pela versao animada (.webp)
+  if (!reduce) $$("img[data-anim]").forEach(function (im) {
+    im.src = im.getAttribute("src").replace(/\.png(\?|$)/, ".webp$1");
+  });
+
+  /* ------------------------------------------------------------ particulas (canvas.fx) */
+  // data-fx: brasas (sobem, com cinza caindo), almas (cianos, devagar), runas (signos que acendem e somem)
+  var FX = {
+    brasas: { n: 80, cor: ["255,140,60", "255,210,120", "255,96,40"], vy: [-58, -18], s: [2, 2, 2, 4], cinza: 0.25 },
+    almas:  { n: 40, cor: ["111,214,232", "160,240,214"], vy: [-22, -6], s: [2, 2, 4], cinza: 0 },
+    runas:  { n: 26, cor: ["255,150,70", "255,196,110"], vy: [-14, -4], s: [3], cinza: 0, signo: true }
+  };
+  // signos em grade 5x5, desenhados em quadradinhos (inventados, como no jogo)
+  var SIGNOS = ["0010001010010101000111111", "0010001010101010101000100", "1111110001101111000011111", "1111101010001000101011111", "0111010001101011010110101"];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(l) { return l[Math.floor(Math.random() * l.length)]; }
+  function startFx(cv) {
+    var C = FX[cv.getAttribute("data-fx")], ctx = cv.getContext("2d"), P = [], W = 0, H = 0, on = false, last = 0;
+    if (!C) return;
+    var max = +cv.getAttribute("data-n") || C.n;
+    function spawn(p, any) {
+      p.ash = Math.random() < C.cinza;
+      p.x = Math.random() * W; p.vx = rnd(-8, 8); p.w = Math.random() * 6.28;
+      p.vy = p.ash ? rnd(12, 30) : rnd(C.vy[0], C.vy[1]);
+      p.y = any || C.signo ? Math.random() * H : p.ash ? -6 : H + 6;
+      p.s = p.ash ? 2 : pick(C.s); p.c = p.ash ? "150,145,165" : pick(C.cor);
+      p.life = rnd(0.4, 1); p.t = any ? rnd(0, 5) : 0; p.dur = rnd(4, 8); p.g = pick(SIGNOS);
+      return p;
+    }
+    function resize() {
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W; cv.height = H;   // 1:1 = pixel aparente, barato no celular
+      var n = Math.round(Math.min(max, W * H / 9000 + 6));
+      while (P.length < n) P.push(spawn({}, true));
+      P.length = n;
+    }
+    function frame(now) {
+      if (!on) return;
       var dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (running) {
-        ctx.clearRect(0, 0, W, H);
-        parts.forEach(function (p, i) {
-          p.w += dt * 2; p.y -= p.vy * dt; p.x += (p.vx + Math.sin(p.w) * 10) * dt;
-          var a = Math.max(0, Math.min(1, p.y / H)) * p.life;
-          if (p.y < -10) { parts[i] = spawn(false); return; }
-          ctx.fillStyle = "rgba(" + p.c + "," + a.toFixed(3) + ")";
-          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
-        });
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i], a;
+        p.w += dt * 2; p.t += dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.w) * 10) * dt;
+        if (p.y < -12 || p.y > H + 12 || (C.signo && p.t > p.dur)) { spawn(p, false); continue; }
+        if (C.signo) a = Math.sin(Math.PI * Math.min(1, p.t / p.dur)) * p.life * 0.7;
+        else if (p.ash) a = 0.35 * p.life;
+        else a = Math.min(1, p.y / H) * p.life * (0.75 + 0.25 * Math.sin(p.w * 5));
+        ctx.fillStyle = "rgba(" + p.c + "," + Math.max(0, a).toFixed(3) + ")";
+        var x = Math.round(p.x), y = Math.round(p.y);
+        if (!C.signo) { ctx.fillRect(x, y, p.s, p.s); continue; }
+        for (var k = 0; k < 25; k++) if (p.g.charCodeAt(k) === 49) ctx.fillRect(x + (k % 5) * p.s, y + Math.floor(k / 5) * p.s, p.s, p.s);
       }
-      requestAnimationFrame(tick);
-    };
+      requestAnimationFrame(frame);
+    }
+    function set(v) { if (v === on) return; on = v; if (on) { last = performance.now(); requestAnimationFrame(frame); } }
     window.addEventListener("resize", resize);
     resize();
-    if ("IntersectionObserver" in window)
-      new IntersectionObserver(function (es) { running = es[0].isIntersecting; }).observe(cv);
-    requestAnimationFrame(tick);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { set(es[es.length - 1].isIntersecting); }).observe(cv);
+    else set(true);
+  }
+  if (!reduce) $$("canvas.fx").forEach(startFx);
+
+  /* ------------------------------------------------------------ luz de tocha e profundidade (so com mouse) */
+  var mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (mouse && !reduce) {
+    var torch = $("#torchlight"), hero = $(".hero"), art = $(".hero__art"), logo = $(".hero__logo");
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2, lx = mx, ly = my, live = false;
+    var follow = function (now) {
+      lx += (mx - lx) * 0.14; ly += (my - ly) * 0.14;
+      torch.style.transform = "translate3d(" + lx.toFixed(1) + "px," + ly.toFixed(1) + "px,0)";
+      torch.style.opacity = (0.85 + 0.1 * Math.sin(now / 130) + 0.05 * Math.sin(now / 47)).toFixed(3);
+      if (window.scrollY < hero.offsetHeight) {
+        var dx = lx / window.innerWidth - 0.5, dy = ly / window.innerHeight - 0.5;
+        art.style.transform = "translate3d(" + (dx * -22).toFixed(1) + "px," + (dy * -12).toFixed(1) + "px,0)";
+        logo.style.transform = "translate3d(" + (dx * 14).toFixed(1) + "px," + (dy * 8).toFixed(1) + "px,0)";
+      }
+      requestAnimationFrame(follow);
+    };
+    window.addEventListener("pointermove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!live) { live = true; lx = mx; ly = my; torch.classList.add("is-on"); requestAnimationFrame(follow); }
+      var s = e.target.closest && e.target.closest(".spot");       // luz dentro do quadro sob o mouse
+      if (s) { var r = s.getBoundingClientRect(); s.style.setProperty("--mx", (mx - r.left) + "px"); s.style.setProperty("--my", (my - r.top) + "px"); }
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { torch.classList.remove("is-on"); });
+    document.documentElement.addEventListener("mouseenter", function () { if (live) torch.classList.add("is-on"); });
+  }
+
+  /* ------------------------------------------------------------ codigo da sala (demonstracao) */
+  var rc = $("#roomcode");
+  if (rc && !reduce && "IntersectionObserver" in window) {
+    var cells = $$("b", rc), codes = ["K7QX2M", "R4TB9D", "W2NHC6"], ci = 0, timer = 0;
+    var type = function () {
+      cells.forEach(function (c) { c.textContent = ""; c.classList.remove("is-lit"); });
+      var code = codes[ci++ % codes.length], i = 0;
+      var step = function () {
+        if (i < code.length) { cells[i].textContent = code[i]; cells[i].classList.add("is-lit"); i++; timer = setTimeout(step, 170); }
+        else timer = setTimeout(type, 5200);
+      };
+      timer = setTimeout(step, 300);
+    };
+    new IntersectionObserver(function (es) {
+      clearTimeout(timer);
+      if (es[es.length - 1].isIntersecting) type();
+    }).observe(rc);
   }
 
   /* ------------------------------------------------------------ inicio */

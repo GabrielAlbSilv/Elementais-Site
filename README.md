@@ -13,3 +13,6 @@ para **Windows** e **Android**. Feito para o **GitHub Pages**.
 
 As imagens em `assets/img/` saem da arte do próprio jogo (sprites, fundos das áreas, cartões, retratos e
 salas montadas a partir do mapa), ampliadas em múltiplos inteiros para não borrar o pixel.
+
+Personagens, topo e salão têm duas versões: `.png` (parada) e `.webp` (animada). O site usa a animada, menos
+para quem pediu menos movimento no sistema; ao trocar uma, troque as duas.
