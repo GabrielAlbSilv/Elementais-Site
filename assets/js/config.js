@@ -42,7 +42,7 @@ window.ELEMENTAIS = {
       requisitos: { pt: "APK · Android", en: "APK · Android" }
     },
     linux: {
-      padrao: "linux.*\\.tar\\.gz$",  // Elementais-<versao>-Linux.tar.gz, do menu Gerar Executavel (Linux)
+      padrao: "linux.*\\.tar\\.gz$",  // Elementais-Erddran-Linux.tar.gz, do menu Gerar Executavel (Linux)
       desde: "0.4.6",                 // primeira versao com Linux: antes dela o botao fica "EM BREVE" e explica
       arquivo: "downloads/Elementais-Erddran-Linux.tar.gz",
       link: "",                       // depois da 0.4.6: cole aqui o link do .tar.gz da Release

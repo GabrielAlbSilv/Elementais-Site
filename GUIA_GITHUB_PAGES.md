@@ -81,7 +81,7 @@ recente: versão, data, tamanho e link de cada arquivo. Não precisa editar nada
      `Elementais-Erddran-Windows.zip`.
    - **Android:** *File › Build Settings › Android* › Build → renomeie para `Elementais-Erddran.apk`.
    - **Linux (a partir da 0.4.6):** no Unity, *Elementais › Gerar Executável (Linux)*. Use o
-     `Elementais-<versão>-Linux.tar.gz` como sai, sem renomear nem recompactar em `.zip`.
+     `Elementais-Erddran-Linux.tar.gz` como sai, sem renomear nem recompactar em `.zip`.
 2. No repositório, clique em **Releases** (coluna da direita) › **Draft a new release**.
 3. Em **Choose a tag**, digite a versão (ex.: `v0.3`) e clique em **Create new tag**. Título: "Elementais v0.3".
 4. Arraste o `.zip`, o `.apk` e o `.tar.gz` para **Attach binaries**. **Espere as barras de envio terminarem** e só então
