@@ -74,8 +74,6 @@
   function refreshDownloads() {
     var ver = REL ? REL.ver : (CFG.versao || "0.1"), date = REL ? REL.date : cfgDate();
     $("#hero-version").textContent = "v" + ver;
-    $("#dl-version").textContent = ver;
-    $("#dl-date").textContent = fmtDate(date);
     $$("[data-dl]").forEach(function (a) {
       var k = a.getAttribute("data-dl"), s = dlState[k];
       var label = $("[data-i18n]", a), size = $(".dl-size", a), info = $('[data-info="' + k + '"]');
@@ -95,26 +93,63 @@
         size.textContent = "";
       }
       if (!info) return;
-      info.classList.toggle("is-old", !!(s && s.older));
+      info.classList.toggle("is-old", !(s && s.ok) || !!s.older);
       if (s && s.ok && s.ver) {
         info.textContent = s.older ? fill("dl.info.old", { v: s.ver, n: ver })
                                    : fill("dl.info.ok", { v: s.ver, d: fmtDate(s.date) });
-      } else info.textContent = REL ? fill("dl.info.none", { n: ver }) : "";
+      } else if (s && s.ok) info.textContent = fill("dl.info.ok", { v: ver, d: fmtDate(date) });   // reserva do config.js
+      else info.textContent = notYet(k, ver) ? fill("dl.info.from", { n: CFG.downloads[k].desde }) : REL ? fill("dl.info.none", { n: ver }) : "";
     });
     renderHistory();
     relcheckRender();
   }
-  // Historico: uma linha por release publicada (mais nova no topo, em destaque), com o arquivo de cada plataforma
-  // e as notas da release (texto da Release no GitHub), recolhidas. Sem resposta do GitHub = escondido.
-  var PLAT = { windows: "Windows", android: "Android" };
-  function renderHistory() {
-    histInto($("#history"), $("#history-list"), REL && REL.list, CFG.downloads || {}, verOf);
+  /* plataforma escolhida nos botoes: troca o painel e filtra o historico. Comeca pela do visitante. */
+  var PLAT = { windows: "Windows", android: "Android", linux: "Linux" };
+  var plat = /android/i.test(navigator.userAgent) ? "android" : /linux/i.test(navigator.userAgent) ? "linux" : "windows";
+  function setPlatform(k, focus) {
+    plat = k;
+    $$(".plat-tab").forEach(function (b) {
+      var on = b.getAttribute("data-plat") === k;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      if (on && focus) b.focus();
+    });
+    $$(".platform").forEach(function (p) { p.hidden = p.getAttribute("data-platform") !== k; });
+    renderHistory();
   }
-  function histInto(box, ol, list, dls, vfn) {
-    if (!box) return;
-    if (!list || !list.length) { box.hidden = true; return; }
+  $$(".plat-tab").forEach(function (b, i, all) {
+    b.addEventListener("click", function () { setPlatform(b.getAttribute("data-plat")); });
+    b.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      setPlatform(all[(i + d + all.length) % all.length].getAttribute("data-plat"), true);
+    });
+  });
+  // "0.4.10" > "0.4.6": compara numero a numero
+  function verLess(a, b) {
+    var x = String(a).split("."), y = String(b).split(".");
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0);
+      if (d) return d < 0;
+    }
+    return false;
+  }
+  // a plataforma so existe a partir de uma versao (config.js, "desde") que ainda nao saiu?
+  function notYet(k, ver) { var d = (CFG.downloads || {})[k]; return !!(d && d.desde && verLess(ver, d.desde)); }
+
+  // Historico: uma linha por release que tem o arquivo da plataforma escolhida (mais nova no topo, em destaque) e as
+  // notas da release (texto da Release no GitHub), recolhidas. Sem resposta do GitHub = escondido.
+  function renderHistory() {
+    var box = $("#history"), ol = $("#history-list"), name = PLAT[plat] || plat;
+    if (!REL) { box.hidden = true; return; }
+    var list = REL.list.filter(function (rel) { return assetFor(rel, plat); });
     box.hidden = false;
     ol.textContent = "";
+    $("#history-plat").textContent = name;
+    $("#history-lead").textContent = list.length ? fill("dl.hist.lead", { p: name })
+      : notYet(plat, REL.ver) ? fill("dl.hist.from", { p: name, n: CFG.downloads[plat].desde })
+      : fill("dl.hist.empty", { p: name });
     list.forEach(function (rel, i) {
       var li = document.createElement("li");
       li.className = "hist" + (i === 0 ? " hist--latest" : "");
@@ -123,7 +158,7 @@
       var v = document.createElement("strong");
       v.className = "hist__ver";
       // releases antigas do multiplayer separado (tag mp-v...) aparecem como "MP v..."
-      v.textContent = (/^mp-/i.test(rel.tag_name || "") ? "MP v" : "v") + vfn(rel.tag_name);
+      v.textContent = (/^mp-/i.test(rel.tag_name || "") ? "MP v" : "v") + verOf(rel.tag_name);
       head.appendChild(v);
       if (i === 0) {
         var badge = document.createElement("span");
@@ -138,15 +173,11 @@
       li.appendChild(head);
       var files = document.createElement("div");
       files.className = "hist__files";
-      Object.keys(dls).forEach(function (k) {
-        var a = assetFor(rel, k, dls);
-        if (!a) return;
-        var link = document.createElement("a");
-        link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
-        link.href = a.browser_download_url;
-        link.textContent = (PLAT[k] || k) + " · " + fmtSize(a.size);
-        files.appendChild(link);
-      });
+      var a = assetFor(rel, plat), link = document.createElement("a");
+      link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
+      link.href = a.browser_download_url;
+      link.textContent = T("dl.get") + " · " + fmtSize(a.size);
+      files.appendChild(link);
       li.appendChild(files);
       var body = String(rel.body || "").trim();
       if (body) {
@@ -178,12 +209,12 @@
       }).catch(function () {});
     });
   }
-  function patternOf(k, dls) {
-    try { return new RegExp(((dls || CFG.downloads || {})[k] || {}).padrao || "$^", "i"); } catch (e) { return /$^/; }
+  function patternOf(k) {
+    try { return new RegExp(((CFG.downloads || {})[k] || {}).padrao || "$^", "i"); } catch (e) { return /$^/; }
   }
   // arquivo da plataforma numa release: nome bate com o padrao, upload completo e com tamanho
-  function assetFor(rel, k, dls) {
-    var re = patternOf(k, dls);
+  function assetFor(rel, k) {
+    var re = patternOf(k);
     for (var i = 0; i < (rel.assets || []).length; i++) {
       var a = rel.assets[i];
       if (re.test(a.name) && a.state === "uploaded" && a.size > 0) return a;
@@ -258,7 +289,7 @@
     Object.keys(CFG.downloads || {}).forEach(function (k) {
       var a = assetFor(L, k), re = patternOf(k), any = null;
       (L.assets || []).forEach(function (x) { if (re.test(x.name)) any = x; });
-      var nome = k === "windows" ? "Windows" : k === "android" ? "Android" : k;
+      var nome = PLAT[k] || k;
       if (a) {
         ok(true, nome + ": <b>" + esc(a.name) + "</b> enviado por completo (" + fmtSize(a.size) + ")");
         var pa = prev && assetFor(prev, k);
@@ -269,6 +300,7 @@
           if (a.digest && a.digest === pa.digest) ok(false, nome + ": o arquivo é IDÊNTICO ao da " + esc(prev.tag_name) + " — subiu o build antigo?");
         }
       } else if (any) ok(false, nome + ": <b>" + esc(any.name) + "</b> está incompleto (estado: " + esc(any.state) + ") — envie de novo");
+      else if (notYet(k, verOf(L.tag_name))) ok(false, nome + ": começa na versão " + esc(CFG.downloads[k].desde), true);
       else ok(false, nome + ": nenhum arquivo nesta release com o nome esperado (padrão <code>" + esc(CFG.downloads[k].padrao) + "</code>)");
     });
     if (prev) ok(verOf(L.tag_name) !== verOf(prev.tag_name), "Versão anterior: " + esc(prev.tag_name));
@@ -284,7 +316,7 @@
     box.innerHTML = "<h3>Conferência da release</h3><ul class=\"rc-list\">" + checks.join("") + "</ul>" +
       "<div class=\"rc-table\"><table><thead><tr><th>Arquivo</th><th>Tamanho</th><th>Estado</th><th>Enviado em</th><th>SHA-256</th><th>Baixados</th></tr></thead><tbody>" +
       rows.join("") + "</tbody></table></div>" +
-      "<label class=\"rc-drop\" id=\"rc-drop\"><input type=\"file\" multiple hidden>Arraste aqui o .zip / .apk do seu PC (ou clique) para conferir se é " +
+      "<label class=\"rc-drop\" id=\"rc-drop\"><input type=\"file\" multiple hidden>Arraste aqui o .zip / .apk / .tar.gz do seu PC (ou clique) para conferir se é " +
       "exatamente o arquivo que subiu. Nada é enviado: a conta é feita no próprio navegador.</label>" +
       "<p class=\"rc-foot\"><button type=\"button\" class=\"btn btn--ghost\" id=\"rc-reload\">Consultar de novo</button>" +
       "<a href=\"https://github.com/" + esc(CFG.releases.repo) + "/releases\" target=\"_blank\" rel=\"noopener\">Abrir as Releases</a></p>";
@@ -628,6 +660,7 @@
   var saved = null;
   try { saved = localStorage.getItem("elementais.lang"); } catch (e) {}
   var nl = (navigator.language || "pt").toLowerCase();
+  setPlatform(plat);
   startDownloads();
   setLang(saved || (nl.indexOf("pt") === 0 ? "pt" : "en"));
 })();

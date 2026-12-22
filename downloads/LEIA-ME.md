@@ -9,5 +9,6 @@ Nesse caso o site procura aqui, com **exatamente** estes nomes (ou os de `assets
 |------------|------------------------------------|
 | Windows    | `Elementais-Erddran-Windows.zip`   |
 | Android    | `Elementais-Erddran.apk`           |
+| Linux      | `Elementais-Erddran-Linux.tar.gz`  |
 
 > **Limite do GitHub:** cada arquivo dentro do repositório pode ter no máximo **100 MB**. Nas Releases, até 2 GB.

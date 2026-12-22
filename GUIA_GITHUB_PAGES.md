@@ -15,7 +15,7 @@ assets/js/config.js      VERSÃO, DATA e LINKS DE DOWNLOAD  ← é o único arqu
 assets/js/i18n.js        textos em inglês (o português está no index.html)
 assets/js/main.js        animações, galeria, idioma e botões de download
 assets/img/...           prints e artes do jogo
-downloads/               PASTA RESERVADA para o .zip do Windows e o .apk do Android
+downloads/               PASTA RESERVADA para o .zip do Windows, o .apk do Android e o .tar.gz do Linux
 GUIA_GITHUB_PAGES.md     este guia
 ```
 
@@ -80,15 +80,17 @@ recente: versão, data, tamanho e link de cada arquivo. Não precisa editar nada
    - **Windows:** *File › Build Settings › Windows* › Build. Compacte **a pasta inteira** do build em
      `Elementais-Erddran-Windows.zip`.
    - **Android:** *File › Build Settings › Android* › Build → renomeie para `Elementais-Erddran.apk`.
+   - **Linux (a partir da 0.4.6):** no Unity, *Elementais › Gerar Executável (Linux)*. Use o
+     `Elementais-<versão>-Linux.tar.gz` como sai, sem renomear nem recompactar em `.zip`.
 2. No repositório, clique em **Releases** (coluna da direita) › **Draft a new release**.
 3. Em **Choose a tag**, digite a versão (ex.: `v0.3`) e clique em **Create new tag**. Título: "Elementais v0.3".
-4. Arraste o `.zip` e o `.apk` para **Attach binaries**. **Espere as barras de envio terminarem** e só então
+4. Arraste o `.zip`, o `.apk` e o `.tar.gz` para **Attach binaries**. **Espere as barras de envio terminarem** e só então
    clique em **Publish release**.
 
 O nome da tag vira a versão do site (`v0.3` → "Versão 0.3"). Os arquivos são reconhecidos pelo nome: o do Windows
-precisa ter "windows" e terminar em `.zip`; o do Android terminar em `.apk` (padrões em `assets/js/config.js`).
-Se uma release sair só com um dos arquivos, o botão da outra plataforma continua oferecendo a versão anterior
-e avisa isso embaixo do botão.
+precisa ter "windows" e terminar em `.zip`; o do Android terminar em `.apk`; o do Linux ter "linux" e terminar em `.tar.gz` (padrões em `assets/js/config.js`).
+Se uma release sair sem o arquivo de uma plataforma, o botão dela continua oferecendo a versão anterior e avisa isso
+embaixo do botão. O histórico de cada plataforma só mostra as releases que têm o arquivo dela.
 
 ## 6. Conferir se a versão nova subiu certo
 
@@ -101,7 +103,7 @@ Abra o site com **`?status`** no fim do endereço, por exemplo
 - tamanho comparado com a versão anterior (diferença grande = talvez seja o build errado) e aviso se o arquivo
   for idêntico ao da versão anterior;
 - a versão que o site está mostrando para os visitantes;
-- **arraste o `.zip`/`.apk` do seu PC** na área tracejada: o navegador calcula o SHA-256 e compara com o do
+- **arraste o `.zip`/`.apk`/`.tar.gz` do seu PC** na área tracejada: o navegador calcula o SHA-256 e compara com o do
   GitHub. "✓ igual ao arquivo do PC" = o que subiu é exatamente o seu arquivo. Se for o de uma versão antiga,
   o painel diz qual. Nada é enviado: a conta é feita no próprio navegador.
 

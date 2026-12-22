@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Elementais: Erddran</title>
-  <meta name="description" content="Elementais: Erddran — plataforma 2D em pixel art, sombria e metroidvania. Baixe para Windows e Android.">
+  <meta name="description" content="Elementais: Erddran — plataforma 2D em pixel art, sombria e metroidvania. Baixe para Windows, Android e Linux (em testes).">
   <meta name="theme-color" content="#0b0a12">
   <link rel="icon" type="image/png" href="assets/img/ui/icone.ico">
   <link rel="apple-touch-icon" href="assets/img/ui/icone.ico">
   <!-- cartao ao compartilhar o link (WhatsApp, Discord, redes) -->
   <meta property="og:title" content="Elementais: Erddran">
-  <meta property="og:description" content="Escolha sua classe e acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows e Android.">
+  <meta property="og:description" content="Escolha sua classe e acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows, Android e Linux (em testes).">
   <meta property="og:image" content="assets/img/prints/patio.png?v=3">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
       <a class="btn btn--gold" href="#baixar" data-i18n="hero.download">Baixar agora</a>
       <a class="btn btn--ghost" href="#galeria" data-i18n="hero.see">Ver imagens</a>
     </div>
-    <p class="hero__platforms"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip" data-i18n="hero.players">1 a 3 jogadores</span><span class="chip" id="hero-version">v0.1</span></p>
+    <p class="hero__platforms"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip" data-i18n="hero.linux">Linux (em testes)</span><span class="chip" data-i18n="hero.players">1 a 3 jogadores</span><span class="chip" id="hero-version">v0.1</span></p>
   </div>
   <a class="scroll-cue" href="#jogo" aria-label="Rolar"><span></span></a>
 </section>
@@ -238,7 +238,7 @@
       <article class="card spot reveal"><h3 data-i18n="feat.3.t">Segredos</h3><p data-i18n="feat.3.d">Paredes falsas, túneis alagados e salas que não estão no mapa.</p></article>
       <article class="card spot reveal"><h3 data-i18n="feat.4.t">Forja Rúnica</h3><p data-i18n="feat.4.d">Restaure o que quebrou e melhore suas armas e armaduras.</p></article>
       <article class="card spot reveal"><h3 data-i18n="feat.5.t">Morrer tem preço</h3><p data-i18n="feat.5.d">Suas moedas ficam com a sua sombra. Volte para buscá-las.</p></article>
-      <article class="card spot reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse ou controle no Windows. Toque no Android.</p></article>
+      <article class="card spot reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse ou controle no Windows e no Linux. Toque no Android.</p></article>
     </div>
   </div>
 </section>
@@ -278,7 +278,7 @@
       <div><dt data-i18n="net.r5.t">Descansem juntos</dt><dd data-i18n="net.r5.d">Os inimigos só voltam quando todos descansam ou todos caem.</dd></div>
       <div><dt data-i18n="net.r6.t">Se o anfitrião sair</dt><dd data-i18n="net.r6.d">A sala fecha, e o personagem de cada um fica salvo.</dd></div>
     </dl>
-    <p class="fine reveal" data-i18n="net.fine">Todos precisam da mesma versão do jogo, no Windows ou no Android. Na mesma rede local, também dá para entrar pelo endereço IP.</p>
+    <p class="fine reveal" data-i18n="net.fine">Todos precisam da mesma versão do jogo, no Windows, no Linux ou no Android. Na mesma rede local, também dá para entrar pelo endereço IP.</p>
   </div>
 </section>
 
@@ -392,29 +392,64 @@
       <p class="beta-box__title"><span class="beta-tag">BETA</span> <span data-i18n="beta.title">Jogo em beta</span></p>
       <p data-i18n="beta.text">Espere falhas, quedas de conexão no multiplayer e mudanças grandes entre uma versão e outra.</p>
     </div>
-    <p class="lead reveal"><span data-i18n="dl.version">Versão</span> <strong id="dl-version">0.1</strong> · <span id="dl-date"></span></p>
-    <div class="platforms">
-      <article class="platform spot reveal" data-platform="windows">
+    <!-- plataforma: os botoes trocam o painel e o historico (main.js, setPlatform) -->
+    <div class="plat-tabs reveal" role="tablist" aria-label="Plataforma">
+      <button type="button" class="plat-tab" role="tab" id="tab-windows" data-plat="windows" aria-controls="plat-windows" aria-selected="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></svg>
-        <h3>Windows <span class="beta-tag">BETA</span></h3>
-        <p class="req" data-req="windows">Windows 10 / 11 (64 bits)</p>
-        <a class="btn btn--gold dl-btn" href="#" data-dl="windows"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
-        <p class="dl-info" data-info="windows" aria-live="polite"></p>
-        <p class="note" data-i18n="dl.win.note">Descompacte o .zip e abra o executável. Se o Windows avisar, clique em “Mais informações” › “Executar assim mesmo”.</p>
-      </article>
-      <article class="platform spot reveal" data-platform="android">
+        <span class="plat-tab__name">Windows</span>
+      </button>
+      <button type="button" class="plat-tab" role="tab" id="tab-android" data-plat="android" aria-controls="plat-android" aria-selected="false" tabindex="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38L16.9 9.13a11.4 11.4 0 0 0-9.8 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/></svg>
-        <h3>Android <span class="beta-tag">BETA</span></h3>
-        <p class="req" data-req="android">APK · Android</p>
-        <a class="btn btn--gold dl-btn" href="#" data-dl="android"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
-        <p class="dl-info" data-info="android" aria-live="polite"></p>
-        <p class="note" data-i18n="dl.apk.note">Abra o .apk no celular e permita “instalar apps desconhecidos” para o navegador quando o Android pedir.</p>
-      </article>
+        <span class="plat-tab__name">Android</span>
+      </button>
+      <button type="button" class="plat-tab" role="tab" id="tab-linux" data-plat="linux" aria-controls="plat-linux" aria-selected="false" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C9.4 2 7.9 3.9 7.9 6.4c0 2.3-.3 3.5-1.500 5.300C5.200 13.500 4.600 15.200 4.700 17L3 19.600c-.4.6 0 1.200.7 1.300l3.500.7c.8.2 1.600-.1 2-.8h5.600c.4.7 1.200 1 2 .8l3.500-.7c.7-.1 1.100-.7.7-1.300L19.300 17c.1-1.800-.5-3.500-1.700-5.300-1.200-1.800-1.500-3-1.500-5.300C16.100 3.900 14.600 2 12 2Zm-1.500 3.300a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200Zm3 0a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200ZM12 8l1.900 1.100L12 10.500l-1.900-1.400L12 8Zm0 3.700c2.200 0 3.700 2.300 3.700 4.700 0 1.200-.4 2.100-1 2.700H9.300c-.6-.6-1-1.500-1-2.700 0-2.400 1.500-4.700 3.700-4.700Z"/></svg>
+        <span class="plat-tab__name">Linux</span>
+        <span class="test-tag" data-i18n="dl.lin.tag">EM TESTES</span>
+      </button>
     </div>
-    <!-- historico: todas as releases publicadas, a mais recente em destaque (main.js, renderHistory) -->
+    <article class="platform" role="tabpanel" id="plat-windows" data-platform="windows" aria-labelledby="tab-windows">
+      <h3>Windows <span class="beta-tag">BETA</span></h3>
+      <p class="req" data-req="windows">Windows 10 / 11 (64 bits)</p>
+      <a class="btn btn--gold dl-btn" href="#" data-dl="windows"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+      <p class="dl-info" data-info="windows" aria-live="polite"></p>
+      <p class="note" data-i18n="dl.win.note">Descompacte o .zip e abra o executável. Se o Windows avisar, clique em “Mais informações” › “Executar assim mesmo”.</p>
+    </article>
+    <article class="platform" role="tabpanel" id="plat-android" data-platform="android" aria-labelledby="tab-android" hidden>
+      <h3>Android <span class="beta-tag">BETA</span></h3>
+      <p class="req" data-req="android">APK · Android</p>
+      <a class="btn btn--gold dl-btn" href="#" data-dl="android"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+      <p class="dl-info" data-info="android" aria-live="polite"></p>
+      <p class="note" data-i18n="dl.apk.note">Abra o .apk no celular e permita “instalar apps desconhecidos” para o navegador quando o Android pedir.</p>
+    </article>
+    <article class="platform" role="tabpanel" id="plat-linux" data-platform="linux" aria-labelledby="tab-linux" hidden>
+      <h3>Linux <span class="test-tag" data-i18n="dl.lin.tag">EM TESTES</span></h3>
+      <p class="req" data-req="linux">64 bits (x86_64) · Ubuntu 22.04 ou mais novo</p>
+      <div class="warn-box">
+        <p class="warn-box__title" data-i18n="dl.lin.warn.t">Versão em fase de testes</p>
+        <p data-i18n="dl.lin.warn">O jogo acabou de chegar ao Linux e pode apresentar diversos erros inesperados: não abrir, falhas de imagem ou de som, controle trocado e quedas.</p>
+      </div>
+      <a class="btn btn--gold dl-btn" href="#" data-dl="linux"><span data-i18n="dl.get">Baixar</span> <small class="dl-size"></small></a>
+      <p class="dl-info" data-info="linux" aria-live="polite"></p>
+      <p class="note" data-i18n="dl.lin.note">Extraia o .tar.gz e abra o Elementais.x86_64. Se ele não abrir, rode no terminal, dentro da pasta do jogo:</p>
+      <code class="cmd">chmod +x Elementais.x86_64 &amp;&amp; ./Elementais.x86_64</code>
+      <div class="distros">
+        <h4 data-i18n="dl.lin.dist">Vai funcionar na minha distro?</h4>
+        <ul>
+          <li><span class="lvl lvl--ok" data-i18n="dl.lin.ok">Suporte oficial</span><span data-i18n="dl.lin.ok.d">Ubuntu 22.04 e 24.04</span></li>
+          <li><span class="lvl lvl--good" data-i18n="dl.lin.good">Muito provável</span><span data-i18n="dl.lin.good.d">Linux Mint 21 e 22, Pop!_OS 22.04 e 24.04, Zorin OS 17 e 18</span></li>
+          <li><span class="lvl lvl--maybe" data-i18n="dl.lin.maybe">Provável</span><span data-i18n="dl.lin.maybe.d">Debian 12 ou mais novo, Fedora, Arch, Manjaro e openSUSE recentes, SteamOS (Steam Deck)</span></li>
+          <li><span class="lvl lvl--risk" data-i18n="dl.lin.risk">Incerto</span><span data-i18n="dl.lin.risk.d">Distros antigas, como Ubuntu 20.04 e Debian 11</span></li>
+          <li><span class="lvl lvl--no" data-i18n="dl.lin.no">Não funciona</span><span data-i18n="dl.lin.no.d">Alpine e outras com musl, Raspberry Pi e outros ARM</span></li>
+        </ul>
+        <p class="note" data-i18n="dl.lin.fine">“Suporte oficial” é o que a Unity, o motor do jogo, garante. Os outros níveis são estimativas, ainda sem teste.</p>
+        <p class="note" data-i18n="dl.lin.hw">Placa de vídeo: NVIDIA com o driver oficial ou AMD com o Mesa, com Vulkan ou OpenGL 3.2. Intel não está na lista oficial.</p>
+      </div>
+    </article>
+    <!-- historico: releases que tem arquivo da plataforma escolhida, a mais recente em destaque (main.js, renderHistory) -->
     <div class="history reveal" id="history" hidden>
-      <h3 data-i18n="dl.hist.title">Histórico de versões</h3>
-      <p class="history__lead" data-i18n="dl.hist.lead">Todas as versões já publicadas continuam disponíveis para baixar.</p>
+      <h3><span data-i18n="dl.hist.title">Histórico de versões</span> · <span id="history-plat">Windows</span></h3>
+      <p class="history__lead" id="history-lead"></p>
       <ol class="history__list" id="history-list"></ol>
     </div>
     <!-- conferencia da release: so aparece com ?status no endereco (main.js, relcheckRender) -->
@@ -443,8 +478,8 @@
   <button type="button" class="lightbox__nav next" aria-label="Próximo">›</button>
 </div>
 
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/i18n.js?v=7"></script>
-<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/i18n.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
