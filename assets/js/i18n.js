@@ -7,6 +7,7 @@ window.I18N = {
   pt: {
     "dl.soon": "Em breve",
     "dl.get": "Baixar",
+    "dl.info.latest": "✓ Versão mais recente",
     "dl.info.ok": "✓ Versão {v} · publicada em {d}",
     "dl.info.old": "Versão {v} · a {n} ainda não saiu para esta plataforma",
     "dl.info.none": "Ainda não disponível na versão {n}",
@@ -27,6 +28,7 @@ window.I18N = {
     "date.locale": "en-US",
 
     "dl.soon": "Coming soon",
+    "dl.info.latest": "✓ Latest version",
     "dl.info.ok": "✓ Version {v} · released {d}",
     "dl.info.old": "Version {v} · {n} isn't out for this platform yet",
     "dl.info.none": "Not available in version {n} yet",

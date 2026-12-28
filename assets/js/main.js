@@ -97,7 +97,8 @@
       if (s && s.ok && s.ver) {
         info.textContent = s.older ? fill("dl.info.old", { v: s.ver, n: ver })
                                    : fill("dl.info.ok", { v: s.ver, d: fmtDate(s.date) });
-      } else if (s && s.ok) info.textContent = fill("dl.info.ok", { v: ver, d: fmtDate(date) });   // reserva do config.js
+      } else if (s && s.ok && /\/releases\/latest\//.test(s.href)) info.textContent = T("dl.info.latest");   // reserva: sempre a mais nova
+      else if (s && s.ok) info.textContent = fill("dl.info.ok", { v: ver, d: fmtDate(date) });   // reserva do config.js
       else info.textContent = notYet(k, ver) ? fill("dl.info.from", { n: CFG.downloads[k].desde }) : REL ? fill("dl.info.none", { n: ver }) : "";
     });
     renderHistory();
@@ -221,21 +222,33 @@
     }
     return null;
   }
-  function loadReleases(force) {
+  // Ultima resposta boa do GitHub, guardada no navegador: aparece na hora ao reabrir o site e vale se o GitHub nao
+  // responder (a API publica aceita 60 consultas por hora por internet, e redes de celular dividem esse limite).
+  var RELKEY = "elementais.releases", RELFRESH = 300000;   // por 5 minutos nem consulta de novo
+  function savedReleases() {
+    try {
+      var h = JSON.parse(localStorage.getItem(RELKEY) || "null");
+      return h && h.repo === CFG.releases.repo && h.list && h.list.length ? h : null;
+    } catch (e) { return null; }
+  }
+  function saveReleases(list) {
+    var slim = list.map(function (r) {
+      return { tag_name: r.tag_name, name: r.name, published_at: r.published_at, draft: r.draft, body: r.body,
+        assets: (r.assets || []).map(function (a) {
+          return { name: a.name, state: a.state, size: a.size, browser_download_url: a.browser_download_url,
+                   updated_at: a.updated_at, digest: a.digest, download_count: a.download_count };
+        }) };
+    });
+    try { localStorage.setItem(RELKEY, JSON.stringify({ repo: CFG.releases.repo, t: Date.now(), list: slim })); } catch (e) {}
+  }
+  function fetchReleases() {
     var repo = CFG.releases && CFG.releases.repo;
     if (!repo || !window.fetch) return Promise.reject(new Error("releases.repo vazio no config.js"));
-    var key = "elementais.releases", hit = null;
-    // guarda a resposta por 5 minutos (a API publica aceita 60 consultas por hora por visitante)
-    try { hit = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
-    if (!force && hit && hit.repo === repo && Date.now() - hit.t < 300000) return Promise.resolve(hit.list);
     return fetch("https://api.github.com/repos/" + repo + "/releases?per_page=100", {
       headers: { Accept: "application/vnd.github+json" }, cache: "no-store"
     }).then(function (r) {
       if (!r.ok) throw new Error("GitHub respondeu " + r.status + (r.status === 403 ? " (limite de consultas; tente em alguns minutos)" : ""));
       return r.json();
-    }).then(function (list) {
-      try { sessionStorage.setItem(key, JSON.stringify({ repo: repo, t: Date.now(), list: list })); } catch (e) {}
-      return list;
     });
   }
   function applyReleases(list) {
@@ -258,13 +271,54 @@
     refreshDownloads();
   }
   function startDownloads(force) {
-    return loadReleases(force).then(applyReleases).catch(function (e) {
+    var hit = relcheck ? null : savedReleases();   // no ?status so vale a resposta de agora
+    if (hit) {
+      try { applyReleases(hit.list); } catch (e) { hit = null; }
+      if (hit && REL && verLess(REL.ver, CFG.versao || "0")) { hit = null; REL = null; }   // config.js mais novo que o guardado
+      if (!force && hit && Math.abs(Date.now() - hit.t) < RELFRESH) return Promise.resolve();
+    }
+    return fetchReleases().then(function (list) {
+      applyReleases(list);
+      saveReleases(list);
+    }).catch(function (e) {
+      if (hit) return;   // continua com a ultima resposta boa
       REL = null;
       if (relcheck) relcheck.error = (e && e.message) || "sem resposta";
       checkDownloads();
       refreshDownloads();
     });
   }
+
+  /* ------------------------------------------------------------ pagina sempre atual */
+  // Ao reabrir, o navegador pode devolver a pagina guardada de dias atras sem perguntar ao servidor. Aqui ela confere:
+  // se os numeros ?v= do index.html publicado mudaram, recarrega sozinha (no maximo uma vez por minuto, sem laco).
+  function pageSig(html) { return (html.match(/assets\/(?:css|js)\/[\w.-]+\?v=\d+/g) || []).join("|"); }
+  var mySig = pageSig($$('link[rel="stylesheet"], script[src]').map(function (e) {
+    return e.getAttribute("href") || e.getAttribute("src");
+  }).join(" "));
+  function checkPage() {
+    if (!window.fetch || !/^https?:/.test(location.protocol)) return;
+    fetch(location.pathname + location.search, { cache: "reload" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+      var sig = pageSig(html), last = 0;
+      if (!sig || sig === mySig) return;
+      try {
+        last = +sessionStorage.getItem("elementais.reload") || 0;
+        if (Math.abs(Date.now() - last) < 60000) return;
+        sessionStorage.setItem("elementais.reload", Date.now());
+      } catch (e) { return; }
+      location.reload();
+    }).catch(function () {});
+  }
+  // aba que ficou aberta, ou voltou da memoria do navegador: confere de novo
+  var checkedAt = Date.now();
+  function comeBack() {
+    if (document.visibilityState === "hidden" || Math.abs(Date.now() - checkedAt) < RELFRESH) return;
+    checkedAt = Date.now();
+    checkPage();
+    if (!relcheck) startDownloads();
+  }
+  document.addEventListener("visibilitychange", comeBack);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) comeBack(); });
 
   /* ------------------------------------------------------------ conferencia da release (?status) */
   // Painel para o autor conferir uma versao nova: abra o site com ?status no fim do endereco. So em portugues.
@@ -327,7 +381,6 @@
     drop.addEventListener("dragleave", function () { drop.classList.remove("is-over"); });
     drop.addEventListener("drop", function (e) { e.preventDefault(); drop.classList.remove("is-over"); take(e.dataTransfer.files); });
     $("#rc-reload").addEventListener("click", function () {
-      try { sessionStorage.removeItem("elementais.releases"); } catch (e) {}
       startDownloads(true);
     });
   }
@@ -662,5 +715,6 @@
   var nl = (navigator.language || "pt").toLowerCase();
   setPlatform(plat);
   startDownloads();
+  checkPage();
   setLang(saved || (nl.indexOf("pt") === 0 ? "pt" : "en"));
 })();

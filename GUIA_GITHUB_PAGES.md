@@ -107,11 +107,11 @@ Abra o site com **`?status`** no fim do endereço, por exemplo
   GitHub. "✓ igual ao arquivo do PC" = o que subiu é exatamente o seu arquivo. Se for o de uma versão antiga,
   o painel diz qual. Nada é enviado: a conta é feita no próprio navegador.
 
-O site guarda a consulta por 5 minutos; no painel, **Consultar de novo** busca na hora.
+O site guarda a última resposta do GitHub no navegador e consulta de novo depois de 5 minutos; no painel, **Consultar de novo** busca na hora.
 
 ## 7. Sem internet / sem Releases (reserva)
 
-Se o GitHub não responder, o site usa o `assets/js/config.js`: `versao` e `data`, o `link` de cada plataforma
+Se o GitHub não responder, o site mostra a última resposta que o navegador guardou. Se não houver nenhuma, usa o `assets/js/config.js`: `versao` e `data`, o `link` de cada plataforma
 (se preenchido) ou o arquivo na pasta `downloads/` (até 100 MB, que é o limite do GitHub dentro do repositório).
 
 ## 8. Extras (opcional)
@@ -132,5 +132,6 @@ Se o GitHub não responder, o site usa o `assets/js/config.js`: `versao` e `data
 | Imagens não aparecem | O GitHub diferencia maiúsculas de minúsculas: o nome do arquivo tem que ser igual ao do HTML. |
 | Botão continua "EM BREVE" | O nome do arquivo em `downloads/` precisa ser igual ao do `config.js`. Recarregue com `Ctrl+F5`. |
 | Mudança não aparece | Espere o ✔ verde na aba **Actions** e recarregue com `Ctrl+F5`. |
+| Mudou um `.js` ou `.css` do site | Aumente o número `?v=` dele no `index.html`: quem estiver com a página antiga guardada recarrega sozinho. |
 | Windows diz que o app "pode ser perigoso" | Normal para jogos sem assinatura digital: "Mais informações" › "Executar assim mesmo". |
 | Android não instala o APK | Permita "Instalar apps desconhecidos" para o navegador/gerenciador de arquivos usado. |
