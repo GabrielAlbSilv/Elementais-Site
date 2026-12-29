@@ -10,6 +10,9 @@ para **Windows**, **Android** e **Linux** (em testes, a partir da 0.4.6). Feito 
   marcadas como *pre-release*. Tags antigas `mp-v…` contam como versão normal.
 - Baixar: três botões (Windows, Android, Linux) trocam o painel e o histórico; o histórico só lista as releases que
   têm o arquivo da plataforma escolhida. O site abre na plataforma do visitante.
+- Histórico: as 5 versões mais novas da plataforma em "Versões recentes", o resto em "Versões antigas".
+- Changelogs: uma mini-tela por versão, aberta pelo histórico (conteúdo em `changelog/<versão>.html`), geradas por `ferramentas/changelog.py` a partir de `changelog/dados/`
+  (guia, passo 9).
 - Repositório das Releases, nomes dos arquivos, reserva e trailer: **`assets/js/config.js`**.
 - Textos em inglês: `assets/js/i18n.js` (o português está no `index.html`).
 

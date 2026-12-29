@@ -1,0 +1,26 @@
+versao = 0.4.0
+plataformas = Windows, Android
+publicada = 2026-12-15T21:23Z
+titulo = Até três jogadores || Up to three players
+resumo = O multijogador passa a fazer parte do jogo. A equipe adaptou a Fortaleza inteira para até três pessoas, com inimigos, itens e progresso divididos entre todos. || Multiplayer becomes part of the game. The team adapted the whole Fortress for up to three people, sharing enemies, items and progress.
+capa = online-salao
+
+[imagens]
+! online || Três jogadores no Pátio Queimado (imagem de uma versão posterior) || Three players in the Burnt Courtyard (image from a later version)
+! online-salao || O grupo no Salão da Convergência (imagem de uma versão posterior) || The group in the Hall of Convergence (image from a later version)
+
+[online]
+- **Criar ou entrar em uma sala** com um código. || **Create or join a room** with a code.
+- Quem cria a sala usa o próprio save; os convidados têm personagens próprios, com nome à escolha. || The host plays on their own save; guests have their own characters, with a name of their choice.
+- **Inimigos compartilhados,** com vida e dano que crescem com o número de jogadores. || **Shared enemies,** with health and damage that grow with the number of players.
+- Cada jogador recebe a experiência inteira de cada inimigo. || Every player gets the full experience for each enemy.
+- Itens do chão são de quem pegar primeiro; itens-chave existem um para cada jogador. || Items on the ground go to whoever grabs them first; key items exist once per player.
+- Cada um tem a própria loja, mas a carteira do Cletus é a mesma para todos. || Everyone has their own shop, but Cletus's purse is the same for all.
+- Os inimigos só voltam quando todos morrem ou descansam juntos. || Enemies only return when everyone dies or rests together.
+- Cada jogador tem a própria câmera e pode explorar outra sala. || Each player has their own camera and may explore a different room.
+- Os menus não pausam o jogo; levar dano fecha o menu. || Menus don't pause the game; taking damage closes them.
+- Computador e celular jogam juntos. || Computer and phone play together.
+
+[interface]
+- NOVO JOGO agora pergunta entre offline e multijogador. || NEW GAME now asks between offline and multiplayer.
+- **Aba REDE** nas opções, com o código da sala, os jogadores e a conexão. || **ONLINE tab** in the options, with the room code, the players and the connection.

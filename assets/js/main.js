@@ -109,6 +109,7 @@
   var plat = /android/i.test(navigator.userAgent) ? "android" : /linux/i.test(navigator.userAgent) ? "linux" : "windows";
   function setPlatform(k, focus) {
     plat = k;
+    histOld = false;
     $$(".plat-tab").forEach(function (b) {
       var on = b.getAttribute("data-plat") === k;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -141,6 +142,22 @@
 
   // Historico: uma linha por release que tem o arquivo da plataforma escolhida (mais nova no topo, em destaque) e as
   // notas da release (texto da Release no GitHub), recolhidas. Sem resposta do GitHub = escondido.
+  // As RECENTES mais novas ficam na aba "Versoes recentes"; o resto, em "Versoes antigas". O botao Changelog so aparece na
+  // versao que tem pagina (changelog-lista.js, gerado por ferramentas/changelog.py).
+  var RECENTES = 5, histOld = false, histTabs = $$(".hist-tab");
+  function setHistTab(old, focus) {
+    histOld = old;
+    renderHistory();
+    if (focus) histTabs[old ? 1 : 0].focus();
+  }
+  histTabs.forEach(function (b, i) {
+    b.addEventListener("click", function () { setHistTab(i === 1); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      setHistTab(i === 0, true);
+    });
+  });
   function renderHistory() {
     var box = $("#history"), ol = $("#history-list"), name = PLAT[plat] || plat;
     if (!REL) { box.hidden = true; return; }
@@ -151,7 +168,16 @@
     $("#history-lead").textContent = list.length ? fill("dl.hist.lead", { p: name })
       : notYet(plat, REL.ver) ? fill("dl.hist.from", { p: name, n: CFG.downloads[plat].desde })
       : fill("dl.hist.empty", { p: name });
+    var olds = Math.max(0, list.length - RECENTES), first = histOld && olds ? RECENTES : 0;
+    $("#history-tabs").hidden = !olds;
+    histTabs.forEach(function (b, i) {
+      var on = (first > 0) === (i === 1);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      $("b", b).textContent = i ? olds : Math.min(RECENTES, list.length);
+    });
     list.forEach(function (rel, i) {
+      if (i < first || (!first && i >= RECENTES)) return;
       var li = document.createElement("li");
       li.className = "hist" + (i === 0 ? " hist--latest" : "");
       var head = document.createElement("div");
@@ -178,6 +204,15 @@
       link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
       link.href = a.browser_download_url;
       link.textContent = T("dl.get") + " · " + fmtSize(a.size);
+      var page = (window.CHANGELOGS || {})[(/^mp-/i.test(rel.tag_name || "") ? "mp-" : "") + verOf(rel.tag_name)];
+      if (page) {
+        var log = document.createElement("a");   // abre a mini-tela (changelog.js)
+        log.className = "hist__log";
+        log.href = page;
+        log.textContent = T("dl.hist.log");
+        log.setAttribute("aria-label", T("dl.hist.log") + " " + v.textContent);
+        files.appendChild(log);
+      }
       files.appendChild(link);
       li.appendChild(files);
       var body = String(rel.body || "").trim();

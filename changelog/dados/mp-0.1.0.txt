@@ -1,0 +1,14 @@
+versao = mp-0.1.0
+plataformas = Windows, Android
+publicada = 2026-12-14T18:43Z
+titulo = Primeiro teste do multijogador || First multiplayer test
+resumo = Uma versão separada, com numeração própria, publicada só para testar o jogo pela internet. || A separate build with its own numbering, released only to test the game over the internet.
+nota = A equipe tem poucos registros desta versão de teste. O multijogador completo está descrito no changelog da 0.4.0. || The team kept few records of this test build. The full multiplayer mode is described in the 0.4.0 changelog.
+capa = ../0.4.0/online
+
+[imagens]
+! ../0.4.0/online || Imagem ilustrativa, feita em uma versão posterior || Illustrative image, taken in a later version
+
+[online]
+- **Primeira versão de teste do multijogador,** publicada em beta e à parte da versão offline. || **First multiplayer test build,** released as a beta, apart from the offline version.
+- A numeração separada durou só esta versão. A partir da 0.4.0, offline e online passaram a ser o mesmo jogo. || The separate numbering lasted for this build only. From 0.4.0 on, offline and online are the same game.

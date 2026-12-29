@@ -1,0 +1,73 @@
+versao = 0.4.8
+plataformas = Windows, Android
+publicada = 2026-12-28T19:41Z
+titulo = Fortaleza em ruínas || Fortress in ruins
+resumo = A Fortaleza agora mostra as marcas do ataque. A equipe criou o Armazém, a Cozinha e o Comedouro, os anéis e amuletos e árvores de habilidade completas para as três classes. || The Fortress now bears the scars of the attack. The team created the Storehouse, the Kitchen and the Mess Hall, rings and amulets, and full skill trees for all three classes.
+capa = comedouro
+
+[imagens]
+! ruinas-celas || Bloco das Celas depois do ataque || The Cell Block after the attack
+! ruinas-biblioteca || Biblioteca em ruínas || The Library in ruins
+! ruinas-galeria || Lâminas e estátuas quebradas na Galeria || Blades and broken statues in the Gallery
+! cozinha || O Armazém e a Cozinha || The Storehouse and the Kitchen
+! comedouro || A grande mesa do Comedouro || The great table of the Mess Hall
+! cozinheiro || O Cozinheiro procurando outra faca na despensa || The Cook searching the pantry for another knife
+! faca || A Faca de Cozinha, cravada na pilha de carne || The Kitchen Knife, stuck in the pile of meat
+! cozinhar || A tela de cozinhar || The cooking screen
+! objetos || Objetos do Armazém e da Cozinha || Storehouse and Kitchen objects
+! arvore-soldado || Árvores do Soldado || The Soldier's trees
+! arvore-ladino || Árvores do Ladino || The Rogue's trees
+! arvore-batedor || Árvores do Batedor || The Scout's trees
+! presentes || Presentes de classe || Class gifts
+! carga || Card da capacidade de carga || The carry capacity card
+! ponto || Card do Ponto de Convergência || The Convergence Point card
+
+[mundo]
+- **Fortaleza em ruínas.** Paredes rachadas, rombos, 335 destroços e 18 peças novas. O estrago aumenta no caminho até o Pátio Queimado. || **Fortress in ruins.** Cracked walls, breaches, 335 pieces of debris and 18 new objects. The damage grows on the way to the Burnt Courtyard.
+- **Armazém, Cozinha e Comedouro** no lugar da Casa das Engrenagens e da Casa do Sarilho, com mais de 20 objetos novos e uma grande mesa de banquete. || **Storehouse, Kitchen and Mess Hall** replace the Gear House and the Winch House, with over 20 new objects and a great banquet table.
+- **Papéis soltos** que voam quando alguém passa pela Biblioteca. || **Loose papers** that fly when someone passes through the Library.
+- **Abrigo do Ponto.** Quem descansou não é visto pelos inimigos até sair da luz. || **Shelter of the Point.** After resting, players go unseen by enemies until they leave its light.
+- Pontos comuns se apagam se houver combate por perto. || Common Points go dark if there is combat nearby.
+- As correntes de vento das Ameias e da Galeria Suspensa foram retiradas. || Wind currents were removed from the Battlements and the Hanging Gallery.
+
+[personagem]
+- **Soldado, árvore Espadas:** mais dano com espadas, golpe carregado que pode quebrar a postura, armas que duram mais e o Choque de Lâminas, em que dois golpes se encontram e ninguém se fere. || **Soldier, Swords tree:** more sword damage, a charged attack that may break posture, longer-lasting weapons and Clash of Blades, where two strikes meet and no one is hurt.
+- **Soldado, árvore Muralha:** mais firmeza ao bloquear, mais carga, mais armadura, mais vida e inimigos abertos por mais tempo depois do aparo. || **Soldier, Bulwark tree:** steadier blocking, more carry capacity, armor and health, and enemies left open for longer after a parry.
+- **Ladino, árvore das facas:** mais dano, chance de sangramento e uma faca em cada mão, com 55 quadros de animação próprios. || **Rogue, Knives tree:** more damage, a chance to cause bleeding and a knife in each hand, with 55 animation frames of its own.
+- **Ladino, Investida Pesada:** a cada 40 segundos, uma investida mais forte, que pode quebrar a postura do inimigo ou arrancar a arma da mão dele. || **Rogue, Heavy Dash:** every 40 seconds, a stronger dash that may break an enemy's posture or knock the weapon out of their hand.
+- **Batedor, árvore dos arcos:** tiros mais rápidos, bônus por esperar a mira cheia, chance de poupar a flecha e a Flecha Perfurante, que atravessa inimigos. || **Scout, Bows tree:** faster shots, a bonus for waiting on a full aim, a chance to save the arrow and the Piercing Arrow, which goes through enemies.
+- **Batedor, árvore Sobrevivencialista:** menos risco ao comer carne crua, nado e corrida que cansam menos e poções mais fortes. || **Scout, Survivalist tree:** less risk when eating raw meat, less tiring swimming and running, and stronger potions.
+- **Presentes de classe,** escolhidos ao criar a personagem. A Efígie de Qhorin atrai inimigos, que batem 20% mais forte, e rende 8% a mais de experiência. O Anel da Ordem dos Ladinos aumenta a sorte em 5%. A Varinha de Rabdomante enche vida e estamina ao nadar, uma vez por descanso. || **Class gifts,** chosen at character creation. The Effigy of Qhorin draws enemies, who hit 20% harder, and grants 8% more experience. The Ring of the Rogues' Order raises luck by 5%. The Dowsing Rod restores health and stamina when swimming, once per rest.
+
+[jogabilidade]
+- **Cozinhar.** Uma madeira acende um fogão ou uma fornalha por cinco minutos. A Forja Rúnica também cozinha, sem gastar madeira. || **Cooking.** One piece of wood lights a stove or furnace for five minutes. The Runic Forge also cooks, at no wood cost.
+- **Capacidade de carga.** A Hanna fica mais lenta a partir de 50% da carga e não consegue investir acima de 95%. Força, Resistência e a mochila aumentam o limite. || **Carry capacity.** Hanna slows down past 50% of her load and cannot dash above 95%. Strength, Endurance and the backpack raise the limit.
+- **Envenenamento,** causado por carne crua ou podre. || **Poison,** caused by raw or rotten meat.
+
+[itens]
+- **Anéis e amuletos:** cinco lugares para anéis e três para amuletos, um deles já aberto. || **Rings and amulets:** five ring slots and three amulet slots, one of them already open.
+- **Faca de Cozinha:** rara, pode ser arremessada, e o golpe carregado pode causar sangramento. || **Kitchen Knife:** rare, can be thrown, and its charged attack may cause bleeding.
+- **Carnes e especiarias.** Carne assada cura 2 de vida, e carne podre tratada com especiarias cura 3. As duas dão Força por 30 segundos. Crua ou podre, a carne quase sempre envenena. || **Meats and spices.** Roasted meat heals 2 health, and rotten meat treated with spices heals 3. Both grant Strength for 30 seconds. Raw or rotten meat almost always poisons.
+- **Saco do Cozinheiro,** um capacete muito raro, acompanhado de moscas. O Cletus tem falas próprias para quem o usa. || **The Cook's Sack,** a very rare helmet that comes with its own flies. Cletus has special lines for anyone wearing it.
+
+[inimigos]
+- **Cozinheiro,** inimigo pesado da Cozinha: luta com duas facas e dá barrigadas. Quando arremessa uma faca, vai à despensa buscar outra. || **The Cook,** the Kitchen's heavy enemy: fights with two knives and belly-bumps. After throwing a knife, he goes to the pantry for another.
+- Moscas rondam o Cozinheiro, as carnes e os mortos da Cozinha. || Flies circle the Cook, the meat and the dead in the Kitchen.
+
+[interface]
+- **Tela de habilidades refeita,** com uma coluna por árvore e um ícone para cada nível. || **Skill screen rebuilt,** with one column per tree and an icon for every level.
+- Cards de tutorial para o Ponto de Convergência, a cozinha e a capacidade de carga. || Tutorial cards for the Convergence Point, cooking and carry capacity.
+- Nova conquista oculta. || A new hidden achievement.
+
+[som]
+- **O fogo agora tem som,** com cinco variações, e o Ponto de Convergência tem o dele. || **Fire now has sound,** with five variations, and the Convergence Point has its own.
+
+[balanceamento]
+- A Poção de Cura recupera 1,5 de vida, em vez de 2. || The Healing Potion restores 1.5 health instead of 2.
+- Comida que envenena não cura nem dá Força. || Food that poisons neither heals nor grants Strength.
+
+[online]
+- Todos na sala precisam da versão 0.4.8. || Everyone in the room needs version 0.4.8.
+
+[plataformas]
+- Disponível para Windows e Android. || Available for Windows and Android.

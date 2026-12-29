@@ -1,0 +1,67 @@
+versao = 0.4.7
+plataformas = Windows, Android, Linux
+publicada = 2026-12-24T04:32Z
+titulo = As Solitárias || The Solitaries
+resumo = Um novo começo para a jornada. A equipe criou uma área inteira para aprender o jogo explorando, deu uma arma nova à Hanna e refez a tela inicial. || A new start for the journey. The team created a whole area to learn the game by exploring, gave Hanna a new weapon and rebuilt the title screen.
+capa = ninho
+
+[imagens]
+! menu || A nova tela inicial || The new title screen
+! solitarias || Solitárias, onde a jornada começa || The Solitaries, where the journey begins
+! ninho || Ninho do Vigia, uma das salas opcionais || Watchman's Nest, one of the optional rooms
+! patio-afundado || Pátio Afundado (prévia do mapa) || Sunken Yard (map preview)
+! acordando || A Hanna acordando na cama de palha || Hanna waking up on the straw bed
+! cards || Cards de tutorial com cenas animadas || Tutorial cards with animated scenes
+! correntes || Correntes: chicotada e Puxão || Chains: the whip strike and the Pull
+! correntes-ficha || A ficha das Correntes || The Chains' item sheet
+! grade || A grade selada, redesenhada || The sealed gate, redrawn
+! conquistas || Conquistas com novos alvos || Achievements with new goals
+
+[mundo]
+- **Solitárias:** zona inicial com sete salas e quatro salas opcionais, onde cada trecho ensina uma mecânica. || **The Solitaries:** a starting zone with seven rooms and four optional ones, each stretch teaching one mechanic.
+- **Sete celas atrás das portas,** com inimigos, baús e restos de prisioneiros. || **Seven cells behind the doors,** with enemies, chests and the remains of prisoners.
+- A arma da classe agora está junto de um prisioneiro morto. || The class weapon now lies beside a dead prisoner.
+- **Acabamento de pedra** nos pisos, quinas e galerias do mapa de cima, com limo nas áreas úmidas. || **Stone trim** on floors, corners and galleries of the upper map, with moss in damp areas.
+- A Cela Alagada virou o Corredor Alagado. || The Flooded Cell became the Flooded Corridor.
+- **Grade selada refeita,** com medalhão, correntes e portal de pedra. || **Sealed gate rebuilt,** with a medallion, chains and a stone portal.
+
+[itens]
+- **Correntes,** uma arma rara de longo alcance que golpeia em 180 graus. A habilidade Puxão traz o inimigo para perto. || **Chains,** a rare long-range weapon that strikes across 180 degrees. Its Pull ability drags enemies closer.
+- **Fragmento de Metal Pequeno** no lugar do ferro, com limite de melhoria pela raridade: +5, +3 ou +1. || **Small Metal Fragment** replaces iron, with an upgrade cap by rarity: +5, +3 or +1.
+
+[inimigos]
+- **Soldado Solary mais agressivo:** não foge, entra em fúria com pouca vida, salta, apara com o escudo e cerca em grupo. || **More aggressive Solary Soldier:** never flees, rages at low health, leaps, parries with the shield and surrounds in groups.
+- O besteiro saca uma adaga quando a luta fica próxima. || The crossbowman draws a dagger when the fight gets close.
+- **Prisioneiro Lunari:** o jato mira em qualquer direção, e as bolhas disparam contra a jogadora. || **Lunari Prisoner:** the jet aims in any direction, and the bubbles launch at the player.
+
+[personagem]
+- **A Hanna acorda** na cama de palha ao começar o jogo ou renascer nas Solitárias. || **Hanna wakes up** on the straw bed when the game starts or when she respawns in the Solitaries.
+
+[interface]
+- **Cards de tutorial** com cenas animadas, guardados no Caderno de Hanna. Podem ser desligados nas opções. || **Tutorial cards** with animated scenes, kept in Hanna's Notebook. They can be turned off in the options.
+- **Interface que se afasta:** partes da tela ficam transparentes quando alguém passa por trás. || **HUD that gets out of the way:** parts of the screen turn transparent when someone passes behind them.
+- Avisos menores, no canto esquerdo, e textos mais curtos no celular. || Smaller messages in the left corner, and shorter texts on phones.
+- **Modo Canhoto** nas opções de acessibilidade. || **Left-handed mode** in the accessibility options.
+- Loja, forja, baú e roubo com o mesmo formato de lista e ficha. || Shop, forge, chest and stealing now share the same list and item sheet layout.
+- O nível de melhoria aparece no nome do item em todas as telas. || The upgrade level shows in the item's name on every screen.
+
+[arte]
+- **Tela inicial refeita,** com três cenas que acompanham o progresso: a muralha, o trono vazio e o portão. || **Title screen rebuilt,** with three scenes that follow the player's progress: the wall, the empty throne and the gate.
+
+[som]
+- Tema da Fortaleza Delta refeito, mais triste e quieto, com três minutos. || Delta Fortress theme redone, sadder and quieter, three minutes long.
+
+[balanceamento]
+- **Teto de força dos inimigos por capítulo:** a partir de certo nível, só a Hanna continua crescendo. || **Enemy strength cap per chapter:** past a certain level, only Hanna keeps growing.
+- Golpe no pulo: 30% de chance de atordoar inimigos sem capacete e 6% com capacete. || Jump attack: 30% chance to stun enemies without a helmet and 6% with one.
+- Armas, armaduras, ossos, metal e tochas caem com metade da frequência. || Weapons, armor, bones, metal and torches drop half as often.
+- Itens melhorados valem 25% a mais por nível na venda. || Upgraded items sell for 25% more per level.
+- Conquistas com alvos maiores, e duas novas: Lorde e Iniciação. || Achievements with higher goals, and two new ones: Lord and Initiation.
+
+[bugs]
+- Saves com a bolsa acima do limite podiam perder itens. || Saves with an overfilled bag could lose items.
+- A arma da classe sumia se a bolsa estivesse cheia. || The class weapon vanished if the bag was full.
+- A viagem rápida podia carregar a sala sem inimigos. || Fast travel could load a room with no enemies.
+- A Hanna caía ao passar de uma sala para outra pela corda. || Hanna fell when moving between rooms on the rope.
+- A barra de vida do chefe cobria a barra rápida. || The boss's health bar covered the quick bar.
+- A tela escurecia duas vezes ao passar por algumas portas. || The screen faded twice when going through some doors.

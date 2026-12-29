@@ -1,0 +1,30 @@
+versao = 0.3.17
+plataformas = Windows, Android
+publicada = 2026-12-12T02:54Z
+inclui = 0.3.15 e 0.3.16 || 0.3.15 and 0.3.16
+titulo = Paredes, corredores e água || Walls, corridors and water
+resumo = Uma versão de cenário. A equipe pintou as paredes de todas as salas, criou corredores entre as áreas e deu reflexo e movimento à água. || A scenery build. The team painted the walls of every room, built corridors between areas and gave the water reflections and movement.
+capa = bloco-das-celas
+
+[imagens]
+! bloco-das-celas || Bloco das Celas com a parede pintada (prévia do mapa) || Cell Block with its painted wall (map preview)
+! biblioteca || Biblioteca, com lambris e nichos de livros (prévia do mapa) || The Library, with paneling and book niches (map preview)
+! corredores || Corredores que passam de uma área para outra (prévia do mapa) || Corridors that fade from one area into the next (map preview)
+! agua || Filetes de água e a poça da cela inicial || Trickles of water and the first cell's pool
+
+[mundo]
+- **22 corredores de transição,** em que a pedra e a decoração mudam aos poucos de uma área para a outra. || **22 transition corridors,** where stone and decoration gradually change from one area to the next.
+- Para sair das celas, basta andar até o fim do corredor. || To leave the cells, just walk to the end of the corridor.
+- Sete grades em paredes desabadas foram retiradas. || Seven gates placed on collapsed walls were removed.
+
+[arte]
+- **Paredes pintadas em todas as salas,** cada uma com detalhes da própria área. || **Painted walls in every room,** each with details of its own area.
+- **Água viva:** reflexo onde a água é clara, ondas ao redor de quem entra, rampas e quedas d'água. || **Living water:** reflections where it is clear, ripples around whoever steps in, ramps and waterfalls.
+- Portas e grades vistas de lado, com moldura de pedra, e ferro mais claro. || Side-view doors and gates with stone frames, and lighter iron.
+- O vento da Chaminé dos Ventos ficou visível. || The wind in the Chimney of Winds is now visible.
+
+[bugs]
+- O reflexo da água aparecia por cima da pedra. || Water reflections showed over the stone.
+- A Hanna parecia flutuar ao sair da corrente de vento da Chaminé. || Hanna looked like she was floating when leaving the Chimney's wind.
+- 11 objetos de cenário sobrepostos foram corrigidos. || 11 overlapping scenery objects were fixed.
+- Saves antigos são convertidos para o mapa novo. || Old saves are converted to the new map.

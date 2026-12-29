@@ -1,0 +1,69 @@
+versao = 0.1
+plataformas = Windows, Android
+publicada = 2026-12-08T00:20Z
+titulo = O começo da jornada || Where the journey begins
+resumo = Primeira versão pública. Em poucos dias, a equipe levou o protótipo a um jogo com combate completo, nove áreas, forja, loja, saves e suporte a celular. || The first public build. In a few days the team took the prototype to a game with full combat, nine areas, a forge, a shop, saves and phone support.
+nota = Esta versão reúne os primeiros dias de desenvolvimento, quando ainda não havia um registro de cada mudança. A lista mostra o que a equipe conseguiu recuperar. || This version covers the first days of development, before every change was being logged. The list shows what the team was able to recover.
+capa = salao
+
+[imagens]
+! titulo || A primeira tela inicial com o nome Elementais: Erddran || The first title screen under the name Elementais: Erddran
+! cripta || Cripta dos Caídos || Crypt of the Fallen
+! biblioteca || Biblioteca, com correntes e estantes || The Library, with its chains and shelves
+! salao || A primeira versão do Salão da Convergência || The first version of the Hall of Convergence
+! saves || Carregar jogo, com a imagem da área em cada save || Load game, with the area's picture on each save
+! forja || Forja Rúnica: melhorar armas e armaduras || Runic Forge: upgrading weapons and armor
+! toque || Controles de toque no celular || Touch controls on phones
+
+[jogabilidade]
+- **Combate.** Golpes para cima e para baixo, com quique ao acertar por cima; golpe carregado com 50% a mais de dano; golpe de investida e crítico no pulo. || **Combat.** Upward and downward strikes, with a bounce when hitting from above; charged attack for 50% more damage; dash attack and jump critical.
+- **Ritmo por arma.** Cada tipo de arma tem o próprio tempo, e o espadão quebra a guarda do inimigo. || **Weapon rhythm.** Each weapon type has its own timing, and the greatsword breaks enemy guards.
+- **Arco e arremesso.** Mira com mouse ou teclado, andar mirando, cansaço ao segurar a corda, facas e lança miradas. || **Bow and throwing.** Aim with mouse or keyboard, walk while aiming, get tired holding the string, and aim knives and the spear.
+- **Lança.** Estocadas em vários ângulos e arremesso; ela precisa ser recolhida depois. || **Spear.** Thrusts at several angles and a throw; it has to be picked up afterwards.
+- **Corrida** automática ou manual, com derrapagem ao virar. || **Sprint,** automatic or manual, with a skid when turning around.
+- **Sombra.** Ao morrer, uma sombra guarda as moedas no lugar da queda. || **Shadow.** On death, a shadow keeps the coins where the player fell.
+- **Durabilidade.** Armas gastam e quebram; armas quebradas perdem força até o conserto. || **Durability.** Weapons wear down and break; broken ones lose power until repaired.
+- **Armadura refeita.** Cada peça absorve uma parte de todo golpe, no lugar do bloqueio por sorte. || **Armor rework.** Each piece absorbs part of every hit, replacing the old chance-based block.
+- **Câmera e plataformas.** Olhar para baixo e para cima, e descer pelas plataformas de madeira. || **Camera and platforms.** Look up and down, and drop through wooden platforms.
+
+[personagem]
+- **Hanna** passa a ser a protagonista, com retrato e expressões na tela de jogo. || **Hanna** becomes the protagonist, with a portrait and expressions on the HUD.
+
+[itens]
+- Lança, mochila de viagem, cota de malha, flechas, facas de arremesso e poção de vigor. || Spear, travel backpack, chainmail, arrows, throwing knives and stamina potion.
+- Fragmento de ferro para a forja; asas de morcego e ossos como materiais. || Iron fragment for the forge; bat wings and bones as materials.
+- Moedas de cobre, prata e ouro numa carteira própria, sem ocupar a bolsa. || Copper, silver and gold coins in their own purse, taking no bag space.
+- **Barra rápida em cruz,** com quatro espaços de três itens, e itens que se arrastam com mouse ou dedo. || **Cross-shaped quick bar** with four slots of three items each, and drag and drop by mouse or finger.
+
+[inimigos]
+- **Novos:** Esqueleto Arqueiro e morcegos. || **New:** Skeleton Archer and bats.
+- **Inteligência nova.** Inimigos perseguem, procuram, fogem, desviam de flechas, saltam vãos, sobem escadas e voltam ao posto. || **New AI.** Enemies chase, search, flee, dodge arrows, jump gaps, climb ladders and return to their post.
+- **Escudo de verdade.** Inimigos se defendem gastando estamina e podem ter a postura quebrada. || **Real shields.** Enemies block using stamina and can have their posture broken.
+- **Equipamento e nível.** Eles acompanham o nível da jogadora e podem aparecer com armas e armaduras. || **Gear and level.** They scale with the player's level and may show up with weapons and armor.
+- Inimigos mortos só voltam ao descansar, morrer ou abrir o jogo de novo. || Dead enemies only return after resting, dying or reopening the game.
+
+[mundo]
+- Cada área ganhou paleta, fundo e decoração próprios; Ossuário e Engrenagens viraram áreas. || Every area got its own palette, background and decoration; the Ossuary and the Gears became areas.
+- **Salão da Convergência,** a sala segura, com forja, baú rúnico e viagem rápida. || **Hall of Convergence,** the safe room, with a forge, a runic chest and fast travel.
+- **Pontos de Convergência** no lugar das fogueiras. || **Convergence Points** replaced the bonfires.
+- Primeira sala secreta: o Gabinete do Arquivista, com chave e parede falsa. || First secret room: the Archivist's Study, with a key and a false wall.
+- Correntes de ar que balançam panos e correntes, e lançadores de dardos que podem ser destruídos. || Drafts that sway cloth and chains, and dart launchers that can be destroyed.
+- 19 decorações novas e plataformas presas por encaixe, corrente ou apoio. || 19 new decorations and platforms held by sockets, chains or brackets.
+- **Cletus, o vendedor,** com diálogo, voz, oito expressões, compra, venda, recompra e 15 dicas. || **Cletus the merchant,** with dialogue, a voice, eight expressions, buying, selling, buyback and 15 tips.
+
+[interface]
+- Tela inicial nova, cinco espaços de save com imagem da área e conquistas. || New title screen, five save slots with area art, and achievements.
+- Mapa e minimapa, liberados ao achar o mapa da Fortaleza. || Map and minimap, unlocked by finding the Fortress map.
+- Fonte e ponteiro em pixel art, controles que podem ser trocados e mouse em todas as telas. || Pixel art font and cursor, remappable controls and mouse support on every screen.
+
+[bugs]
+- No Android, o save voltava sempre para a primeira fogueira. || On Android, saves always sent the player back to the first bonfire.
+- A barra rápida não era salva. || The quick bar was not being saved.
+- A armadura chegava a anular todo o dano. || Armor could cancel all damage.
+- Inimigos e correntes apareciam flutuando em alguns lugares. || Enemies and chains floated in some places.
+- No celular, a mochila da loja ficava fora de alcance na lista. || On phones, the shop's backpack was out of reach in the list.
+- Descer pelas plataformas falhava em alguns casos. || Dropping through platforms failed in some cases.
+
+[plataformas]
+- Primeiras versões para Windows e Android, com editor da posição dos botões de toque. || First Windows and Android builds, with an editor for the touch button layout.
+- Pulo com a mesma altura em qualquer taxa de quadros e gravação de save mais segura. || Same jump height at any frame rate, and safer save files.

@@ -1,0 +1,47 @@
+versao = 0.4.5
+plataformas = Windows, Android
+publicada = 2026-12-22T16:05Z
+inclui = 0.4.3 e 0.4.4 || 0.4.3 and 0.4.4
+titulo = Fagulha Perdida || Lost Spark
+resumo = Um chefe novo, um pátio em chamas e uma Hanna reanimada do zero. A equipe também abriu o céu da Fortaleza e refez a Torre do Observatório. || A new boss, a courtyard in flames and a Hanna animated from scratch. The team also opened up the Fortress sky and rebuilt the Observatory Tower.
+capa = fagulha
+
+[imagens]
+! fagulha || A luta contra a Fagulha Perdida || The fight against the Lost Spark
+! fagulha-golpes || Alguns golpes do chefe || Some of the boss's attacks
+! patio || O caminho até o Pátio Queimado || The way to the Burnt Courtyard
+! hanna || Animações da Hanna: antes e agora || Hanna's animations: before and now
+! observatorio || A rosácea do Observatório || The Observatory's rose window
+! torre || Os três andares da Torre do Observatório (prévia do mapa) || The three floors of the Observatory Tower (map preview)
+! ceu || O céu animado || The animated sky
+! lua || As oito fases da lua partida || The eight phases of the broken moon
+
+[inimigos]
+- **Fagulha Perdida,** o chefe do Pátio Queimado: uma armadura vazia movida por uma fagulha, em duas fases. || **Lost Spark,** boss of the Burnt Courtyard: an empty suit of armor moved by a spark, in two phases.
+- Ele luta com espadão, bolas de fogo, erupções de chamas e uma lâmina incandescente. || It fights with a greatsword, fireballs, eruptions of flame and a burning blade.
+- **Avisos claros:** silhueta vermelha pode ser aparada, amarela não. || **Clear warnings:** a red silhouette can be parried, a yellow one cannot.
+- O chefe varia os golpes, reage ao que a jogadora faz e aproveita quem para para beber poção. || The boss varies its attacks, reacts to the player and punishes anyone who stops to drink a potion.
+
+[itens]
+- **Fragmento da Runa do Fogo,** recompensa da Fagulha Perdida. || **Fire Rune Fragment,** the reward from the Lost Spark.
+
+[mundo]
+- **Pátio Queimado** e o caminho até ele: Limiar das Cinzas, Escadaria das Cinzas e Subida dos Caídos. || **Burnt Courtyard** and the way to it: the Threshold of Ashes, the Stairway of Ashes and the Ascent of the Fallen.
+- **Portão da Fortaleza,** no fim do pátio. || **Fortress Gate,** at the end of the courtyard.
+- **Torre do Observatório refeita,** com janela gigante para o céu, um planetário que gira e 14 peças novas. || **Observatory Tower rebuilt,** with a giant window to the sky, a turning orrery and 14 new pieces.
+- **Nenhum lugar sem saída.** Cordas presas, blocos rachados e uma passarela dão saída a buracos em que era possível ficar preso. || **No dead ends.** Tied ropes, cracked blocks and a walkway give a way out of pits where players could get stuck.
+- Dois corredores antigos viraram salas escondidas. || Two old corridors became hidden rooms.
+
+[arte]
+- **Hanna reanimada:** de 125 para 295 quadros, com respiração, arranque, freada e golpes emendados. || **Hanna reanimated:** from 125 to 295 frames, with breathing, take-offs, braking and linked attacks.
+- **Céu animado,** com estrelas, nuvens, fumaça e a lua do mundo: duas luas que se chocaram, cercadas por um anel de detritos. || **Animated sky,** with stars, clouds, smoke and the world's moon: two moons that collided, circled by a ring of debris.
+- Os tijolos escurecem aos poucos no caminho até o pátio, com fogo, cinza e fumaça. || Bricks gradually darken on the way to the courtyard, with fire, ash and smoke.
+- Runa do Fogo com desenho próprio. || Fire Rune with an original design.
+- O encaixe das armas na mão foi revisto, e elas somem ao subir escadas. || The way weapons sit in the hand was revised, and they disappear when climbing ladders.
+
+[som]
+- Música própria para o chefe, que muda na segunda fase. || A dedicated boss theme that changes in the second phase.
+- Seis sons de vidro mágico quando ele é ferido. || Six magical glass sounds when it is hurt.
+
+[bugs]
+- A espada atravessava o escudo em várias poses. || The sword passed through the shield in several poses.

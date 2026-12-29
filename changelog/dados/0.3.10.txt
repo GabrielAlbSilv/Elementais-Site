@@ -1,0 +1,49 @@
+versao = 0.3.10
+plataformas = Windows, Android
+publicada = 2026-12-10T02:53Z
+inclui = 0.3 a 0.3.9 || 0.3 to 0.3.9
+titulo = Soldado e Ladino || Soldier and Rogue
+resumo = Chegam as classes. A equipe criou o Soldado e o Ladino, cada um com atributos, equipamento e habilidade própria, e refez a música e os sons do jogo. || Classes arrive. The team created the Soldier and the Rogue, each with its own stats, gear and ability, and redid the game's music and sounds.
+capa = classe-ladino
+
+[imagens]
+! criar-personagem || Criar personagem || Character creation
+! classe-ladino || Escolher classe: a classe fechada aparece como sombra || Class select: the closed class shows as a silhouette
+! roubo-lista || Roubar: o risco de cada item || Stealing: the risk of each item
+! roubo-minijogo || O minijogo do roubo || The stealing minigame
+! arvore || A primeira árvore de habilidades || The first skill tree
+! atributos || Atributos e pontos de nível || Stats and level points
+
+[personagem]
+- **Soldado:** atributos equilibrados, Espada Reta Quebrada e a habilidade Intimidar. || **Soldier:** balanced stats, the Broken Straight Sword and the Intimidate ability.
+- **Ladino:** ágil e frágil, com Adaga, 20 facas, Roupa de Ladrão e a habilidade Roubar. || **Rogue:** quick and frail, with a Dagger, 20 knives, Thief's Garb and the Steal ability.
+- **Intimidar.** Assusta inimigos próximos, dá força extra fora de combate e pode render desconto na loja. || **Intimidate.** Scares nearby enemies, grants extra strength out of combat and can earn a shop discount.
+- **Roubar.** Um minijogo de equilíbrio decide se o item sai do bolso do Cletus. Ser pego aumenta os preços em 20%. || **Steal.** A balancing minigame decides whether the item leaves Cletus's pocket. Getting caught raises prices by 20%.
+- **Árvore de habilidades** por classe, com quatro melhorias para cada habilidade. || **Skill tree** for each class, with four upgrades per ability.
+
+[itens]
+- **Adaga,** que apara golpes sem escudo. || **Dagger,** able to parry without a shield.
+- Espada Reta Quebrada e Roupa de Ladrão Desgastada. || Broken Straight Sword and Worn Thief's Garb.
+- A Espada do Calabouço foi para o Arsenal, com dano 3. || The Dungeon Sword moved to the Armory, with 3 damage.
+
+[mundo]
+- **Vinheta de abertura** do novo jogo: "Prólogo: Fortaleza Delta". || **Opening card** for new games: "Prologue: Delta Fortress".
+- As moedas no chão são iguais às da loja e quebram se caírem em espinhos. || Coins on the ground match the shop's and shatter if they fall on spikes.
+
+[som]
+- Música própria para a tela inicial e temas novos para a Fortaleza e o chefe. || A title screen theme and new themes for the Fortress and the boss.
+- **38 efeitos sonoros refeitos,** com sons mais físicos no lugar dos de 8 bits. || **38 sound effects redone,** with more physical sounds replacing the 8-bit ones.
+
+[interface]
+- Telas de criar personagem e escolher classe. || Character creation and class select screens.
+- Avisos numa caixa com tamanho e opacidade ajustáveis. || Messages in a box with adjustable size and opacity.
+
+[balanceamento]
+- Atributos abaixo de 10 agora penalizam. || Stats below 10 now carry a penalty.
+- A vida dos inimigos acompanha os atributos da Hanna. || Enemy health follows Hanna's stats.
+- Menos itens caindo dos inimigos; o Cletus passa a comprar ferro. || Fewer drops from enemies; Cletus now buys iron.
+- Os pontos de nível só podem ser gastos nos Pontos de Convergência. || Level points can only be spent at Convergence Points.
+
+[bugs]
+- O som de morte da Hanna quase não era ouvido em alto-falantes pequenos. || Hanna's death sound was barely audible on small speakers.
+- O capuz do Ladino cobria os olhos em algumas poses. || The Rogue's hood covered the eyes in some poses.

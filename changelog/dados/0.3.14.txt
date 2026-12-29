@@ -1,0 +1,32 @@
+versao = 0.3.14
+plataformas = Windows, Android
+publicada = 2026-12-10T19:08Z
+titulo = A Fortaleza cresce || The Fortress grows
+resumo = O mapa mais que dobrou de tamanho. A equipe abriu túneis, poços e atalhos entre as áreas e ensinou a Hanna a nadar. || The map more than doubled in size. The team opened tunnels, shafts and shortcuts between areas and taught Hanna to swim.
+capa = mapa
+
+[imagens]
+! mapa || Planta do mapa depois da expansão || Map layout after the expansion
+! objetos || Objetos novos, no tema medieval || New objects, in the medieval theme
+! nado || Animações de nado || Swimming animations
+
+[mundo]
+- **De 15 para 32 salas,** com encruzilhadas, poços verticais e atalhos de volta. || **From 15 to 32 rooms,** with crossroads, vertical shafts and shortcuts back.
+- Os inimigos do mapa passaram de cerca de 71 para 179. || Enemies on the map went from about 71 to 179.
+- Três Pontos de Convergência novos e mais baús. || Three new Convergence Points and more chests.
+- Salas secretas: os Aposentos do Carrasco e a Cela Afogada, que só se alcança por um túnel submerso. || Secret rooms: the Executioner's Quarters and the Drowned Cell, reached only through a submerged tunnel.
+- **Correntes de vento** que erguem ou empurram a Hanna. || **Wind currents** that lift or push Hanna.
+- Três celas do Bloco das Celas agora podem ser visitadas. || Three cells in the Cell Block can now be entered.
+
+[jogabilidade]
+- **Nado.** Água rasa atrasa, água funda se atravessa nadando, e a estamina vira fôlego embaixo d'água. || **Swimming.** Shallow water slows the player, deep water is crossed by swimming, and stamina becomes breath underwater.
+
+[arte]
+- **Tema medieval em tudo.** O telescópio virou esfera armilar, a caldeira virou fornalha e o registro virou sarilho. || **Medieval theme everywhere.** The telescope became an armillary sphere, the boiler a furnace and the valve a winch.
+- Bloco das Celas com fundo novo e grades redesenhadas. || Cell Block with a new background and redrawn bars.
+
+[interface]
+- **Olho do inventário:** esconde a armadura no visual, sem perder a defesa. || **Inventory eye:** hides the armor visually without losing its defense.
+
+[bugs]
+- A capa da armadura aparecia por cima do manto da roupa. || The armor's cape was drawn over the outfit's cloak.

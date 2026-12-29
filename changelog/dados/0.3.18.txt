@@ -1,0 +1,26 @@
+versao = 0.3.18
+plataformas = Windows, Android
+publicada = 2026-12-12T19:03Z
+titulo = Luz e escuridão || Light and darkness
+resumo = A iluminação passa a fazer parte do jogo. A equipe criou luz com sombras de verdade, a tocha, a lanterna e o cinto. || Lighting becomes part of the game. The team created light with real shadows, the torch, the lantern and the belt.
+capa = tocha
+
+[imagens]
+! tocha || A Hanna com a tocha e a lanterna || Hanna with the torch and the lantern
+! tocha-golpes || A tocha também serve de arma || The torch also works as a weapon
+
+[mundo]
+- **Iluminação dinâmica.** Tochas, janelas e a própria Hanna iluminam a sala, e a pedra faz sombra. || **Dynamic lighting.** Torches, windows and Hanna herself light the room, and stone casts shadows.
+- As tochas de parede apagam depois de três golpes, e a luz enfraquece a cada um. || Wall torches go out after three hits, dimming with each one.
+- Câmera mais próxima dentro das celas, com transição suave. || Closer camera inside the cells, with a smooth transition.
+
+[itens]
+- **Tocha:** queima por 5 minutos, empilha até 10 e apaga na água. || **Torch:** burns for 5 minutes, stacks up to 10 and goes out in water.
+- **Lanterna:** não gasta, fica presa no quadril e é vendida pelo Cletus. || **Lantern:** never runs out, hangs from the hip and is sold by Cletus.
+- **Cinto:** um pequeno inventário para itens de ativar, escondido numa das celas. || **Belt:** a small inventory for usable items, hidden in one of the cells.
+
+[interface]
+- Opção de brilho, de 60% a 140%. || Brightness option, from 60% to 140%.
+
+[bugs]
+- O fundo da sala ficava preto ao descansar. || The room's background turned black when resting.

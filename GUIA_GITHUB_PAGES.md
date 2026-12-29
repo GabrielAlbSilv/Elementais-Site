@@ -15,6 +15,8 @@ assets/js/config.js      VERSÃO, DATA e LINKS DE DOWNLOAD  ← é o único arqu
 assets/js/i18n.js        textos em inglês (o português está no index.html)
 assets/js/main.js        animações, galeria, idioma e botões de download
 assets/img/...           prints e artes do jogo
+changelog/               uma página por versão (geradas); os textos ficam em changelog/dados/
+ferramentas/             gerador dos changelogs
 downloads/               PASTA RESERVADA para o .zip do Windows, o .apk do Android e o .tar.gz do Linux
 GUIA_GITHUB_PAGES.md     este guia
 ```
@@ -124,7 +126,42 @@ Se o GitHub não responder, o site mostra a última resposta que o navegador gua
 - **Prints novos:** troque os PNG em `assets/img/prints/` mantendo os nomes (1280×720 para as grandes,
   640×360 para as `_mini`).
 
-## 9. Problemas comuns
+## 9. Changelogs
+
+O histórico mostra as **5 versões mais novas** de cada plataforma em "Versões recentes" e o resto em "Versões antigas".
+Cada versão tem um botão **Changelog**, que abre a mini-tela dela por cima do site. O botão só aparece quando `changelog/<versão>.html` existe.
+Link direto para uma versão: endereço do site + `#changelog-0.4.8`.
+
+**Só entra arte do jogo.** Nenhuma imagem de referência e nenhuma citação a outros jogos ou obras. Os nomes proibidos ficam em
+`2-Projetos_Claude/Elementais-Changelog/citacoes.txt` (um por linha, fora do site): o script recusa publicar e avisa se achar algum.
+
+**Versão nova (caminho normal):** cada entrega do jogo já anota o que mudou em `2-Projetos_Claude/Elementais-Changelog/proxima.txt`
+(regra no `CLAUDE.md` do jogo).
+
+1. Publique a Release no GitHub, como no passo 5.
+2. Abra `ferramentas/Atualizar changelogs.bat` com dois cliques. O `proxima.txt` vira o changelog da versão nova.
+3. Suba o site.
+
+**Sem o `proxima.txt`** (ou com mais de uma versão sem changelog):
+
+1. Publique a Release no GitHub, como no passo 5.
+2. Abra o mesmo `.bat`. Para cada versão sem changelog, ele escreve um **rascunho** com o que foi entregue desde a Release anterior: textos das entregas nas conversas do projeto,
+   imagens enviadas e as notas do `CLAUDE.md` do jogo.
+3. O rascunho fica **fora do site**, em `2-Projetos_Claude/Elementais-Changelog/<versão>.txt`. Revise o texto, junte o que estiver
+   repetido, escreva o inglês depois do `||` e preencha os `??`. Dá para pedir isso ao Claude: "revise o rascunho do changelog da 0.4.9".
+4. Rode `python ferramentas/changelog.py publicar 0.4.9` dentro da pasta do site. O script recusa enquanto houver `??`.
+5. Suba o site.
+
+**Corrigir um texto já publicado:** edite `changelog/dados/<versão>.txt` e rode o `.bat`. Não edite os `.html` de `changelog/`:
+eles são refeitos a cada vez.
+
+Formato do `.txt`: `[secao]`, uma mudança por linha (`- **Título.** texto || **Title.** text`) e imagens em `[imagens]`
+(`! nome || legenda || caption`), com o arquivo em `assets/img/changelog/<versão>/nome.webp`. Seções: `personagem`, `jogabilidade`, `itens`,
+`inimigos`, `mundo`, `arte`, `interface`, `som`, `online`, `balanceamento`, `bugs`, `plataformas`.
+
+Precisa do Python instalado; as imagens também precisam do Pillow (`pip install pillow`).
+
+## 10. Problemas comuns
 
 | Problema | Solução |
 |---|---|

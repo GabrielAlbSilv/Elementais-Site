@@ -1,0 +1,71 @@
+versao = 0.4.6
+plataformas = Windows, Android, Linux
+publicada = 2026-12-23T19:59Z
+titulo = A Fortaleza renovada || The Fortress renewed
+resumo = A maior atualização até aqui. A equipe refez quase todo o mapa, os inimigos comuns, a interface e as trilhas, criou inimigos novos e levou o jogo ao Linux. || The biggest update so far. The team rebuilt most of the map, the common enemies, the interface and the soundtrack, created new enemies and brought the game to Linux.
+capa = salao
+
+[imagens]
+! solary || Soldado Solary || Solary Soldier
+! besteiro || O besteiro Solary || The Solary crossbowman
+! lunari || Prisioneiro Lunari || Lunari Prisoner
+! carrasco || Carrasco do Observatório || Observatory Executioner
+! monstros || Inimigos comuns: antes e agora || Common enemies: before and now
+! ameias || Ameias: antes e depois || Battlements: before and after
+! ameias-noite || As novas ameias e torres || The new battlements and towers
+! salao || O novo Salão da Convergência || The new Hall of Convergence
+! salao-forja || Forja e arca rúnica no Salão || Forge and runic ark in the Hall
+! vento || Túnel de vento || Wind tunnel
+! inventario || Inventário em formato de livro || The book-style inventory
+! subir-de-nivel || Subir de nível || Leveling up
+! viagem || Viagem rápida com imagem de cada lugar || Fast travel with a picture of each place
+! equipamento-solary || Equipamento dos Solaris || Solaris gear
+! rastro || Rastro da investida: antes e depois || Dash trail: before and after
+
+[inimigos]
+- **Soldado Solary,** guarda da Casa Solaris, no Quartel e nas ameias. Luta com espada curta, espada longa, lança ou besta, às vezes com escudo. || **Solary Soldier,** guard of House Solaris, found in the Barracks and on the battlements. Fights with a short sword, longsword, spear or crossbow, sometimes with a shield.
+- **Prisioneiro e Prisioneira Lunari,** elementais da água que atacam com correntes, ondas, jatos e bolhas. A magia gasta a água da sala. || **Lunari Prisoners,** water elementals who attack with chains, waves, jets and bubbles. Their magic uses up the water in the room.
+- **Carrasco do Observatório,** quase duas vezes a altura da Hanna, com um cutelo que causa sangramento. || **Observatory Executioner,** nearly twice Hanna's height, with a cleaver that causes bleeding.
+- **Inimigos pesados:** uma nova categoria entre os comuns e os chefes. || **Heavy enemies:** a new tier between common foes and bosses.
+- Durante a luta, inimigos podem cair na água ou nos espinhos, e reagem a isso. || During fights, enemies can fall into water or spikes, and react to it.
+
+[itens]
+- **Grande Cutelo,** a primeira arma de duas mãos: lendária, rara e com o golpe Corte Profundo. || **Great Cleaver,** the first two-handed weapon: legendary, rare, and with the Deep Cut attack.
+- **Equipamento Solary:** elmo, peitoral, botas, escudo, Espada Longa, Besta e virotes. || **Solary gear:** helmet, chestpiece, boots, shield, Longsword, Crossbow and bolts.
+- **Lágrima Lunari,** material raro deixado pelos prisioneiros. || **Lunari Tear,** a rare material left by the prisoners.
+
+[jogabilidade]
+- **Sangramento** e outros efeitos, com ícone e tempo na tela. || **Bleeding** and other effects, with an icon and timer on screen.
+- **Investida nadando,** em oito direções. || **Swimming dash,** in eight directions.
+- Clicar em um baú próximo abre o baú. || Clicking a nearby chest opens it.
+
+[mundo]
+- **Mapa de cima refeito:** 24 salas e 16 corredores com planta e parede próprias, estátuas gigantes e céu aberto. || **Upper map rebuilt:** 24 rooms and 16 corridors with their own layout and walls, giant statues and open sky.
+- **Celas Escondidas:** três salas secretas na Torre do Observatório, atrás de portas de madeira que se arrombam. || **Hidden Cells:** three secret rooms in the Observatory Tower, behind wooden doors that can be broken down.
+- **Salão da Convergência refeito** como a nave da Casa Solaris, com um novo acender em linhas de fogo rúnico. || **Hall of Convergence rebuilt** as the nave of House Solaris, with a new lighting ritual of runic fire lines.
+- Ameias e torres novas, com merlões de pedra. || New battlements and towers, with stone merlons.
+- **Celas inundadas,** objetos boiando, algas e parede inteira atrás de toda água. || **Flooded cells,** floating objects, algae and solid walls behind all water.
+- Uma revisão de todas as salas corrigiu 268 enfeites repetidos ou fora de lugar. || A pass over every room fixed 268 repeated or misplaced decorations.
+
+[arte]
+- **Esqueleto, carniçal, arqueiro, rato, morcegos e Cletus redesenhados,** com três a seis vezes mais quadros. || **Skeleton, ghoul, archer, rat, bats and Cletus redrawn,** with three to six times more frames.
+- O rastro da investida mostra a roupa e a armadura em uso. || The dash trail shows the outfit and armor being worn.
+- Túneis de vento com respiro de pedra no chão. || Wind tunnels with a stone vent on the floor.
+
+[interface]
+- **Interface reformulada.** O inventário virou um livro com nove seções e uma ficha de item sempre aberta. || **Interface overhaul.** The inventory became a book with nine sections and an always-open item sheet.
+- Viagem rápida com a imagem de cada lugar. || Fast travel with a picture of each place.
+- Controles divididos entre jogo e menus, e textos mais curtos. || Controls split between game and menus, and shorter texts.
+
+[som]
+- **Trilhas com instrumentos e coro gravados:** tela inicial, Fortaleza, Fagulha Perdida e o novo tema do Caminho das Cinzas. || **Soundtrack with recorded instruments and choir:** title screen, Fortress, Lost Spark and the new Path of Ashes theme.
+- Cada sala pode ter a própria música. || Each room can have its own music.
+
+[bugs]
+- Inimigos mortos ficavam no ar ou pela metade na beirada das plataformas. || Dead enemies were left in the air or halfway off platform edges.
+- No menu do Ponto e no editor de toque, uma tela aparecia por cima da outra. || In the Point's menu and the touch editor, one screen showed on top of another.
+- O rodapé dos menus de pausa e multijogador não aparecia. || The footer of the pause and multiplayer menus was missing.
+- Raízes apareciam penduradas no céu aberto. || Roots were hanging from the open sky.
+
+[plataformas]
+- **Primeira versão para Linux,** ainda em testes. || **First Linux build,** still in testing.

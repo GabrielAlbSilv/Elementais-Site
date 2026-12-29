@@ -1,0 +1,25 @@
+versao = 0.2
+plataformas = Windows, Android
+publicada = 2026-12-08T15:43Z
+titulo = Hanna redesenhada || Hanna, redrawn
+resumo = Versão dedicada à arte. A equipe limpou os sprites da Hanna, refez os retratos e deu mais peso ao golpe para baixo. || An art-focused build. The team cleaned up Hanna's sprites, redrew the portraits and gave the downward strike more weight.
+capa = rostos
+
+[imagens]
+! rostos || Retratos da Hanna e do Cletus: antes (em cima) e depois (embaixo) || Hanna's and Cletus's portraits: before (top) and after (bottom)
+! golpe-para-baixo || Os novos quadros do golpe para baixo || The new downward strike frames
+! punho || O punho passa a girar junto com a arma || The fist now turns with the weapon
+! cabecas || Rosto novo da Hanna nas poses do jogo || Hanna's new face across the in-game poses
+
+[arte]
+- **Sprites mais limpos** em todas as 111 poses da Hanna, sem pontos soltos. || **Cleaner sprites** across all 111 of Hanna's poses, with no stray pixels.
+- **Rosto novo,** com os olhos visíveis e a cabeça levemente virada para a câmera. || **New face,** with visible eyes and the head slightly turned to the camera.
+- O punho gira junto com a arma, e as armas quebradas foram refeitas. || The fist turns with the weapon, and broken weapons were redrawn.
+- **Retratos refeitos:** 27 da Hanna e 16 do Cletus. || **Portraits redrawn:** 27 for Hanna and 16 for Cletus.
+- Cabelo e coque redesenhados, e uma nova expressão de cansaço. || Hair and bun redrawn, plus a new tired expression.
+
+[jogabilidade]
+- **Golpe para baixo** com seis tempos e quatro quadros novos, do preparo à volta. || **Downward strike** with six beats and four new frames, from wind-up to recovery.
+
+[bugs]
+- A braçadeira passava por cima da mão em algumas poses. || The bracer covered the hand in some poses.

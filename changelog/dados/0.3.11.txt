@@ -1,0 +1,18 @@
+versao = 0.3.11
+plataformas = Windows, Android
+publicada = 2026-12-10T03:46Z
+titulo = Pontos de Classe || Class Points
+resumo = Atualização curta que dá sentido à árvore de habilidades e deixa o Intimidar mais forte e mais visível. || A short update that gives the skill tree a purpose and makes Intimidate stronger and easier to read.
+capa = pontos-de-classe
+
+[imagens]
+! pontos-de-classe || Árvore de habilidades com os Pontos de Classe || Skill tree with Class Points
+! pisao || Os quadros do pisão, com cada roupa e armadura || The stomp frames, with each outfit and armor
+
+[jogabilidade]
+- **Pontos de Classe.** Um ponto a cada 10 níveis para melhorar a habilidade da classe, na ordem da árvore. || **Class Points.** One point every 10 levels to upgrade the class ability, following the tree's order.
+- **Pisão.** Em combate, o Intimidar ganhou animação própria, com poeira e tremor. || **Stomp.** In combat, Intimidate got its own animation, with dust and a tremor.
+
+[balanceamento]
+- O Intimidar recarrega em 1 minuto em combate e em 30 segundos fora dele. || Intimidate recharges in 1 minute in combat and 30 seconds out of it.
+- A primeira melhoria do Intimidar virou **Guarda Abalada:** 12% de chance de quebrar a guarda dos inimigos próximos. || Intimidate's first upgrade became **Shaken Guard:** a 12% chance to break nearby enemies' guard.

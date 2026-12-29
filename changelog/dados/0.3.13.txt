@@ -1,0 +1,27 @@
+versao = 0.3.13
+plataformas = Windows, Android
+publicada = 2026-12-10T15:26Z
+titulo = Acordar na cela || Waking up in the cell
+resumo = A equipe refez o começo do jogo numa cela alagada e melhorou o uso das duas mãos, do arco e dos arremessos. || The team rebuilt the game's opening in a flooded cell and improved two-handed play, the bow and throwing.
+capa = cela-inicial
+
+[imagens]
+! cela-inicial || A Cela Alagada, onde a partida passou a começar || The Flooded Cell, where the game now begins
+! alternar-maos || O botão de alternar as mãos no celular || The swap hands button on phones
+
+[mundo]
+- **Cela Alagada:** novo ponto de partida, com câmera próxima, um esqueleto encostado na grade e uma poça que escorre quando a grade quebra. || **Flooded Cell:** a new starting point, with a close camera, a skeleton leaning on the bars and a pool that drains once they break.
+- Flechas e facas agora quebram jarros. || Arrows and knives now break jars.
+
+[jogabilidade]
+- **Alternar mãos.** Um botão troca o que está em cada mão. || **Swap hands.** One button swaps what each hand is holding.
+- **Indicador de mira:** branco no tiro comum, vermelho nas habilidades. || **Aim guide:** white for normal shots, red for abilities.
+- O arremesso sai ao soltar o botão, o que dá tempo de mirar. || Throws are released with the button, leaving time to aim.
+- Sem flechas, o arco golpeia de perto. Com a mão vazia, a Hanna dá socos. || With no arrows, the bow strikes up close. With an empty hand, Hanna throws punches.
+
+[arte]
+- Efeitos do Tiro Preciso: brilho dourado, rastro e impacto. || Precise Shot effects: golden glow, trail and impact.
+- **Partículas de experiência** que saem do inimigo e voam até a Hanna. || **Experience particles** that leave the enemy and fly to Hanna.
+
+[interface]
+- Opção para escolher de qual mão sai a habilidade da arma. || Option to choose which hand uses the weapon ability.
