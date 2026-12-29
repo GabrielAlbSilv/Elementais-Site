@@ -498,6 +498,12 @@
     para();
   }
 
+  /* ------------------------------------------------------------ trilha: uma musica de cada vez */
+  var songs = $$(".track audio");
+  songs.forEach(function (s) {
+    s.addEventListener("play", function () { songs.forEach(function (o) { if (o !== s) o.pause(); }); });
+  });
+
   /* ------------------------------------------------------------ trilho das areas */
   var rail = $("#rail");
   $$("[data-rail]").forEach(function (b) {
