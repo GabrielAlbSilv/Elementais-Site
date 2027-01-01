@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Changelog 0.4.9: Qualidade de vida e Bugs | Elementais: Erddran</title>
+  <meta name="description" content="Opções e ajustes pensados para aprimorar a experiência e corrigir problemas.">
+  <meta name="theme-color" content="#0b0a12">
+  <link rel="icon" type="image/png" href="../assets/img/ui/icone.ico">
+  <meta property="og:title" content="Changelog 0.4.9: Qualidade de vida e Bugs | Elementais: Erddran">
+  <meta property="og:description" content="Opções e ajustes pensados para aprimorar a experiência e corrigir problemas.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=13">
+  <link rel="stylesheet" href="../assets/css/changelog.css?v=1609219977">
+  <script>try{if(localStorage.getItem("elementais.lang")==="en")document.documentElement.lang="en"}catch(e){}</script>
+</head>
+<body class="cl">
+<!-- pagina gerada por ferramentas/changelog.py: editar changelog/dados, nao aqui -->
+<header class="nav is-solid">
+  <a class="nav__brand" href="../index.html" aria-label="Elementais: Erddran"><img src="../assets/img/ui/logo_1x.png" alt="Elementais: Erddran" width="200" height="48"></a>
+  <nav class="cl-nav" aria-label="Menu">
+    <a class="cl-nav__cta" href="../index.html#baixar"><span data-l="pt">Baixar</span><span data-l="en" lang="en">Download</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Idioma / Language">EN</button>
+</header>
+<main>
+<section class="cl-hero">
+  <div class="cl-hero__bg" style="background-image:url(../assets/img/changelog/0.4.9/hud.webp?v=69535)"></div>
+  <div class="wrap">
+    <p class="kicker">Changelog · <span data-l="pt">30 de dezembro de 2026</span><span data-l="en" lang="en">December 30, 2026</span></p>
+    <h1><span class="cl-ver">0.4.9</span> <span class="cl-tit"><span data-l="pt">Qualidade de vida e Bugs</span><span data-l="en" lang="en">Quality of Life and Bugs</span></span></h1>
+    <p class="lead" data-l="pt">Opções e ajustes pensados para aprimorar a experiência e corrigir problemas.</p><p class="lead" data-l="en" lang="en">Options and adjustments designed to enhance the user experience and fix issues.</p>
+    <p class="cl-chips"><span class="chip">Windows</span><span class="chip">Android</span></p>
+  </div>
+</section>
+<div class="wrap cl-corpo">
+  <nav class="cl-indice" aria-label="Nesta página">
+    <a href="#imagens"><span data-l="pt">Imagens</span><span data-l="en" lang="en">Images</span> <b>9</b></a>
+    <a href="#jogabilidade"><span data-l="pt">Jogabilidade</span><span data-l="en" lang="en">Gameplay</span> <b>3</b></a>
+    <a href="#itens"><span data-l="pt">Itens</span><span data-l="en" lang="en">Items</span> <b>3</b></a>
+    <a href="#inimigos"><span data-l="pt">Inimigos e chefes</span><span data-l="en" lang="en">Enemies and bosses</span> <b>1</b></a>
+    <a href="#mundo"><span data-l="pt">Mundo e level design</span><span data-l="en" lang="en">World and level design</span> <b>6</b></a>
+    <a href="#arte"><span data-l="pt">Arte e animação</span><span data-l="en" lang="en">Art and animation</span> <b>2</b></a>
+    <a href="#interface"><span data-l="pt">Interface</span><span data-l="en" lang="en">Interface</span> <b>20</b></a>
+    <a href="#som"><span data-l="pt">Som e música</span><span data-l="en" lang="en">Sound and music</span> <b>2</b></a>
+    <a href="#balanceamento"><span data-l="pt">Balanceamento</span><span data-l="en" lang="en">Balance</span> <b>3</b></a>
+    <a href="#plataformas"><span data-l="pt">Plataformas e desempenho</span><span data-l="en" lang="en">Platforms and performance</span> <b>2</b></a>
+  </nav>
+  <div class="cl-texto">
+    <section id="imagens">
+      <h2><span data-l="pt">Imagens</span><span data-l="en" lang="en">Images</span></h2>
+      <div class="cl-galeria">
+      <figure class="cl-fig" style="--ar:2.857"><button type="button" aria-label="Hanna envenenada, com as barras novas"><img src="../assets/img/changelog/0.4.9/hud.webp?v=69535" alt="Hanna envenenada, com as barras novas" width="1600" height="560" loading="lazy"></button><figcaption><span data-l="pt">Hanna envenenada, com as barras novas</span><span data-l="en" lang="en">Hanna poisoned, with the new bars</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:0.889"><button type="button" aria-label="O mapa novo, com o fundo de cada sala"><img src="../assets/img/changelog/0.4.9/mapa.webp?v=61978" alt="O mapa novo, com o fundo de cada sala" width="1280" height="1440" loading="lazy"></button><figcaption><span data-l="pt">O mapa novo, com o fundo de cada sala</span><span data-l="en" lang="en">The new map, with each room's background</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:2.857"><button type="button" aria-label="A barra de vida durante o sangramento"><img src="../assets/img/changelog/0.4.9/sangramento.webp?v=91333" alt="A barra de vida durante o sangramento" width="1600" height="560" loading="lazy"></button><figcaption><span data-l="pt">A barra de vida durante o sangramento</span><span data-l="en" lang="en">The health bar while bleeding</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:4.111"><button type="button" aria-label="Os ícones de efeitos e condições"><img src="../assets/img/changelog/0.4.9/icones.webp?v=40198" alt="Os ícones de efeitos e condições" width="1480" height="360" loading="lazy"></button><figcaption><span data-l="pt">Os ícones de efeitos e condições</span><span data-l="en" lang="en">The effect and condition icons</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:1.943"><button type="button" aria-label="Alguns dos novos baús, abrindo e fechando"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/changelog/0.4.9/baus.parada.webp"><img src="../assets/img/changelog/0.4.9/baus.webp?v=70308" alt="Alguns dos novos baús, abrindo e fechando" width="1088" height="560" loading="lazy"></picture></button><figcaption><span data-l="pt">Alguns dos novos baús, abrindo e fechando</span><span data-l="en" lang="en">Some of the new chests, opening and closing</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:1.680"><button type="button" aria-label="As novas armadilhas e tochas da Fortaleza"><img src="../assets/img/changelog/0.4.9/armadilhas.webp?v=21359" alt="As novas armadilhas e tochas da Fortaleza" width="1680" height="1000" loading="lazy"></button><figcaption><span data-l="pt">As novas armadilhas e tochas da Fortaleza</span><span data-l="en" lang="en">The Fortress's new traps and torches</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:2.000"><button type="button" aria-label="A Hanna, na classe Ladino, com o Broquel"><img src="../assets/img/changelog/0.4.9/broquel.webp?v=34141" alt="A Hanna, na classe Ladino, com o Broquel" width="960" height="480" loading="lazy"></button><figcaption><span data-l="pt">A Hanna, na classe Ladino, com o Broquel</span><span data-l="en" lang="en">Hanna, as a Rogue, with the buckler</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:1.835"><button type="button" aria-label="Os móveis em quatro estados e o estandarte da Casa Solaris"><img src="../assets/img/changelog/0.4.9/moveis.webp?v=63577" alt="Os móveis em quatro estados e o estandarte da Casa Solaris" width="1508" height="822" loading="lazy"></button><figcaption><span data-l="pt">Os móveis em quatro estados e o estandarte da Casa Solaris</span><span data-l="en" lang="en">The furniture in four states and the banner of House Solaris</span></figcaption></figure>
+      <figure class="cl-fig" style="--ar:6.647"><button type="button" aria-label="A lança em várias direções"><img src="../assets/img/changelog/0.4.9/lanca.webp?v=64658" alt="A lança em várias direções" width="1130" height="170" loading="lazy"></button><figcaption><span data-l="pt">A lança em várias direções</span><span data-l="en" lang="en">The spear in several directions</span></figcaption></figure>
+      </div>
+    </section>
+    <section id="jogabilidade" class="cl-sec">
+      <h2><span data-l="pt">Jogabilidade</span><span data-l="en" lang="en">Gameplay</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Sangramento e veneno em golpes.</strong> A vida sai em pulsos, cada um com som próprio. A barra de vida treme e muda de cor: vermelho escuro no sangramento, verde no veneno.</span><span data-l="en" lang="en"><strong>Bleeding and poison in pulses.</strong> Health is lost in bursts, each with its own sound. The health bar shakes and changes color: dark red for bleeding, green for poison.</span></li>
+        <li><span data-l="pt"><strong>Mirar com o arco</strong> cansa o tempo todo. Sem estamina, os braços cedem e a flecha não sai.</span><span data-l="en" lang="en"><strong>Aiming a bow</strong> is tiring the whole time. Out of stamina, her arms give way and the arrow is not fired.</span></li>
+        <li><span data-l="pt"><strong>Portas, grades e paredes pedem uma arma.</strong> O soco não as quebra mais: a parede treme e solta pó, mas não cede. Com arco ou besta, dois tiros fazem tremer portas, grades e paredes frágeis, e o terceiro derruba.</span><span data-l="en" lang="en"><strong>Doors, gates and walls need a weapon.</strong> Bare hands no longer break them: a wall shakes and sheds dust but holds. With a bow or crossbow, two shots shake doors, gates and weak walls, and the third brings them down.</span></li>
+      </ul>
+    </section>
+    <section id="itens" class="cl-sec">
+      <h2><span data-l="pt">Itens</span><span data-l="en" lang="en">Items</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Lança em todas as direções.</strong> Os golpes seguem o mouse, o direcional ou as teclas, no chão e no ar, e a ponta se ajusta ao tamanho do inimigo.</span><span data-l="en" lang="en"><strong>Spear in every direction.</strong> Attacks follow the mouse, the stick or the keys, on the ground and in the air, and the tip adjusts to the enemy's size.</span></li>
+        <li><span data-l="pt"><strong>Broquel, um escudo novo.</strong> Pequeno, leve e feito para aparar: dá mais tempo para acertar o aparo e gasta menos estamina. No bloqueio comum, parte do golpe passa, mas projéteis não. O Ladino agora o encontra no lugar do primeiro escudo; as outras classes o encontram nas Ameias.</span><span data-l="en" lang="en"><strong>Buckler, a new shield.</strong> Small, light and made to parry: it gives you more time to land a parry and costs less stamina. On a plain block part of the blow gets through, but projectiles do not. The Rogue now finds it instead of the starting shield; the other classes can find it on the Battlements.</span></li>
+        <li><span data-l="pt"><strong>Espada Reta Quebrada redesenhada:</strong> a lâmina agora está partida, com dentes, trincas e ferrugem.</span><span data-l="en" lang="en"><strong>Broken Straight Sword redrawn:</strong> the blade is now snapped, notched, cracked and rusty.</span></li>
+      </ul>
+    </section>
+    <section id="inimigos" class="cl-sec">
+      <h2><span data-l="pt">Inimigos e chefes</span><span data-l="en" lang="en">Enemies and bosses</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Besteiro Solary com broquel.</strong> Quando ele guarda a besta e saca a adaga, ergue também o escudo pequeno.</span><span data-l="en" lang="en"><strong>Solary crossbowman with a buckler.</strong> When he puts the crossbow away and draws his dagger, he raises the small shield too.</span></li>
+      </ul>
+    </section>
+    <section id="mundo" class="cl-sec">
+      <h2><span data-l="pt">Mundo e level design</span><span data-l="en" lang="en">World and level design</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Baús novos.</strong> Agora são vistos de frente e contam a história da Fortaleza: rústicos, gastos, quebrados, tortos ou queimados, com um estilo para cada lugar. A tampa abre, mostra o que havia dentro e fecha quando a Hanna se afasta.</span><span data-l="en" lang="en"><strong>New chests.</strong> They now face the front and tell the story of the Fortress: rustic, worn, broken, crooked or burnt, with a style for each place. The lid opens, shows what was inside and closes when Hanna walks away.</span></li>
+        <li><span data-l="pt"><strong>Armadilhas redesenhadas.</strong> Os dardos agora saem de cabeças de leão e de lobo talhadas em pedra ou de bestas armadas na parede, e os espinhos estão enferrujados, tortos e quebrados.</span><span data-l="en" lang="en"><strong>Redesigned traps.</strong> Darts now come from lion and wolf heads carved in stone or from crossbows set in the wall, and the spikes are rusty, bent and broken.</span></li>
+        <li><span data-l="pt"><strong>Tochas de cada lugar.</strong> Cada área tem o próprio suporte de tocha, e nas salas mais arruinadas alguns pendem tortos.</span><span data-l="en" lang="en"><strong>Torches for each place.</strong> Every area has its own torch bracket, and in the most ruined rooms some hang crooked.</span></li>
+        <li><span data-l="pt"><strong>Móveis marcados pelo ataque.</strong> Barris, caixotes, jarros, mesas e catres agora aparecem gastos, remendados, quebrados ou queimados, e os estandartes do Quartel levam o brasão da Casa Solaris.</span><span data-l="en" lang="en"><strong>Furniture marked by the attack.</strong> Barrels, crates, jars, tables and cots now appear worn, patched, broken or burnt, and the Barracks banners bear the crest of House Solaris.</span></li>
+        <li><span data-l="pt">Os cogumelos luminosos saíram da Fortaleza Delta.</span><span data-l="en" lang="en">The glowing mushrooms are gone from Fortress Delta.</span></li>
+        <li><span data-l="pt">Os blocos que podem ser quebrados agora parecem mesmo pedra prestes a ceder.</span><span data-l="en" lang="en">Breakable blocks now truly look like stone about to give way.</span></li>
+      </ul>
+    </section>
+    <section id="arte" class="cl-sec">
+      <h2><span data-l="pt">Arte e animação</span><span data-l="en" lang="en">Art and animation</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Efeitos de combate redesenhados.</strong> O corte, o aparo, a estocada da lança, as faíscas e a poeira têm desenhos novos e mais fluidos.</span><span data-l="en" lang="en"><strong>Redrawn combat effects.</strong> Slashes, parries, spear thrusts, sparks and dust have new, smoother art.</span></li>
+        <li><span data-l="pt"><strong>A sombra da Hanna</strong> agora tem a silhueta dela, com o cabelo e a roupa que usava ao cair.</span><span data-l="en" lang="en"><strong>Hanna's shadow</strong> now has her own silhouette, with the hair and outfit she wore when she fell.</span></li>
+      </ul>
+    </section>
+    <section id="interface" class="cl-sec">
+      <h2><span data-l="pt">Interface</span><span data-l="en" lang="en">Interface</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Comprar e vender em quantidade.</strong> Na loja do Cletus, dá para escolher quantos de uma vez e ver o total antes de confirmar.</span><span data-l="en" lang="en"><strong>Buy and sell in bulk.</strong> At Cletus's shop you can pick how many at once and see the total before confirming.</span></li>
+        <li><span data-l="pt"><strong>Bolsa e baú rúnico em ordem.</strong> Um botão organiza a bolsa, outro guarda todos os materiais no baú de uma vez, e um ponto dourado marca o que é novo.</span><span data-l="en" lang="en"><strong>A tidy bag and runic chest.</strong> One button sorts the bag, another stores every material in the chest at once, and a golden dot marks what is new.</span></li>
+        <li><span data-l="pt"><strong>Cadeado de item.</strong> Clique na imagem de um item na bolsa para trancá-lo: ele não pode ser largado nem vendido por engano.</span><span data-l="en" lang="en"><strong>Item padlock.</strong> Click an item's picture in the bag to lock it: it can no longer be dropped or sold by mistake.</span></li>
+        <li><span data-l="pt"><strong>Botões do controle.</strong> Agora dá para trocar cada botão em Opções &gt; Teclas, e o controle e o celular vibram nos golpes fortes (com opção de desligar).</span><span data-l="en" lang="en"><strong>Gamepad buttons.</strong> Every button can now be changed under Options &gt; Keys, and the gamepad and phone vibrate on strong hits (this can be turned off).</span></li>
+        <li><span data-l="pt"><strong>Sinal de golpe, na Acessibilidade.</strong> Um desenho em cima do inimigo mostra pela forma, sem depender da cor, se o golpe pode ser aparado (escudo) ou se é preciso desviar (losango).</span><span data-l="en" lang="en"><strong>Attack signs, under Accessibility.</strong> A shape above the enemy tells, without relying on color, whether an attack can be parried (shield) or must be dodged (diamond).</span></li>
+        <li><span data-l="pt"><strong>Velocidade do texto das conversas</strong> nas opções.</span><span data-l="en" lang="en"><strong>Dialogue text speed</strong> in the settings.</span></li>
+        <li><span data-l="pt"><strong>Mapa novo.</strong> As salas já vistas agora mostram o próprio fundo, simplificado, com paredes de pedra, uma cor para cada área e névoa onde falta explorar. Ponha até 20 flâmulas onde quiser e veja também a forja, o baú rúnico e o rosto da Hanna. O minimapa ganhou o mesmo desenho.</span><span data-l="en" lang="en"><strong>New map.</strong> Rooms you have seen now show their own background in a simpler form, with stone walls, a color for each area and mist where there is more to explore. Place up to 20 pennants wherever you like, and find the forge, the runic chest and Hanna's own face. The minimap uses the same art.</span></li>
+        <li><span data-l="pt"><strong>Barras refeitas</strong> para vida, estamina e experiência, com medidores menores para armadura, arma e habilidade de classe.</span><span data-l="en" lang="en"><strong>Rebuilt bars</strong> for health, stamina and experience, with smaller gauges for armor, weapon and class skill.</span></li>
+        <li><span data-l="pt"><strong>Chefes e inimigos sem barra de vida.</strong> É preciso ler a luta: feridas, postura e golpes.</span><span data-l="en" lang="en"><strong>Bosses and enemies without health bars.</strong> You have to read the fight: wounds, stance and attacks.</span></li>
+        <li><span data-l="pt"><strong>Barra rápida, minimapa e botões de toque</strong> redesenhados em ferro, latão e couro, no mesmo estilo das barras.</span><span data-l="en" lang="en"><strong>Quick bar, minimap and touch buttons</strong> redrawn in iron, brass and leather to match the bars.</span></li>
+        <li><span data-l="pt"><strong>Ícones para as condições:</strong> armadura, arma e escudo gastos ou quebrados, vigor, força, manto, excesso de peso e abrigo. Aparecem na tela e no inventário.</span><span data-l="en" lang="en"><strong>Icons for conditions:</strong> worn or broken armor, weapon and shield, vigor, strength, cloak, too much weight and shelter. They show on screen and in the inventory.</span></li>
+        <li><span data-l="pt"><strong>Efeitos sem poluir a tela.</strong> A tela mostra os quatro mais recentes e um contador (+1, +2...) para o resto. A lista completa, com a explicação de cada um, fica no inventário.</span><span data-l="en" lang="en"><strong>Effects without the clutter.</strong> The screen shows the four most recent ones and a counter (+1, +2...) for the rest. The full list, with each one explained, is in the inventory.</span></li>
+        <li><span data-l="pt"><strong>Dois cards de tutorial novos</strong> explicam os ícones de efeito e o desgaste do equipamento.</span><span data-l="en" lang="en"><strong>Two new tutorial cards</strong> explain the effect icons and equipment wear.</span></li>
+        <li><span data-l="pt"><strong>Tela mais limpa.</strong> Saíram os textos de ajuda que os cards de tutorial, os ícones e as barras já mostram, e os que ficaram estão mais curtos.</span><span data-l="en" lang="en"><strong>Cleaner screen.</strong> Help texts already covered by the tutorial cards, icons and bars are gone, and the remaining ones are shorter.</span></li>
+        <li><span data-l="pt"><strong>Foguinho de salvamento.</strong> Uma pequena chama no canto da tela mostra quando o jogo está salvando, e uma tela na abertura explica o que ela significa.</span><span data-l="en" lang="en"><strong>Save flame.</strong> A small flame in the corner shows when the game is saving, and an opening screen explains what it means.</span></li>
+        <li><span data-l="pt"><strong>Ocultar interface e ocultar mouse:</strong> duas opções novas em Opções &gt; Jogo (a do mouse, só no PC).</span><span data-l="en" lang="en"><strong>Hide interface and hide mouse:</strong> two new settings under Options &gt; Game (the mouse one on PC only).</span></li>
+        <li><span data-l="pt">Os avisos de entrar, abrir e pegar ficaram menores e mais discretos.</span><span data-l="en" lang="en">The enter, open and take prompts are smaller and more discreet.</span></li>
+        <li><span data-l="pt">O quadrado da arma secundária ficou menor.</span><span data-l="en" lang="en">The secondary weapon box is smaller.</span></li>
+        <li><span data-l="pt">Ao trocar de lugar, a tela mostra só o nome da área.</span><span data-l="en" lang="en">When moving around, only the area's name is shown.</span></li>
+        <li><span data-l="pt">No celular, o botão Voltar só aparece quando há para onde voltar.</span><span data-l="en" lang="en">On mobile, the Back button only shows when there is somewhere to go back to.</span></li>
+      </ul>
+    </section>
+    <section id="som" class="cl-sec">
+      <h2><span data-l="pt">Som e música</span><span data-l="en" lang="en">Sound and music</span></h2>
+      <ul>
+        <li><span data-l="pt">Cinco sons de baú abrindo e cinco fechando.</span><span data-l="en" lang="en">Five sounds for chests opening and five for closing.</span></li>
+        <li><span data-l="pt">Um som de dano para o sangramento e outro para o veneno.</span><span data-l="en" lang="en">One damage sound for bleeding and another for poison.</span></li>
+      </ul>
+    </section>
+    <section id="balanceamento" class="cl-sec">
+      <h2><span data-l="pt">Balanceamento</span><span data-l="en" lang="en">Balance</span></h2>
+      <ul>
+        <li><span data-l="pt">O sangramento tira 40% da vida máxima, em vez de 25%, e o veneno tira 50%, em vez de 30%.</span><span data-l="en" lang="en">Bleeding takes 40% of maximum health instead of 25%, and poison takes 50% instead of 30%.</span></li>
+        <li><span data-l="pt">Armas, escudos e arcos quebram mais rápido.</span><span data-l="en" lang="en">Weapons, shields and bows break sooner.</span></li>
+        <li><span data-l="pt">O Grande Cutelo do Carrasco e a besta do Soldado Solary caem com mais frequência.</span><span data-l="en" lang="en">The Executioner's Great Cleaver and the Solary Soldier's crossbow drop more often.</span></li>
+      </ul>
+    </section>
+    <section id="plataformas" class="cl-sec">
+      <h2><span data-l="pt">Plataformas e desempenho</span><span data-l="en" lang="en">Platforms and performance</span></h2>
+      <ul>
+        <li><span data-l="pt"><strong>Android:</strong> o jogo agora também instala em celulares de 32 bits, e o número interno do app sobe sozinho a cada versão.</span><span data-l="en" lang="en"><strong>Android:</strong> the game now also installs on 32-bit phones, and the app's internal number goes up by itself with each version.</span></li>
+        <li><span data-l="pt"><strong>Menos memória e menos engasgos.</strong> As imagens que não estão em uso saem da memória, a troca de sala ficou cerca de três vezes mais rápida e o jogo salva sem travar o quadro.</span><span data-l="en" lang="en"><strong>Less memory, fewer hitches.</strong> Images not in use leave memory, changing rooms is about three times faster and saving no longer stalls the game.</span></li>
+      </ul>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img src="../assets/img/ui/logo_1x.png" alt="Elementais: Erddran" class="px" width="200" height="48">
+    <p class="foot__links"><a href="../index.html"><span data-l="pt">Página inicial</span><span data-l="en" lang="en">Home</span></a></p>
+    <p class="fine">© 2027 Elementais: Erddran</p>
+  </div>
+</footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem">
+  <button type="button" class="lightbox__close" aria-label="Fechar">×</button>
+  <button type="button" class="lightbox__nav prev" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lightbox__nav next" aria-label="Próximo">›</button>
+</div>
+<script src="../assets/js/changelog.js?v=1582343170"></script>
+</body>
+</html>

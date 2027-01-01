@@ -1,223 +1,77 @@
 versao = 0.4.9
-publicada = 2026-12-30T16:01Z
 plataformas = Windows, Android
-titulo =Qualidade de vida e Bugs || Quality of Life and Bugs
-resumo =  Opções e ajustes pensados para aprimorar a experiência e corrigir problemas|| Options and adjustments designed to enhance the user experience and fix issues.
-capa = biblioteca
-
-# RASCUNHO de 24 entregas (28/12 16:41 a 30/12 13:01).
-# Revisar: juntar repetidos, conferir a secao, escrever o ingles depois do ||, sempre como "a equipe".
-# Tirar toda imagem ou citacao de referencia externa: so a arte do jogo.
-# Todo ?? precisa ser preenchido. Depois: python ferramentas/changelog.py publicar 0.4.9
+publicada = 2026-12-30T16:01Z
+titulo = Qualidade de vida e Bugs || Quality of Life and Bugs
+resumo = Opções e ajustes pensados para aprimorar a experiência e corrigir problemas. || Options and adjustments designed to enhance the user experience and fix issues.
+capa = hud
 
 [imagens]
-! hud || HUD novo: envenenada, sangrando e os 17 ícones || ??
-! sangramento || HUD novo: envenenada, sangrando e os 17 ícones || ??
-! icones || HUD novo: envenenada, sangrando e os 17 ícones || ??
-! baus || Os oito estilos de baú, abrindo e fechando || ??
-! armadilhas || Besta do Quartel e do Armazém, espinhos novos e o lobo de pedra da Galeria || ??
-! v || Móveis em quatro estados (gasto, remendado, quebrado, queimado) e os três estandartes || ??
-
-[personagem]
-- **Arma quebrada:** causa 1/3 do dano e perde a habilidade e o golpe carregado. Só a **forja** restaura. || ??
-- **Quando importa:** se o valor fosse preenchido no Inspector, ele não apareceria lá nem seria salvo. A correção seria pôr [Serializable] na classe. || ??
-- Há um bloco novo na seção Classes, "Três árvores para cada classe". Ele explica em poucas linhas como ganhar e gastar os pontos. || ??
-- Os novos não aparecem. Embaixo dos que já estavam lá entrou só a frase: "E muitos outros aguardam Hanna nos corredores da fortaleza." || ??
-- **Estado da Hanna:** sangrando, envenenada, vida recuperada, vigor, força da comida e carga média, pesada ou sobrecarga. || ??
-- **Fechando:** a tampa desce quando a Hanna se afasta. O baú já aberto fica com o fecho solto, sem brilho e um pouco mais apagado, para não ser confundido com um fechado. || ??
-- **Mudança no mapa:** sem o soco, uma Hanna desarmada ficaria presa num fosso das Ameias. Pus ali uma segunda corda presa, que o soco solta. || ??
-- **Efeitos de combate:** o corte, o aparo e as faíscas ainda são da primeira versão. O aparo é um sol com raios retos, bem abaixo do nível das animações da Hanna. || ??
-- **Sombra da Hanna:** é um vulto roxo genérico. Poderia ter a silhueta dela, com o cabelo e a roupa que usava ao cair. || ??
-- **MATERIAIS >** guarda todos os materiais da bolsa de uma vez. Poções, armas, comida e munição ficam com a Hanna. || ??
-- Segue o estilo das barras de vida e estamina, em latão, e pisca quando a Hanna sobe de nível. || ??
-- **Sombra da Hanna:** agora é a silhueta dela em roxo, com o cabelo e a roupa que usava ao cair. Em saves antigos, ela aparece com o que estiver vestindo. || ??
-- **Outras classes:** fica no alto da torre grande das ameias, ao lado do baú. O Ladino não o vê ali. || ??
-- **Hanna presa na pedra:** ela podia nascer dentro de uma parede falsa, ou de uma porta trancada, ao entrar na sala por cima dela. Agora essa passagem conta como aberta. || ??
+! hud || Hanna envenenada, com as barras novas || Hanna poisoned, with the new bars
+! sangramento || A barra de vida durante o sangramento || The health bar while bleeding
+! icones || Os ícones de efeitos e condições || The effect and condition icons
+! baus || Alguns dos novos baús, abrindo e fechando || Some of the new chests, opening and closing
+! armadilhas || As novas armadilhas e tochas da Fortaleza || The Fortress's new traps and torches
+! broquel || A Hanna, na classe Ladino, com o Broquel || Hanna, as a Rogue, with the buckler
+! moveis || Os móveis em quatro estados e o estandarte da Casa Solaris || The furniture in four states and the banner of House Solaris
+! mapa || O mapa novo, com o fundo de cada sala || The new map, with each room's background
+! lanca || A lança em várias direções || The spear in several directions
 
 [jogabilidade]
-- Clique em **Elementais > Configurar para Celular**. || ??
-- **Segurança do celular:** o "Bloqueador automático" da Samsung ou o Play Protect podem barrar o arquivo. || ??
-- **Arquivo incompleto ou falta de espaço:** envie de novo e deixe pelo menos 1 GB livre. || ??
-- O tutorial aparece como **Solitárias**. || ??
-- **Círculo completo:** funciona no chão e no ar. O mouse mira no ângulo exato. No teclado, Cima ou Baixo junto com um lado dá a diagonal. || ??
-- **Celular:** o botão virou um joystick completo. Arrastar golpeia naquela direção, segurar carrega e um toque rápido golpeia reto. || ??
-- Cada versão tem um botão **Changelog**, e há uma página com a lista de todas. || ??
-- Os textos falam sempre em "a equipe" e estão em português e inglês. || ??
-- **MP 0.1.0:** quase não há registro dela, então a página é curta e diz isso. || ??
-- **Imagens:** as melhores prévias de cada entrega ficam guardadas junto. || ??
-- Os textos e legendas também não citam nenhum outro jogo ou obra. || ??
-- 2-Projetos_Claude/Elementais-Site || ??
-- **Arma secundária:** a caixa está menor, com a quantidade dentro dela. As moedas ficam logo abaixo. || ??
-- **Changelog como extra:** serão poucas linhas por entrega, e imagem só quando já houver uma pronta. A prioridade é sempre o jogo. || ??
-- **Galeria:** todos os prints foram refeitos e ela passou de 12 para 17 imagens. As novas são Torre do Observatório, Ameias, Comedouro, Cozinha e Solitárias. || ??
-- **Nomes que mudaram no jogo:** "Casa das Engrenagens" virou **Armazém**, e as **Solitárias** entraram como o lugar onde tudo começa. || ??
-- **Formato:** as faixas agora são MP3, bem mais leves que os arquivos do jogo. No jogo elas se repetem sem parar; no site, cada uma some aos poucos no final. || ??
-- **Uma de cada vez:** ao tocar uma faixa, a que estava tocando pausa. || ??
-- Vem logo depois da Betelgeuse Team, com fundo preto, a mesma chama e duas linhas: "ESTE JOGO SALVA SOZINHO." e "NÃO FECHE O JOGO ENQUANTO ESTA CHAMA ARDER." || ??
-- Dura uns 4 segundos, e qualquer tecla ou toque pula. || ??
-- "A e D: andar" continua, só para quem fica 5 segundos parado no começo do jogo. || ??
-- **Rajada:** conta como um tiro só. || ??
-- A dica do bloco rachado agora diz "PEDRA RACHADA: USE UMA ARMA." || ??
-- Os baús enfeitados ficaram guardados no Arquivo, para lugares mais ricos no futuro. || ??
-- **Bloco rachado:** as rachaduras parecem bonequinhos correndo. Faria fendas de verdade, com pedra lascada. || ??
-- **Espinhos:** todos iguais, limpos e brilhantes. Poderiam ter ferrugem, pontas tortas e uma base de pedra. || ??
-- **Móveis antigos:** barris (18), caixas (21), jarros, mesas e catres são mais lisos que os da cozinha. Fazem sentido no mesmo estilo dos baús, gastos, quebrados e queimados. || ??
-- **Vender e comprar em quantidade:** hoje os materiais são vendidos um por um. || ??
-- **Baú rúnico:** um botão para guardar todos os materiais de uma vez. Hoje vai uma pilha por vez. || ??
-- **Trocar os botões do controle:** hoje só o teclado pode ser mudado. || ??
-- **Pacote 5:** controle, vibração e acessibilidade. || ??
-- **Espinhos fixos:** estão enferrujados, tortos e alguns quebrados, sobre uma lajota de pedra. Nunca há dois pedaços iguais lado a lado. || ??
-- **Bloco rachado:** as rachaduras viraram pedra partida em lascas, com pedaços faltando, e continuam de um bloco para o outro. || ??
-- Afastei uma pilha em chamas de uma tocha nas Ameias. || ??
-- No teclado é Q e E, no controle LB e RB; segurar acelera. || ??
-- Vender um lote vira uma linha só em RECOMPRAR. || ??
-- **ORGANIZAR** põe em ordem o que está guardado. || ??
-- Um botão de três barras, embaixo dos quadrados, junta as pilhas e separa por tipo e raridade. Ele não mexe no que está equipado nem na barra rápida. || ??
-- Com mochila grande, as setas agora viram a página nos dois sentidos. Antes não dava para voltar pelo teclado. || ??
-- Ela enche quando a luta começa e pisca a cada golpe que ele leva. || ??
-- O quadrado da arma secundária acompanha o mesmo estilo. || ??
-- Posições, tamanhos e funcionamento não mudaram. || ??
-- O aparo deixou de ser o sol de raios retos. || ??
-- Trancado, ele não pode ser largado nem vendido, e o botão MATERIAIS do baú rúnico não o leva. || ??
-- **Texto das conversas:** lento, normal, rápido ou de uma vez. || ??
-- **Névoa:** aparece onde a exploração parou; o que falta ver continua só em esboço. || ??
-- **Visual:** redondo, de aço, com a cúpula no meio e detalhes em latão, como na sua referência. Na mão aparece sempre de lado, e há uma versão quebrada. || ??
-- **Um alarme falso:** a "pausa travada" que apareceu era o robô escolhendo SAIR DO JOGO, que não fecha nada no simulador. || ??
-- O APK continua saindo com 64 e 32 bits. || ??
-- O número interno do app agora sobe sozinho a cada versão (0.4.9 = 409). Antes ficava sempre em 1. || ??
+- **Sangramento e veneno em golpes.** A vida sai em pulsos, cada um com som próprio. A barra de vida treme e muda de cor: vermelho escuro no sangramento, verde no veneno. || **Bleeding and poison in pulses.** Health is lost in bursts, each with its own sound. The health bar shakes and changes color: dark red for bleeding, green for poison.
+- **Mirar com o arco** cansa o tempo todo. Sem estamina, os braços cedem e a flecha não sai. || **Aiming a bow** is tiring the whole time. Out of stamina, her arms give way and the arrow is not fired.
+- **Portas, grades e paredes pedem uma arma.** O soco não as quebra mais: a parede treme e solta pó, mas não cede. Com arco ou besta, dois tiros fazem tremer portas, grades e paredes frágeis, e o terceiro derruba. || **Doors, gates and walls need a weapon.** Bare hands no longer break them: a wall shakes and sheds dust but holds. With a bow or crossbow, two shots shake doors, gates and weak walls, and the third brings them down.
 
 [itens]
-- **Sprites novos:** 208 quadros, com um desenho a cada 15 graus, para todas as roupas, armaduras e escudos. || ??
-- Segurar a mira gasta estamina mesmo parada (10 por segundo) e mais ainda andando (18). Quando a estamina acaba, ela abaixa o arco sem perder a flecha. || ??
-- Sem flechas o arco não mira mais, só golpeia. Esse golpe causa cerca de um terço do dano de um soco e quebra um arco novo em uns 11 acertos. || ??
-- armadura, arma e escudo, cada um gasto ou quebrado; || ??
-- poção de vigor, força do Intimidar, Manto Soturno, peso demais e abrigo do Ponto. || ??
-- Muitos encurtaram: corda presa, pedra rachada, porta trancada, armadura cedida, mapa e cinto liberados. || ??
-- **Soco:** não quebra mais portas nem grades. Dá só um baque e aparece "SÓ COM UMA ARMA." Arma quebrada, tocha e pancada com o arco ainda funcionam. || ??
-- **Arco e besta:** os dois primeiros tiros fazem tremer e o terceiro quebra. Vale para portas de madeira, a grade do Corredor Alagado, paredes falsas e blocos rachados. || ??
-- **Abrindo:** o fecho solta, a tampa sobe, o tesouro aparece e o baú esvazia. Os itens continuam entrando na hora. || ??
-- A barra de energia rúnica sumiu por completo, e os medidores de armadura, arma e habilidade subiram para o lugar dela. || ??
-- **Lançador de dardos** (6 no mapa): é uma caixa de metal liso que parece um galão de combustível e foge do tema medieval. Poderia ser uma cabeça de pedra ou uma fresta com besta escondida. || ??
-- **Estandarte vermelho do Quartel** (6): tem um escudo amarelo genérico, e não o brasão da Casa Solaris. || ??
-- **Bolsa:** botão de organizar e marca de item novo. || ??
-- **Proteger item:** um cadeado para não vender nem largar sem querer. || ??
-- **Pacote 1:** lançador de dardos, bloco rachado, espinhos e tochas. São as peças que mais aparecem e as mais destoantes. || ??
-- **Lançador de dardos:** na Galeria ele virou uma cabeça de leão ou de lobo talhada em pedra. No Quartel e no Armazém é uma besta armada na parede. Antes do tiro, a boca abre e os olhos acendem, ou a corda da besta recua. || ??
-- A equipe tirou o estandarte que ficava atrás da besta do Quartel. || ??
-- Dá para comprar e vender vários de uma vez. A ficha do item tem os botões **-**, **+** e **MÁX**, e o botão de confirmar mostra o total. || ??
-- Sempre começa em 1, então a compra de um item só continua igual. O máximo respeita as moedas, o estoque, o espaço na bolsa e a carteira dele. || ??
-- Os tracinhos viraram cravos: dourado é o item em uso, aço é um espaço com item e escuro é um espaço vazio. || ??
-- A estocada da lança ganhou um rastro próprio, que segue o ângulo do golpe. || ??
-- **Móveis antigos:** barris, caixotes, jarros, mesas e catres aparecem gastos, remendados, quebrados ou queimados. Quanto mais arruinada a sala, mais estragados. São 139 móveis no mapa de cima, contando os estandartes; golpes, itens que caem e saves não mudaram. || ??
-- **Cadeado de item:** clique na imagem do item na bolsa, ou use a tecla da habilidade. || ??
-- Trancar uma Espada +3 não tranca a +0, e o cadeado acompanha a peça na forja. || ??
-- **Estamina e peso:** bloquear gasta cerca de metade da estamina, e ele pesa 1,5 contra 4 do escudo comum. || ??
+- **Lança em todas as direções.** Os golpes seguem o mouse, o direcional ou as teclas, no chão e no ar, e a ponta se ajusta ao tamanho do inimigo. || **Spear in every direction.** Attacks follow the mouse, the stick or the keys, on the ground and in the air, and the tip adjusts to the enemy's size.
+- **Broquel, um escudo novo.** Pequeno, leve e feito para aparar: dá mais tempo para acertar o aparo e gasta menos estamina. No bloqueio comum, parte do golpe passa, mas projéteis não. O Ladino agora o encontra no lugar do primeiro escudo; as outras classes o encontram nas Ameias. || **Buckler, a new shield.** Small, light and made to parry: it gives you more time to land a parry and costs less stamina. On a plain block part of the blow gets through, but projectiles do not. The Rogue now finds it instead of the starting shield; the other classes can find it on the Battlements.
+- **Espada Reta Quebrada redesenhada:** a lâmina agora está partida, com dentes, trincas e ferrugem. || **Broken Straight Sword redrawn:** the blade is now snapped, notched, cracked and rusty.
 
 [inimigos]
-- **Tamanho do inimigo:** a ponta se inclina sozinha para o corpo de quem está ao alcance, como um rato no chão ou um morcego no alto. No mouse isso fica desligado. || ??
-- O sangramento que a Hanna causa nos inimigos não mudou. || ??
-- **Habilidades:** Intimidar e Manto recarregando, inimigo que fugiu e "vá buscar a lança". || ??
-- **Barra de chefe e barra de XP:** ainda são retângulos simples ao lado das barras novas de vida e estamina. || ??
-- **Pacote 3:** barras de chefe e XP, barra rápida, minimapa e botões de toque. || ??
-- Tem uma pedra bem na metade, que acende quando o chefe entra na fase 2. || ??
-- **Sinal de golpe (Acessibilidade):** um escudo cheio em cima do inimigo quer dizer que dá para aparar; um losango vazado, que é para desviar. Vale também para os chefes e vem desligado. || ??
-- **Vida dos inimigos:** barra fina em cima de quem está lutando ou ferido, menos nos chefes. Vem desligada. || ??
-- Entendi "em 10%" como 10 pontos a mais. O Grande Cutelo do Carrasco foi de 2% para 12%. || ??
-- A besta do Soldado Solary agora tem chance própria de 10%, só nos que a usam. Se ela cair, nenhuma outra peça dele cai junto. || ??
-- **Aparo:** 50% mais tempo para acertar, metade da estamina, e o inimigo aparado fica aberto 20% mais tempo. || ??
-- **Cozinheiro:** quem só avança venceu 7 de 10 lutas no nível 6 e 8 de 10 no nível 8, e a meta é perder metade. São poucas lutas para concluir, e não mexi nos números dele. || ??
+- **Besteiro Solary com broquel.** Quando ele guarda a besta e saca a adaga, ergue também o escudo pequeno. || **Solary crossbowman with a buckler.** When he puts the crossbow away and draws his dagger, he raises the small shield too.
 
 [mundo]
-- Ao entrar num lugar aparece só o nome da **área**, e só quando a área muda. Salas, sub-salas e corredores não mostram mais nome. || ??
-- "Versões recentes" mostra as 5 mais novas da plataforma escolhida, e "Versões antigas" mostra o resto. || ??
-- **0.4.2:** a Escadaria tinha um bloco cinza de prévia no lugar da grade, que foi cortado. || ??
-- No PC ela aparece no canto de baixo, à direita. No celular fica embaixo do minimapa, longe dos botões. || ??
-- **Parede falsa:** agora a pedra inteira treme e solta pó, não só as trincas. || ??
-- O soco ainda quebra paredes falsas e blocos rachados, porque alguns blocos são a única saída de um buraco. || ??
-- As flechas passam pela grade já caída no chão, que é só cenário, para não atrapalhar os tiros na luta. || ??
-- **Desenho:** são oito estilos, cada um com tampa abaulada ou reta, o que dá 16 desenhos. A largura é a mesma do baú antigo, então nada mudou de lugar no mapa. || ??
-- O soco não quebra mais parede falsa nem bloco rachado: a pedra treme e solta pó, mas nunca cede. Continuam quebrando com arma ou com três flechas ou virotes. || ??
-- **Variações:** são 8 estilos, um para cada tipo de lugar, em 5 estados: gasto, tampa quebrada, frente quebrada, queimado e tampa torta (entreaberta). Dão 40 desenhos, e 26 já aparecem nos 48 baús do mapa. || ??
-- **Onde aparecem:** quanto mais destruída a sala, mais baús queimados e menos inteiros. Os que estão na água têm limo e nunca aparecem queimados. || ??
-- **Tocha de parede** (250 no mapa): um desenho só, pequeno e simples. Dá para criar suportes diferentes por área, tortos ou quebrados onde há ruína. || ??
-- **Mapa:** faltam a forja e o baú rúnico, e não dá para pôr marcadores próprios. || ??
-- **Tochas:** são sete suportes, um para cada tipo de área e um torto, que aparece em parte das salas arruinadas (41 tochas no mapa). || ??
-- As criptas e o resto do mapa de baixo seguem com a tocha e os espinhos antigos. || ??
-- A equipe trocou outra pilha, no corredor entre o Salão e a Biblioteca, por uma sem fogo. || ??
-- As marcas ficam no save e aparecem no minimapa. || ??
-- A legenda mostra só o que está no mapa naquele momento. || ??
-- **Fundo das salas:** cada sala já vista mostra o próprio fundo, simplificado: arcos, estantes, vitrais, móveis. || ??
-- **Paredes e cores:** as paredes parecem pedra e têm um contorno na cor da área. A sala atual fica dourada. || ??
-- **De longe:** surgem os nomes das áreas. || ??
-- **Minimapa:** ganhou o mesmo desenho, e a miniatura da aba Mapas também. || ??
+- **Baús novos.** Agora são vistos de frente e contam a história da Fortaleza: rústicos, gastos, quebrados, tortos ou queimados, com um estilo para cada lugar. A tampa abre, mostra o que havia dentro e fecha quando a Hanna se afasta. || **New chests.** They now face the front and tell the story of the Fortress: rustic, worn, broken, crooked or burnt, with a style for each place. The lid opens, shows what was inside and closes when Hanna walks away.
+- **Armadilhas redesenhadas.** Os dardos agora saem de cabeças de leão e de lobo talhadas em pedra ou de bestas armadas na parede, e os espinhos estão enferrujados, tortos e quebrados. || **Redesigned traps.** Darts now come from lion and wolf heads carved in stone or from crossbows set in the wall, and the spikes are rusty, bent and broken.
+- **Tochas de cada lugar.** Cada área tem o próprio suporte de tocha, e nas salas mais arruinadas alguns pendem tortos. || **Torches for each place.** Every area has its own torch bracket, and in the most ruined rooms some hang crooked.
+- **Móveis marcados pelo ataque.** Barris, caixotes, jarros, mesas e catres agora aparecem gastos, remendados, quebrados ou queimados, e os estandartes do Quartel levam o brasão da Casa Solaris. || **Furniture marked by the attack.** Barrels, crates, jars, tables and cots now appear worn, patched, broken or burnt, and the Barracks banners bear the crest of House Solaris.
+- Os cogumelos luminosos saíram da Fortaleza Delta. || The glowing mushrooms are gone from Fortress Delta.
+- Os blocos que podem ser quebrados agora parecem mesmo pedra prestes a ceder. || Breakable blocks now truly look like stone about to give way.
 
 [arte]
-- **0.1:** o Salão da Convergência mostrava uma arte bem mais nova; agora mostra a da época. || ??
-- É uma chama bem pequena, desenhada para isso, com 12 quadros animados e sem texto. || ??
-- Usam a fonte pequena, numa cor de osso apagada, com a palavra no meio da porta e a setinha logo acima. || ??
-- **Pacote 4:** efeitos de combate, sombra, móveis antigos e estandarte. || ??
-- Os tempos, o dano, a luz e a quantidade de golpes não mudaram. || ??
-- A arte antiga está guardada no Arquivo. || ??
-- **Efeitos de combate:** corte, aparo, faíscas e poeira foram redesenhados, com o dobro de quadros na mesma duração. || ??
-- **Estandarte do Quartel:** os 6 levam o brasão da Casa Solaris e aparecem inteiros, rasgados ou queimados. || ??
+- **Efeitos de combate redesenhados.** O corte, o aparo, a estocada da lança, as faíscas e a poeira têm desenhos novos e mais fluidos. || **Redrawn combat effects.** Slashes, parries, spear thrusts, sparks and dust have new, smoother art.
+- **A sombra da Hanna** agora tem a silhueta dela, com o cabelo e a roupa que usava ao cair. || **Hanna's shadow** now has her own silhouette, with the hair and outfit she wore when she fell.
 
 [interface]
-- O mapa e os cards do save seguem a mesma regra. || ??
-- Os cards de **Viajar** continuam com o nome da sala, senão dois destinos da mesma área ficariam iguais. || ??
-- Ele some na abertura, no menu principal, nos diálogos, nos cards de tutorial e na tela final. Continua nas telas em que há para onde voltar. || ??
-- **Aviso:** a barra ao lado da arma mostra o desgaste, e um aviso aparece quando restam 15%. || ??
-- Versões que não foram publicadas (como 0.4.3 e 0.4.4) entraram na seguinte, com o aviso "Inclui". || ??
-- **MP 0.1.0 e 0.4.0:** usam prints de uma versão posterior, com aviso na legenda. || ??
-- O botão **Changelog** de cada linha do histórico abre o card daquela versão, com data, plataformas, atalhos por assunto, imagens e a lista de mudanças. || ??
-- Clicar numa imagem amplia. Para fechar o card, use o X, clique fora, Esc ou o botão Voltar do celular. || ??
-- Olhei as 90 imagens uma por uma: todas são artes ou telas do jogo, nenhuma é de referência. || ??
-- **Barras:** vida e estamina têm desenho novo, com moldura de metal e uma pedra na ponta. Armadura, arma na mão e habilidade de classe viraram medidores finos embaixo delas, cada um com seu ícone. || ??
-- **Molduras dos ícones:** vermelha atrapalha, verde ajuda e cinza é equipamento gasto. Eles aparecem também no inventário, com nome e explicação. || ??
-- **O que já está na 0.4.9:** HUD novo, sangramento e veneno, lança, arco, durabilidade, nomes das áreas, botão Voltar no celular e instalação em Android de 32 bits. || ??
-- Cada classe tem a tela da árvore dela e uma frase para cada um dos três ramos. Essas telas aparecem em português também na versão em inglês. || ??
-- Queima por quase 2 segundos quando o jogo grava, inclusive com a tela escura na troca de sala. || ??
-- **Ajuda:** arma no corredor, esqueleto na grade, tecla do inventário e frases do descanso e da Sala Segura. || ??
-- Só o que a tela não diz sozinha: trancado, bolsa cheia, item obtido, peça quebrada e subida de nível. || ??
-- Vale para todos os avisos desse tipo: entrar, abrir baú, descansar, falar, trancado. || ??
-- **Ocultar interface**, em todas as versões: some tudo, inclusive barras, minimapa, avisos, textos de entrar e o card de conquista. Continuam diálogos, cards de tutorial, tela de morte e, no celular, os botões de toque. || ??
-- **Ocultar mouse**, só no PC: o ponteiro some durante o jogo. Nos menus ele continua, senão não daria para usar o mouse neles. || ??
-- **Barra rápida, minimapa e botões de toque:** molduras e ícones do estilo antigo. || ??
-- **Vibração** no controle e no celular, com opção de desligar. || ??
-- **Cores para daltônicos:** o aviso vermelho ou amarelo dos golpes de chefe depende só da cor. Um símbolo ou uma forma diferente resolveria. || ??
-- **Barra de vida nos inimigos comuns,** só como opção desligada, para não sujar a tela. || ??
-- **Pacote 2:** venda em quantidade, guardar tudo, organizar a bolsa e ícones do mapa. || ??
-- **Mudou de lugar:** no PC, o nome do chefe encostava no quadrado da mão direita. No celular, a barra passava por cima dos ícones de efeito. Agora ela fica livre nos dois e um pouco mais curta. || ??
-- Os avisos de ataque têm um brilho só deles. Poções e subir de nível usam um anel. || ??
-- **Vibração:** o controle vibra nos impactos, mais forte quanto maior o golpe. O celular só vibra nos fortes, e por pouco tempo. Vem ligada e se desliga em Opções > Jogo. || ??
-- A tela mostra os 4 mais recentes e um quadrado "+1, +2..." para o resto. Um efeito renovado volta para a frente da fila. || ??
-- Clicar nos efeitos ao lado da Hanna, na bolsa, abre a mini-tela com todos. Os mais antigos ficam separados, e cada um tem explicação e tempo restante. || ??
-- São dois cards novos: um explica os ícones de efeito e o outro, o desgaste do equipamento. Cada um aparece na primeira vez que um ícone daquele tipo surge na tela. || ??
-- A lâmina agora está partida na diagonal, com dentes, trincas e ferrugem, e a guarda quebrada. Mudou no ícone e em todas as animações; dano e alcance são os mesmos. || ??
-- Nenhum inimigo ou chefe mostra mais a barra, e a opção saiu do menu. || ??
-- **Ladino:** ele acha o Broquel na Sala da Guarda, no lugar do escudo de antes. O card de tutorial de defesa dessa classe agora ensina a usá-lo. || ??
-- **Menu de pausa:** continuava aceitando comandos enquanto a tela escurecia para voltar ao título. || ??
+- **Comprar e vender em quantidade.** Na loja do Cletus, dá para escolher quantos de uma vez e ver o total antes de confirmar. || **Buy and sell in bulk.** At Cletus's shop you can pick how many at once and see the total before confirming.
+- **Bolsa e baú rúnico em ordem.** Um botão organiza a bolsa, outro guarda todos os materiais no baú de uma vez, e um ponto dourado marca o que é novo. || **A tidy bag and runic chest.** One button sorts the bag, another stores every material in the chest at once, and a golden dot marks what is new.
+- **Cadeado de item.** Clique na imagem de um item na bolsa para trancá-lo: ele não pode ser largado nem vendido por engano. || **Item padlock.** Click an item's picture in the bag to lock it: it can no longer be dropped or sold by mistake.
+- **Botões do controle.** Agora dá para trocar cada botão em Opções > Teclas, e o controle e o celular vibram nos golpes fortes (com opção de desligar). || **Gamepad buttons.** Every button can now be changed under Options > Keys, and the gamepad and phone vibrate on strong hits (this can be turned off).
+- **Sinal de golpe, na Acessibilidade.** Um desenho em cima do inimigo mostra pela forma, sem depender da cor, se o golpe pode ser aparado (escudo) ou se é preciso desviar (losango). || **Attack signs, under Accessibility.** A shape above the enemy tells, without relying on color, whether an attack can be parried (shield) or must be dodged (diamond).
+- **Velocidade do texto das conversas** nas opções. || **Dialogue text speed** in the settings.
+- **Mapa novo.** As salas já vistas agora mostram o próprio fundo, simplificado, com paredes de pedra, uma cor para cada área e névoa onde falta explorar. Ponha até 20 flâmulas onde quiser e veja também a forja, o baú rúnico e o rosto da Hanna. O minimapa ganhou o mesmo desenho. || **New map.** Rooms you have seen now show their own background in a simpler form, with stone walls, a color for each area and mist where there is more to explore. Place up to 20 pennants wherever you like, and find the forge, the runic chest and Hanna's own face. The minimap uses the same art.
+- **Barras refeitas** para vida, estamina e experiência, com medidores menores para armadura, arma e habilidade de classe. || **Rebuilt bars** for health, stamina and experience, with smaller gauges for armor, weapon and class skill.
+- **Chefes e inimigos sem barra de vida.** É preciso ler a luta: feridas, postura e golpes. || **Bosses and enemies without health bars.** You have to read the fight: wounds, stance and attacks.
+- **Barra rápida, minimapa e botões de toque** redesenhados em ferro, latão e couro, no mesmo estilo das barras. || **Quick bar, minimap and touch buttons** redrawn in iron, brass and leather to match the bars.
+- **Ícones para as condições:** armadura, arma e escudo gastos ou quebrados, vigor, força, manto, excesso de peso e abrigo. Aparecem na tela e no inventário. || **Icons for conditions:** worn or broken armor, weapon and shield, vigor, strength, cloak, too much weight and shelter. They show on screen and in the inventory.
+- **Efeitos sem poluir a tela.** A tela mostra os quatro mais recentes e um contador (+1, +2...) para o resto. A lista completa, com a explicação de cada um, fica no inventário. || **Effects without the clutter.** The screen shows the four most recent ones and a counter (+1, +2...) for the rest. The full list, with each one explained, is in the inventory.
+- **Dois cards de tutorial novos** explicam os ícones de efeito e o desgaste do equipamento. || **Two new tutorial cards** explain the effect icons and equipment wear.
+- **Tela mais limpa.** Saíram os textos de ajuda que os cards de tutorial, os ícones e as barras já mostram, e os que ficaram estão mais curtos. || **Cleaner screen.** Help texts already covered by the tutorial cards, icons and bars are gone, and the remaining ones are shorter.
+- **Foguinho de salvamento.** Uma pequena chama no canto da tela mostra quando o jogo está salvando, e uma tela na abertura explica o que ela significa. || **Save flame.** A small flame in the corner shows when the game is saving, and an opening screen explains what it means.
+- **Ocultar interface e ocultar mouse:** duas opções novas em Opções > Jogo (a do mouse, só no PC). || **Hide interface and hide mouse:** two new settings under Options > Game (the mouse one on PC only).
+- Os avisos de entrar, abrir e pegar ficaram menores e mais discretos. || The enter, open and take prompts are smaller and more discreet.
+- O quadrado da arma secundária ficou menor. || The secondary weapon box is smaller.
+- Ao trocar de lugar, a tela mostra só o nome da área. || When moving around, only the area's name is shown.
+- No celular, o botão Voltar só aparece quando há para onde voltar. || On mobile, the Back button only shows when there is somewhere to go back to.
 
 [som]
-- **Pulsos:** a vida agora sai em golpes, a cada 1,25 s no sangramento e a cada 2 s no veneno. Cada um tem o próprio som de dano. || ??
-- **Créditos:** embaixo das faixas há uma linha pequena com os créditos do coro e dos instrumentos. A licença do coro exige esse crédito, então não a remova. || ??
-- **O que não mudou:** itens, posição, sons e animação de abrir e fechar. || ??
+- Cinco sons de baú abrindo e cinco fechando. || Five sounds for chests opening and five for closing.
+- Um som de dano para o sangramento e outro para o veneno. || One damage sound for bleeding and another for poison.
 
 [balanceamento]
-- **Dano:** o sangramento tira 40% da vida máxima em 15 s (antes 25%). O veneno tira 50% em 30 s (antes 30%). || ??
-- **Barra de vida:** treme de leve o tempo todo e forte a cada golpe. No sangramento fica vermelho-escura e pinga; no veneno fica verde e borbulha. Com os dois juntos, as cores se alternam. || ??
-- **Bloqueio:** 35% do dano de um golpe de perto passa. Projéteis são bloqueados por inteiro. || ??
-
-[bugs]
-- **Antes de quebrar:** descansar num Ponto de Convergência conserta. || ??
-- As mudanças estão separadas por assunto: classes, jogabilidade, itens, inimigos, mundo e level design, arte, interface, som, multijogador, balanceamento e bugs corrigidos. || ??
-- **Sons:** são cinco de abrir e cinco de fechar, sorteados sem repetir o último. O baú de ferro soa mais grave. || ??
-- **Visual:** são todos rústicos agora, com tábuas tortas, ferro batido, ferrugem, couro ou corda, sem dourado nem entalhe. || ??
-- **Espinhos que sobem:** saem de furos de ferro numa laje e agora têm um movimento rápido de subida e descida. || ??
-- É de ferro negro, com pontas farpadas e pedras na cor do título do chefe. || ??
-- Cada quadrado tem o seu material: ferro nas mãos, latão nas poções, ferro queimado nas magias e couro no cinto. Uma peça de ferro une os quatro da cruz. || ??
-- Ganhou moldura de ferro com cantos de latão. O tamanho e o clique continuam iguais. || ??
-- Os aros são de ferro com cravos e os símbolos têm relevo: espada para a habilidade, bota para correr, corno de guerra para Intimidar e capuz para o Manto. || ??
+- O sangramento tira 40% da vida máxima, em vez de 25%, e o veneno tira 50%, em vez de 30%. || Bleeding takes 40% of maximum health instead of 25%, and poison takes 50% instead of 30%.
+- Armas, escudos e arcos quebram mais rápido. || Weapons, shields and bows break sooner.
+- O Grande Cutelo do Carrasco e a besta do Soldado Solary caem com mais frequência. || The Executioner's Great Cleaver and the Solary Soldier's crossbow drop more often.
 
 [plataformas]
-- Windows e Android ficaram com 5 recentes e 12 antigas. O Linux tem só duas versões, então a aba de antigas ainda não aparece. || ??
-
+- **Android:** o jogo agora também instala em celulares de 32 bits, e o número interno do app sobe sozinho a cada versão. || **Android:** the game now also installs on 32-bit phones, and the app's internal number goes up by itself with each version.
+- **Menos memória e menos engasgos.** As imagens que não estão em uso saem da memória, a troca de sala ficou cerca de três vezes mais rápida e o jogo salva sem travar o quadro. || **Less memory, fewer hitches.** Images not in use leave memory, changing rooms is about three times faster and saving no longer stalls the game.

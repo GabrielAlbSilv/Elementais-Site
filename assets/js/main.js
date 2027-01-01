@@ -158,6 +158,12 @@
       setHistTab(i === 0, true);
     });
   });
+  function logId(rel) { return (/^mp-/i.test(rel.tag_name || "") ? "mp-" : "") + verOf(rel.tag_name); }
+  // data e plataformas de uma versao, para o changelog feito antes da Release (changelog.js)
+  window.relInfo = function (id) {
+    var r = REL && REL.list.filter(function (x) { return logId(x) === id; })[0];
+    return r ? { date: r.published_at, plats: Object.keys(PLAT).filter(function (k) { return assetFor(r, k); }).map(function (k) { return PLAT[k]; }) } : null;
+  };
   function renderHistory() {
     var box = $("#history"), ol = $("#history-list"), name = PLAT[plat] || plat;
     if (!REL) { box.hidden = true; return; }
@@ -204,7 +210,7 @@
       link.className = "btn hist__dl" + (i === 0 ? " btn--gold" : " btn--ghost");
       link.href = a.browser_download_url;
       link.textContent = T("dl.get") + " · " + fmtSize(a.size);
-      var page = (window.CHANGELOGS || {})[(/^mp-/i.test(rel.tag_name || "") ? "mp-" : "") + verOf(rel.tag_name)];
+      var page = (window.CHANGELOGS || {})[logId(rel)];
       if (page) {
         var log = document.createElement("a");   // abre a mini-tela (changelog.js)
         log.className = "hist__log";

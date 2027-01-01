@@ -2,8 +2,9 @@
 """
 CHANGELOGS DO SITE (guia: GUIA_GITHUB_PAGES.md, secao 9)
 
-  python ferramentas/changelog.py                    confere as Releases do GitHub, monta as paginas e escreve o
-                                                     rascunho de cada versao publicada que ainda nao tem changelog
+  python ferramentas/changelog.py                    FAZ TUDO: a versao fechada no jogo (GameInfo.Version) que ainda nao tem
+                                                     pagina sai do proxima.txt, sem esperar a Release; depois confere as
+                                                     Releases do GitHub e monta as paginas
   python ferramentas/changelog.py publicar 0.4.9     leva o rascunho revisado para o site e monta as paginas
   python ferramentas/changelog.py rascunho 0.4.9     escreve o rascunho antes de publicar a Release
   python ferramentas/changelog.py paginas            so monta as paginas (sem internet)
@@ -15,12 +16,13 @@ De onde sai cada coisa:
   assets/js/changelog-lista.js          quais versoes tem pagina (o botao Changelog do historico usa)
 
 Proxima versao: cada entrega do jogo ja anota as mudancas em Elementais-Changelog/proxima.txt (regra no CLAUDE.md do
-jogo; imagens em Elementais-Changelog/proxima/). Quando a Release sai, esse arquivo vira a pagina dela, sem rascunho.
+jogo; imagens em Elementais-Changelog/proxima/). Quando o autor fecha a versao, esse arquivo vira a pagina dela. Ela sai sem
+data: o site completa a data e as plataformas pela Release (changelog.js) e so mostra o botao quando ela existe.
 
 Rascunho (so quando nao ha proxima.txt): fica FORA do site (pasta Elementais-Changelog, ao lado dele), porque sai das conversas do projeto e
 precisa de revisao. Le as entregas feitas entre a Release anterior e esta, e o que o CLAUDE.md do jogo diz da versao.
 """
-import datetime as dt, html, json, os, re, shutil, sys, urllib.request, zlib
+import datetime as dt, html, json, os, re, shutil, sys, urllib.error, urllib.request, zlib
 from pathlib import Path
 
 try:
@@ -31,6 +33,7 @@ except ImportError:
 SITE = Path(__file__).resolve().parent.parent
 DADOS, PAGINAS, IMGS = SITE / "changelog" / "dados", SITE / "changelog", SITE / "assets" / "img" / "changelog"
 JOGO = SITE.parent / "Elementais"
+GAMEINFO = JOGO / "Assets/Elementais/Scripts/Core/GameInfo.cs"
 RASC = SITE.parent / "Elementais-Changelog"
 CONVERSAS = Path.home() / ".claude" / "projects"
 FUSO = dt.timezone(dt.timedelta(hours=-3))
@@ -54,6 +57,9 @@ MES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro n
 MONTH = "January February March April May June July August September October November December".split()
 
 
+MUDOU = []   # o que mudou no site: a lista do que subir, no fim
+
+
 # ------------------------------------------------------------------ arquivos
 def ler(p):
     return Path(p).read_text(encoding="utf-8-sig").replace("\r\n", "\n")
@@ -67,6 +73,7 @@ def gravar(p, t):
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(t)
+    MUDOU.append(p)
     return True
 
 
@@ -173,6 +180,8 @@ def bi(par, tag="span", cls=""):
 
 
 def datas(d):
+    if not d:   # a Release ainda nao saiu: o site completa
+        return ("", "")
     x = d.astimezone(FUSO)
     return ("%d de %s de %d" % (x.day, MES[x.month - 1], x.year), "%s %d, %d" % (MONTH[x.month - 1], x.day, x.year))
 
@@ -194,6 +203,7 @@ def imagem(v, nome):
                     if not parada.exists():
                         im.seek(im.n_frames // 2)
                         im.convert("RGB").save(parada, quality=80)
+                        MUDOU.append(parada)
         rel = lambda q: q.relative_to(SITE.resolve()).as_posix()
         return rel(p) + "?v=%d" % (assinatura(p) % 100000), w, h, rel(parada) if parada else None
     return None
@@ -291,7 +301,7 @@ def pagina(v):
     o = ['<main>\n<section class="cl-hero">']
     if capa:
         o.append('  <div class="cl-hero__bg" style="background-image:url(../%s)"></div>' % (capa[3] or capa[0]))
-    o.append('  <div class="wrap">\n    <p class="kicker">Changelog · %s</p>' % bi(datas(d)))
+    o.append('  <div class="wrap">\n    <p class="kicker">Changelog%s</p>' % (" · " + bi(datas(d)) if d else ""))
     o.append('    <h1><span class="cl-ver">%s</span> <span class="cl-tit">%s</span></h1>' % (nome, bi(tit)))
     o.append("    " + bi(res, "p", "lead"))
     o.append('    <p class="cl-chips">%s</p>' % chips(v))
@@ -329,11 +339,9 @@ def pagina(v):
 
 
 def montar():
-    vs, fora = [], []
-    for p in sorted(DADOS.glob("*.txt")):
-        v = carregar(p)
-        (vs if data_de(v) else fora).append(v)   # sem data = a Release ainda nao saiu
-    vs.sort(key=data_de, reverse=True)
+    vs = [carregar(p) for p in sorted(DADOS.glob("*.txt"))]
+    agora = dt.datetime.now(dt.timezone.utc)
+    vs.sort(key=lambda v: data_de(v) or agora, reverse=True)   # sem data = a Release ainda nao saiu
     n = 0
     for v in vs:
         n += gravar(PAGINAS / (v["id"] + ".html"), pagina(v))
@@ -345,12 +353,12 @@ def montar():
         h = re.sub("(" + re.escape(a) + r"\?v=)\d+", lambda m: m.group(1) + str(assinatura(SITE / a)), h)
     gravar(SITE / "index.html", h)
     cita = citacoes()
-    for v in vs + fora:
+    for v in vs:
         v["avisos"] += ["citacao de referencia externa: " + m.group(0) for m in cita.finditer(ler(v["arquivo"]))]
         for a in v["avisos"]:
             print("  AVISO %s: %s" % (v["id"], a))
-    for v in fora:
-        print("  %s esta escrita, esperando a Release sair" % v["id"])
+        if not data_de(v):
+            print("  %s: pagina pronta. O botao dela aparece no site quando a Release sair" % v["id"])
     print("  %d versoes com pagina (%d arquivos mudaram)" % (len(vs), n))
     return vs
 
@@ -514,14 +522,30 @@ def publicar(ver, rel):
         if n and f.exists():
             (IMGS / ver).mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, IMGS / ver / f.name)
+            MUDOU.append(IMGS / ver / f.name)
     # as anotacoes (#) saem das conversas: ficam no rascunho, nunca no site
     gravar(DADOS / p.name, "\n".join(l for l in ler(p).split("\n") if not l.startswith("#")))
     if rel and ver in rel:
         por_campos(DADOS / p.name, rel[ver])
 
 
+def fechada():
+    """Versao fechada pelo autor no jogo (GameInfo.Version); None se a pasta do jogo nao esta ao lado do site."""
+    m = re.search(r'Version\s*=\s*"([^"]+)"', ler(GAMEINFO)) if GAMEINFO.exists() else None
+    return m.group(1) if m else None
+
+
+def tentar(ver, rel):
+    """Publica o .txt que ja esta em Elementais-Changelog/<versao>.txt; se falta algo, diz o que e nao mexe no site."""
+    try:
+        publicar(ver, rel)
+        print("  %s: changelog novo no site" % ver)
+    except SystemExit as x:
+        print("  %s: AINDA NAO FOI PARA O SITE. %s\n    Arrume em %s e rode de novo" % (ver, x, RASC / (ver + ".txt")))
+
+
 def usar_proxima(ver, rel):
-    """proxima.txt vira o changelog da Release nova. Devolve False se nao ha proxima.txt."""
+    """proxima.txt vira o changelog da versao. Devolve False se nao ha o que usar."""
     p = RASC / "proxima.txt"
     if not p.exists() or (RASC / (ver + ".txt")).exists() or (RASC / ver).exists():
         return False
@@ -529,12 +553,34 @@ def usar_proxima(ver, rel):
     if (RASC / "proxima").is_dir():
         (RASC / "proxima").rename(RASC / ver)
     por_campos(RASC / (ver + ".txt"), {"versao": ver})
-    try:
-        publicar(ver, rel)
-        print("  %s: publicada a partir do proxima.txt" % ver)
-    except SystemExit as x:
-        print("  %s: o proxima.txt virou %s, mas falta revisar. %s" % (ver, RASC / (ver + ".txt"), x))
+    tentar(ver, rel)
     return True
+
+
+def situacao(v):
+    """Diz se a pagina da versao mais nova esta pronta aqui e se o site publicado ja tem ela."""
+    p = PAGINAS / (v["id"] + ".html")
+    print("\n  PAGINA DA %s: PRONTA\n    %s" % (v["id"], p.relative_to(SITE.parent.parent)))
+    m = re.search(r'repo:\s*"([^"/]+)/([^"]+)"', ler(SITE / "assets/js/config.js"))
+    if not m:
+        return
+    url = "https://%s.github.io/%s/changelog/%s?t=%d" % (m.group(1).lower(), m.group(2), p.name, dt.datetime.now().timestamp())
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "changelog-site"}), timeout=15) as r:
+            igual = r.read().decode("utf-8", "replace").replace("\r\n", "\n") == ler(p)
+    except urllib.error.HTTPError as x:
+        igual = None if x.code == 404 else "?"
+    except Exception:
+        igual = "?"
+    if igual is True:
+        print("  NO SITE PUBLICADO: JA ESTA NO AR")
+    elif igual == "?":
+        print("  NO SITE PUBLICADO: nao consegui conferir (sem internet?)")
+    else:
+        print("  NO SITE PUBLICADO: %s\n" % ("AINDA NAO ESTA" if igual is None else "ESTA A VERSAO ANTIGA DELA") +
+              "    Falta: 1) copiar este site para a pasta do repositorio (tudo, menos .git)\n"
+              "           2) no VS Code: Commit e Sync Changes\n"
+              "    Se voce acabou de enviar, espere uns 3 minutos.")
 
 
 def main():
@@ -544,6 +590,10 @@ def main():
     if arg[0] == "paginas":
         montar()
         return
+    if not JOGO.is_dir():   # copia do site (a do repositorio): sem o jogo e o proxima.txt ao lado, sairia so um rascunho inutil
+        sys.exit("\n  PASTA ERRADA: este e o site copiado para o repositorio.\n"
+                 "  Abra o .bat que fica em 2-Projetos_Claude\\Elementais-Site\\ferramentas\n"
+                 "  e depois copie o site para ca. Nada foi alterado.")
     if arg[0] in ("publicar", "rascunho") and len(arg) < 2:
         sys.exit("Diga a versao. Ex.: python ferramentas/changelog.py %s 0.4.9" % arg[0])
     rel = releases()
@@ -554,14 +604,24 @@ def main():
         return
     elif arg[0] != "atualizar":
         sys.exit(__doc__)
+    f = fechada() if arg[0] == "atualizar" else None
+    if f and not (DADOS / (f + ".txt")).exists() and f not in (rel or {}) and not usar_proxima(f, rel) and (RASC / (f + ".txt")).exists():
+        tentar(f, rel)
     nova = max(rel, key=lambda k: rel[k]["publicada"]) if rel else None   # o proxima.txt e sempre da Release mais nova
     for k, r in (rel or {}).items():
         p = DADOS / (k + ".txt")
         if p.exists():
             por_campos(p, r)
         elif arg[0] == "atualizar" and not (k == nova and usar_proxima(k, rel)):
-            rascunho(k, rel)
-    montar()
+            if (RASC / (k + ".txt")).exists():
+                tentar(k, rel)
+            else:
+                rascunho(k, rel)
+    vs = montar()
+    sobe = sorted({Path(p).resolve().relative_to(SITE).as_posix() for p in MUDOU if SITE in Path(p).resolve().parents})
+    print("\n  Nenhum arquivo mudou agora (o changelog ja tinha sido gerado)." if not sobe else "\n  Arquivos que mudaram:\n    " + "\n    ".join(sobe))
+    if vs:
+        situacao(vs[0])
 
 
 if __name__ == "__main__":

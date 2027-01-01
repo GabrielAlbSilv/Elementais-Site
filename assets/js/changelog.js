@@ -84,12 +84,32 @@
     });
     return cache[v].catch(function (e) { delete cache[v]; throw e; });
   }
+  // pagina feita antes da Release: a data e as plataformas vem dela (main.js, relInfo)
+  function complete(v, doc) {
+    var k = $(".kicker", doc), chips = $(".cl-chips", doc), info = window.relInfo && window.relInfo(v);
+    if (!info || !k || $("[data-l]", k)) return;
+    var o = { day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo" };
+    k.appendChild(doc.createTextNode(" \u00b7 "));
+    [["pt", "pt-BR"], ["en", "en-US"]].forEach(function (l) {
+      var s = doc.createElement("span");
+      s.setAttribute("data-l", l[0]);
+      s.textContent = new Date(info.date).toLocaleDateString(l[1], o);
+      k.appendChild(s);
+    });
+    if (chips) info.plats.slice().reverse().forEach(function (p) {
+      var c = doc.createElement("span");
+      c.className = "chip";
+      c.textContent = p;
+      chips.insertBefore(c, chips.firstChild);
+    });
+  }
   function fill(v, html) {
     var doc = new DOMParser().parseFromString(html, "text/html");
     // a pagina fica uma pasta abaixo do site
     $$("[src], [srcset]", doc).forEach(function (el) {
       ["src", "srcset"].forEach(function (k) { if (el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(k).replace(/^\.\.\//, "")); });
     });
+    complete(v, doc);
     head.innerHTML = $("h1", doc).innerHTML;
     body.textContent = "";
     $$(".cl-hero .wrap > *", doc).forEach(function (el) { if (el.tagName !== "H1") body.appendChild(document.adoptNode(el)); });

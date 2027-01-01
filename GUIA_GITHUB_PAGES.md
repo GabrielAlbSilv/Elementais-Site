@@ -135,22 +135,23 @@ Link direto para uma versão: endereço do site + `#changelog-0.4.8`.
 **Só entra arte do jogo.** Nenhuma imagem de referência e nenhuma citação a outros jogos ou obras. Os nomes proibidos ficam em
 `2-Projetos_Claude/Elementais-Changelog/citacoes.txt` (um por linha, fora do site): o script recusa publicar e avisa se achar algum.
 
-**Versão nova (caminho normal):** cada entrega do jogo já anota o que mudou em `2-Projetos_Claude/Elementais-Changelog/proxima.txt`
-(regra no `CLAUDE.md` do jogo).
+**Versão nova: a página sai sozinha.** Cada entrega do jogo anota o que mudou em `2-Projetos_Claude/Elementais-Changelog/proxima.txt`.
+Quando você manda **fechar a versão** (subir o número), o Claude roda o gerador e a página fica pronta na pasta do site, antes mesmo da Release.
+O que você faz:
 
-1. Publique a Release no GitHub, como no passo 5.
-2. Abra `ferramentas/Atualizar changelogs.bat` com dois cliques. O `proxima.txt` vira o changelog da versão nova.
-3. Suba o site.
+1. Copie o site de `2-Projetos_Claude/Elementais-Site` para a pasta do repositório (tudo, menos `.git`) e envie pelo VS Code: **Commit** e **Sync Changes**.
+2. Publique a Release, como no passo 5. O botão **Changelog** aparece sozinho na linha dela, com a data e as plataformas.
 
-**Sem o `proxima.txt`** (ou com mais de uma versão sem changelog):
+A ordem dos dois passos não importa. A tag da Release precisa ter o mesmo número da versão do jogo.
 
-1. Publique a Release no GitHub, como no passo 5.
-2. Abra o mesmo `.bat`. Para cada versão sem changelog, ele escreve um **rascunho** com o que foi entregue desde a Release anterior: textos das entregas nas conversas do projeto,
-   imagens enviadas e as notas do `CLAUDE.md` do jogo.
-3. O rascunho fica **fora do site**, em `2-Projetos_Claude/Elementais-Changelog/<versão>.txt`. Revise o texto, junte o que estiver
-   repetido, escreva o inglês depois do `||` e preencha os `??`. Dá para pedir isso ao Claude: "revise o rascunho do changelog da 0.4.9".
-4. Rode `python ferramentas/changelog.py publicar 0.4.9` dentro da pasta do site. O script recusa enquanto houver `??`.
-5. Suba o site.
+**Fazer sem o Claude:** dois cliques em `ferramentas/Atualizar changelogs.bat`, **o da pasta `2-Projetos_Claude`** (o da pasta do repositório só avisa PASTA ERRADA). Ele faz tudo de uma vez e, no fim, lista os arquivos que mudaram
+no site. Pode abrir quantas vezes quiser: sem novidade, não muda nada.
+No fim ele diz se a página da versão mais nova está pronta na pasta e se ela **já está no site publicado**.
+
+- Se aparecer **AINDA NÃO FOI PARA O SITE**, ele diz as linhas com problema (texto em `??` ou citação proibida). Arrume no arquivo indicado e abra o
+  `.bat` de novo.
+- Se uma Release saiu e não havia `proxima.txt`, ele escreve um **rascunho** em `Elementais-Changelog/<versão>.txt`, tirado das conversas do projeto.
+  Preencha os `??` (ou peça ao Claude: "revise o rascunho do changelog da 0.5.0") e abra o `.bat` de novo.
 
 **Corrigir um texto já publicado:** edite `changelog/dados/<versão>.txt` e rode o `.bat`. Não edite os `.html` de `changelog/`:
 eles são refeitos a cada vez.
