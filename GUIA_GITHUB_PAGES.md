@@ -142,8 +142,9 @@ O que você faz:
 
 1. No VS Code, na pasta do repositório: **Commit** e **Sync Changes**. O gerador já copiou o site para ela.
 2. Publique a Release, como no passo 5. O botão **Changelog** aparece sozinho na linha dela, com a data e as plataformas.
+3. Com a newsletter ligada (passo 10): depois da Release, abra o `.bat` e faça Commit e Sync Changes mais uma vez. É isso que dispara o e-mail.
 
-A ordem dos dois passos não importa. A tag da Release precisa ter o mesmo número da versão do jogo.
+A ordem dos passos 1 e 2 não importa. A tag da Release precisa ter o mesmo número da versão do jogo.
 
 **Fazer sem o Claude:** dois cliques em `ferramentas/Atualizar changelogs.bat`, **o da pasta `2-Projetos_Claude`** (o da pasta do repositório só avisa PASTA ERRADA). Ele faz tudo de uma vez, copia o site para a pasta do repositório (só o que mudou; não apaga nada nem mexe na `.git`) e, no fim, lista os arquivos que mudaram
 no site. Pode abrir quantas vezes quiser: sem novidade, não muda nada.
@@ -164,7 +165,35 @@ Formato do `.txt`: `[secao]`, uma mudança por linha (`- **Título.** texto || *
 
 Precisa do Python instalado; as imagens também precisam do Pillow (`pip install pillow`).
 
-## 10. Problemas comuns
+## 10. Newsletter (e-mail a cada versão nova)
+
+O site só tem o campo de cadastro. Quem guarda os e-mails, pede a confirmação e envia é o **Brevo** (plano grátis: 300 e-mails por dia).
+Enquanto `newsletter` estiver vazio no `config.js`, o campo não aparece para ninguém. Os nomes dos menus do Brevo podem mudar um pouco.
+
+**Ligar (uma vez só):**
+
+1. Crie a conta em `brevo.com` e uma **lista** de contatos, por exemplo "Elementais".
+2. Crie um **formulário de cadastro** (Sign-up form): só o campo de e-mail (`EMAIL`), ligado a essa lista, com **confirmação dupla**
+   (Double confirmation) e **sem CAPTCHA** (com ele o campo do site não funciona).
+3. Na parte de compartilhar, copie o código do formulário **inteiro**. O **Iframe** é o mais fácil (uma linha só); HTML e Simple HTML também servem.
+4. Cole em `newsletter` no `assets/js/config.js` da pasta `2-Projetos_Claude`, **entre os dois acentos graves** (`` ` ` ``). O site acha o endereço
+   sozinho. Abra o `.bat`: no fim ele diz **NEWSLETTER: LIGADA**. Depois, Commit e Sync Changes. O campo aparece embaixo dos downloads.
+   Nunca cole a chave da API: o site é público.
+5. **Teste com o seu e-mail:** cadastre-se no site, confirme pelo link e veja se ele entrou na lista.
+6. No Brevo, em Integrações, crie uma **RSS Campaign** com o endereço do site + `changelog/feed.xml`, a mesma lista e conferência diária. Comece com
+   **salvar como rascunho**, para ver o primeiro e-mail antes de ele sair; gostou, troque para envio automático.
+
+**A cada versão nova:** publique a Release, abra o `.bat` de novo e faça Commit e Sync Changes. Só aí a versão entra no `feed.xml`, para o e-mail nunca
+chegar antes do download. O texto sai do changelog: resumo e até 6 mudanças, em português e inglês, com o link da página.
+
+**Bom saber:**
+
+- Se a RSS Campaign não estiver liberada na sua conta, crie uma campanha comum e cole o resumo da versão: o cadastro funciona igual.
+- Sem domínio próprio, o Brevo troca o remetente do Gmail por um endereço dele (`...brevosend.com`), e há mais chance de cair no spam. Domínio próprio resolve.
+- O remetente aparece para quem recebe: use um e-mail do jogo, não o pessoal.
+- Mais de 300 inscritos: o plano grátis não envia para todos no mesmo dia.
+
+## 11. Problemas comuns
 
 | Problema | Solução |
 |---|---|

@@ -348,6 +348,36 @@
     });
   }
 
+  /* ------------------------------------------------------------ newsletter */
+  // O formulario vai direto para o Brevo, dentro de um quadro escondido (a pagina nao sai do lugar). O site nao recebe a
+  // resposta, entao o aviso pede para confirmar pelo e-mail. Endereco vazio ou errado no config.js = nada aparece.
+  (function () {
+    // aceita o codigo inteiro do formulario ou so o endereco
+    var url = (String(CFG.newsletter || "").match(/https:\/\/(?:[\w-]+\.)*sibforms\.com\/serve\/[\w-]+/) || [""])[0], box = $("#newsletter");
+    if (!box || !url) return;
+    var form = $("form", box);
+    form.action = url;
+    box.hidden = false;
+    form.addEventListener("submit", function () {
+      form.elements.locale.value = lang;
+      setTimeout(function () { form.hidden = true; $("#news-ok").hidden = false; }, 0);   // depois de o navegador enviar
+    });
+  })();
+
+  /* ------------------------------------------------------------ contato */
+  (function () {
+    var b = $("#contact-copy"), a = $(".contact__mail a"), volta;
+    if (!b || !a) return;
+    if (!navigator.clipboard) { b.hidden = true; return; }   // sem permissao de copiar (pagina sem https): fica so o endereco
+    b.addEventListener("click", function () {
+      navigator.clipboard.writeText(a.textContent).then(function () {
+        b.textContent = T("ct.copied");
+        clearTimeout(volta);
+        volta = setTimeout(function () { b.textContent = T("ct.copy"); }, 2000);
+      }).catch(function () {});
+    });
+  })();
+
   /* ------------------------------------------------------------ pagina sempre atual */
   // Ao reabrir, o navegador pode devolver a pagina guardada de dias atras sem perguntar ao servidor. Aqui ela confere:
   // se os numeros ?v= do index.html publicado mudaram, recarrega sozinha (no maximo uma vez por minuto, sem laco).

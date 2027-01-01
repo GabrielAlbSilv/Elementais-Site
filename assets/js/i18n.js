@@ -23,6 +23,7 @@ window.I18N = {
     "gal.play": "Reproduzir",
     "gal.where": "Fortaleza Delta",
     "lang.other": "EN",
+    "ct.copied": "Copiado!",
     "date.locale": "pt-BR"
   },
   en: {
@@ -317,6 +318,12 @@ window.I18N = {
     "dl.hist.old": "Older versions",
     "dl.lin.tag": "TESTING",
     "dl.lin.warn.t": "Still in testing",
+    "news.title": "Tell me about the next version",
+    "news.text": "One short e-mail per new version, with a summary of what changed. Nothing else.",
+    "news.label": "Your e-mail",
+    "news.send": "Sign me up",
+    "news.ok": "Almost there! Open the e-mail we sent and click the link to confirm. If it does not arrive in a few minutes, check your spam folder or the address you typed.",
+    "news.fine": "Your e-mail is stored by Brevo, the service that sends the messages, and is only used for these notices. To leave, use the link at the end of any e-mail.",
     "dl.lin.warn": "The game has only just arrived on Linux and may show many unexpected errors: not starting, graphics or sound glitches, swapped controller buttons and crashes.",
     "dl.lin.note": "Extract the .tar.gz and open Elementais.x86_64. If it doesn't start, run this in a terminal inside the game folder:",
     "dl.lin.dist": "Will it work on my distro?",
@@ -335,6 +342,10 @@ window.I18N = {
     "hero.linux": "Linux (testing)",
 
     "foot.made": "Made with Unity and Blender, drawn pixel by pixel.",
+    "ct.title": "Contact",
+    "ct.text": "Business proposals, legal matters or questions: write to the team.",
+    "ct.copy": "Copy e-mail",
+    "ct.copied": "Copied!",
     "foot.top": "Back to top"
   }
 };

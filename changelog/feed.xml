@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+<title>Elementais: Erddran</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/</link>
+<description>Versões novas do jogo | New versions of the game</description>
+<atom:link href="https://gabrielalbsilv.github.io/Elementais-Site/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>0.5.0: A Fortaleza reerguida | The Fortress Rebuilt</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.5.0.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.5.0.html</guid>
+<pubDate>Fri, 01 Jan 2027 18:52:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.5.0/mirante.webp?v=29715" medium="image"/>
+<description><![CDATA[<p>A Fortaleza Delta foi reorganizada de ponta a ponta, ganhou torres a céu aberto e agora fica no meio de uma cidade inteira: Delterian.</p><ul><li>Armas de ferro negro</li><li>Acólito Lunari</li><li>Um novo mapa</li><li>Ameias destruídas</li><li>Brasão Lunari (Esquerdo)</li><li>Sentinela Solary</li></ul><hr><p>Delta Fortress has been rearranged from end to end, gained open-air towers and now stands in the middle of a whole city: Delterian.</p><ul><li>Black iron weapons</li><li>Lunari Acolyte</li><li>A new map</li><li>Ruined battlements</li><li>Lunari Crest (Left)</li><li>Solary Sentinel</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.9: Qualidade de vida e Bugs | Quality of Life and Bugs</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.9.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.9.html</guid>
+<pubDate>Wed, 30 Dec 2026 16:01:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.9/hud.webp?v=69535" medium="image"/>
+<description><![CDATA[<p>Opções e ajustes pensados para aprimorar a experiência e corrigir problemas.</p><ul><li>Sangramento e veneno em golpes</li><li>Lança em todas as direções</li><li>Besteiro Solary com broquel</li><li>Baús novos</li><li>Efeitos de combate redesenhados</li><li>Comprar e vender em quantidade</li></ul><hr><p>Options and adjustments designed to enhance the user experience and fix issues.</p><ul><li>Bleeding and poison in pulses</li><li>Spear in every direction</li><li>Solary crossbowman with a buckler</li><li>New chests</li><li>Redrawn combat effects</li><li>Buy and sell in bulk</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.8: Fortaleza em ruínas | Fortress in ruins</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.8.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.8.html</guid>
+<pubDate>Mon, 28 Dec 2026 19:41:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.8/comedouro.webp?v=11099" medium="image"/>
+<description><![CDATA[<p>A Fortaleza agora mostra as marcas do ataque. A equipe criou o Armazém, a Cozinha e o Comedouro, os anéis e amuletos e árvores de habilidade completas para as três classes.</p><ul><li>Soldado, árvore Espadas</li><li>Cozinhar</li><li>Anéis e amuletos</li><li>Cozinheiro</li><li>Fortaleza em ruínas</li><li>Tela de habilidades refeita</li></ul><hr><p>The Fortress now bears the scars of the attack. The team created the Storehouse, the Kitchen and the Mess Hall, rings and amulets, and full skill trees for all three classes.</p><ul><li>Soldier, Swords tree</li><li>Cooking</li><li>Rings and amulets</li><li>The Cook</li><li>Fortress in ruins</li><li>Skill screen rebuilt</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.7: As Solitárias | The Solitaries</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.7.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.7.html</guid>
+<pubDate>Thu, 24 Dec 2026 04:32:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.7/ninho.webp?v=74703" medium="image"/>
+<description><![CDATA[<p>Um novo começo para a jornada. A equipe criou uma área inteira para aprender o jogo explorando, deu uma arma nova à Hanna e refez a tela inicial.</p><ul><li>A Hanna acorda</li><li>Correntes</li><li>Soldado Solary mais agressivo</li><li>Solitárias</li><li>Tela inicial refeita</li><li>Cards de tutorial</li></ul><hr><p>A new start for the journey. The team created a whole area to learn the game by exploring, gave Hanna a new weapon and rebuilt the title screen.</p><ul><li>Hanna wakes up</li><li>Chains</li><li>More aggressive Solary Soldier</li><li>The Solitaries</li><li>Title screen rebuilt</li><li>Tutorial cards</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.6: A Fortaleza renovada | The Fortress renewed</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.6.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.6.html</guid>
+<pubDate>Wed, 23 Dec 2026 19:59:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.6/salao.webp?v=87694" medium="image"/>
+<description><![CDATA[<p>A maior atualização até aqui. A equipe refez quase todo o mapa, os inimigos comuns, a interface e as trilhas, criou inimigos novos e levou o jogo ao Linux.</p><ul><li>Sangramento</li><li>Grande Cutelo</li><li>Soldado Solary</li><li>Mapa de cima refeito</li><li>Esqueleto, carniçal, arqueiro, rato, morcegos e Cletus redesenhados</li><li>Interface reformulada</li></ul><hr><p>The biggest update so far. The team rebuilt most of the map, the common enemies, the interface and the soundtrack, created new enemies and brought the game to Linux.</p><ul><li>Bleeding</li><li>Great Cleaver</li><li>Solary Soldier</li><li>Upper map rebuilt</li><li>Skeleton, ghoul, archer, rat, bats and Cletus redrawn</li><li>Interface overhaul</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.5: Fagulha Perdida | Lost Spark</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.5.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.5.html</guid>
+<pubDate>Tue, 22 Dec 2026 16:05:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.5/fagulha.parada.webp" medium="image"/>
+<description><![CDATA[<p>Um chefe novo, um pátio em chamas e uma Hanna reanimada do zero. A equipe também abriu o céu da Fortaleza e refez a Torre do Observatório.</p><ul><li>Fragmento da Runa do Fogo</li><li>Fagulha Perdida</li><li>Pátio Queimado</li><li>Hanna reanimada</li><li>Avisos claros</li><li>Portão da Fortaleza</li></ul><hr><p>A new boss, a courtyard in flames and a Hanna animated from scratch. The team also opened up the Fortress sky and rebuilt the Observatory Tower.</p><ul><li>Fire Rune Fragment</li><li>Lost Spark</li><li>Burnt Courtyard</li><li>Hanna reanimated</li><li>Clear warnings</li><li>Fortress Gate</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.2: Fortaleza azul | The blue Fortress</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.2.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.2.html</guid>
+<pubDate>Sun, 20 Dec 2026 19:20:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.2/fundos.webp?v=76415" medium="image"/>
+<description><![CDATA[<p>A equipe uniu o visual da Fortaleza em torno da pedra azul-escura, abriu o caminho para o mapa de baixo e refez como armas e escudos são segurados.</p><ul><li>Mapa de baixo</li><li>Toda a Fortaleza em tijolo azul-escuro</li><li>Escadaria das Profundezas</li><li>Escudo de perfil</li><li>Grade gigante selada</li></ul><hr><p>The team unified the Fortress around dark blue stone, opened the way to the lower map and reworked how weapons and shields are held.</p><ul><li>Lower map</li><li>The whole Fortress in dark blue brick</li><li>Stairway of the Depths</li><li>Side-view shield</li><li>Giant sealed gate</li></ul>]]></description>
+</item>
+<item>
+<title>0.4.0: Até três jogadores | Up to three players</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.0.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.4.0.html</guid>
+<pubDate>Tue, 15 Dec 2026 21:23:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.0/online-salao.webp?v=13761" medium="image"/>
+<description><![CDATA[<p>O multijogador passa a fazer parte do jogo. A equipe adaptou a Fortaleza inteira para até três pessoas, com inimigos, itens e progresso divididos entre todos.</p><ul><li>Aba REDE</li><li>Criar ou entrar em uma sala</li><li>Inimigos compartilhados</li></ul><hr><p>Multiplayer becomes part of the game. The team adapted the whole Fortress for up to three people, sharing enemies, items and progress.</p><ul><li>ONLINE tab</li><li>Create or join a room</li><li>Shared enemies</li></ul>]]></description>
+</item>
+<item>
+<title>0.3.19: Fim da fase das classes | The class phase ends</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.3.19.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/0.3.19.html</guid>
+<pubDate>Mon, 14 Dec 2026 19:21:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.3.19/abertura.webp?v=75130" medium="image"/>
+<description><![CDATA[<p>Versão de ajustes que encerra a fase das classes. A equipe corrigiu erros de movimento, suavizou a luz e criou a abertura do estúdio.</p><ul><li>Luz mais suave</li><li>Abertura da Betelgeuse Team</li></ul><hr><p>A polish build that closes the class phase. The team fixed movement bugs, softened the lighting and created the studio intro.</p><ul><li>Softer light</li><li>Betelgeuse Team intro</li></ul>]]></description>
+</item>
+<item>
+<title>MP 0.1.0: Primeiro teste do multijogador | First multiplayer test</title>
+<link>https://gabrielalbsilv.github.io/Elementais-Site/changelog/mp-0.1.0.html</link>
+<guid isPermaLink="true">https://gabrielalbsilv.github.io/Elementais-Site/changelog/mp-0.1.0.html</guid>
+<pubDate>Mon, 14 Dec 2026 18:43:00 +0000</pubDate>
+<media:content url="https://gabrielalbsilv.github.io/Elementais-Site/assets/img/changelog/0.4.0/online.webp?v=49152" medium="image"/>
+<description><![CDATA[<p>Uma versão separada, com numeração própria, publicada só para testar o jogo pela internet.</p><ul><li>Primeira versão de teste do multijogador</li></ul><hr><p>A separate build with its own numbering, released only to test the game over the internet.</p><ul><li>First multiplayer test build</li></ul>]]></description>
+</item>
+</channel>
+</rss>

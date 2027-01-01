@@ -17,7 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="alternate" type="application/rss+xml" title="Elementais: Erddran" href="changelog/feed.xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
   <link rel="stylesheet" href="assets/css/changelog.css?v=1609219977">
 </head>
 <body>
@@ -516,6 +517,21 @@
         <p class="note" data-i18n="dl.lin.hw">Placa de vídeo: NVIDIA com o driver oficial ou AMD com o Mesa, com Vulkan ou OpenGL 3.2. Intel não está na lista oficial.</p>
       </div>
     </article>
+    <!-- newsletter: so aparece com "newsletter" preenchido no config.js. Quem guarda os e-mails e envia e o Brevo -->
+    <div class="news" id="newsletter" hidden>
+      <h3 data-i18n="news.title">Avise-me da próxima versão</h3>
+      <p class="news__text" data-i18n="news.text">Um e-mail curto a cada versão nova, com o resumo do que mudou. Mais nada.</p>
+      <form class="news__form" method="post" target="news-frame">
+        <label class="news__label" for="news-email" data-i18n="news.label">Seu e-mail</label>
+        <input type="email" id="news-email" name="EMAIL" required maxlength="254" autocomplete="email" inputmode="email" placeholder="nome@exemplo.com">
+        <input type="text" name="email_address_check" value="" class="news__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <button type="submit" class="btn btn--gold" data-i18n="news.send">Quero receber</button>
+      </form>
+      <p class="news__ok" id="news-ok" role="status" hidden data-i18n="news.ok">Quase lá! Abra o e-mail que enviamos e clique no link para confirmar. Se não chegar em alguns minutos, olhe o spam ou confira o endereço.</p>
+      <p class="fine" data-i18n="news.fine">Seu e-mail fica guardado no Brevo, o serviço que faz o envio, e só é usado para estes avisos. Para sair, use o link no fim de qualquer e-mail.</p>
+      <iframe name="news-frame" title="Newsletter" hidden></iframe>
+    </div>
     <!-- historico: releases que tem arquivo da plataforma escolhida, a mais recente em destaque (main.js, renderHistory) -->
     <div class="history reveal" id="history" hidden>
       <h3><span data-i18n="dl.hist.title">Histórico de versões</span> · <span id="history-plat">Windows</span></h3>
@@ -526,6 +542,13 @@
         <button type="button" class="hist-tab" role="tab" data-old="1" aria-controls="history-list" aria-selected="false" tabindex="-1"><span data-i18n="dl.hist.old">Versões antigas</span> <b></b></button>
       </div>
       <ol class="history__list" id="history-list"></ol>
+    </div>
+    <!-- contato -->
+    <div class="news contact reveal" id="contato">
+      <h3 data-i18n="ct.title">Contato</h3>
+      <p class="news__text" data-i18n="ct.text">Propostas comerciais, assuntos jurídicos ou dúvidas: escreva para a equipe.</p>
+      <p class="contact__mail"><a href="mailto:betelgeuse.team.br@gmail.com">betelgeuse.team.br@gmail.com</a></p>
+      <button type="button" class="btn btn--ghost" id="contact-copy" data-i18n="ct.copy">Copiar e-mail</button>
     </div>
     <!-- conferencia da release: so aparece com ?status no endereco (main.js, relcheckRender) -->
     <div class="relcheck" id="relcheck" hidden></div>
@@ -540,7 +563,7 @@
   <div class="wrap foot__in">
     <img src="assets/img/ui/logo_1x.png" alt="Elementais: Erddran" class="px" width="200" height="48">
     <p><span data-i18n="foot.made">Feito com Unity e Blender, desenhado pixel a pixel.</span></p>
-    <p class="foot__links"><a href="#topo" data-i18n="foot.top">Voltar ao topo</a><a href="#" id="github-link" hidden>GitHub</a></p>
+    <p class="foot__links"><a href="#topo" data-i18n="foot.top">Voltar ao topo</a><a href="#contato" data-i18n="ct.title">Contato</a><a href="#" id="github-link" hidden>GitHub</a></p>
     <p class="fine">© <span id="year">2026</span> Elementais: Erddran</p>
   </div>
 </footer>
@@ -567,10 +590,10 @@
   <button type="button" class="lightbox__nav next" aria-label="Próximo">›</button>
 </div>
 
-<script src="assets/js/config.js?v=8"></script>
-<script src="assets/js/i18n.js?v=17"></script>
+<script src="assets/js/config.js?v=3406574569"></script>
+<script src="assets/js/i18n.js?v=19"></script>
 <script src="assets/js/changelog-lista.js?v=335184663"></script>
-<script src="assets/js/main.js?v=16"></script>
+<script src="assets/js/main.js?v=19"></script>
 <script src="assets/js/changelog.js?v=1582343170"></script>
 </body>
 </html>

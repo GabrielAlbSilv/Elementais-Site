@@ -8,6 +8,7 @@ para **Windows** e **Android** (o **Linux** está pronto, mas escondido: `visive
   tamanho). Para conferir um envio, abra o site com **`?status`** no fim do endereço (guia, passo 6).
 - Versão única (offline + multiplayer, em beta): toda release publicada aparece nos downloads, inclusive as
   marcadas como *pre-release*. Tags antigas `mp-v…` contam como versão normal.
+- Newsletter: desligada até `newsletter` ser preenchido no `config.js` (guia, passo 10). O e-mail sai de `changelog/feed.xml`, feito pelo `changelog.py`.
 - Contador de downloads nos botões das plataformas: vem do GitHub e desconta os números de `contador` no `config.js`.
 - Baixar: um botão por plataforma visível (hoje Windows e Android) trocam o painel e o histórico; o histórico só lista as releases que
   têm o arquivo da plataforma escolhida. O site abre na plataforma do visitante.

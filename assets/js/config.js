@@ -77,6 +77,11 @@ window.ELEMENTAIS = {
     "v0.1": { windows: 1, android: 4 }
   },
 
+  // NEWSLETTER (cadastro de e-mail embaixo dos downloads): cole ENTRE OS DOIS ACENTOS GRAVES o codigo do formulario do
+  // Brevo, inteiro (HTML, Simple HTML ou Iframe) ou so o endereco dele (https://....sibforms.com/serve/...). O site acha o
+  // endereco sozinho. Vazio = o cadastro nem aparece. Nunca cole aqui a chave da API. Passo a passo: GUIA, passo 10.
+  newsletter: ``,
+
   trailer: "",                        // ID de um video do YouTube (ex.: "dQw4w9WgXcQ"); vazio = sem trailer
   github: ""                          // link do repositorio (aparece no rodape); vazio = escondido
 };

@@ -23,7 +23,7 @@ data: o site completa a data e as plataformas pela Release (changelog.js) e so m
 Rascunho (so quando nao ha proxima.txt): fica FORA do site (pasta Elementais-Changelog, ao lado dele), porque sai das conversas do projeto e
 precisa de revisao. Le as entregas feitas entre a Release anterior e esta, e o que o CLAUDE.md do jogo diz da versao.
 """
-import datetime as dt, html, json, os, re, shutil, sys, urllib.error, urllib.request, zlib
+import datetime as dt, email.utils, html, json, os, re, shutil, sys, urllib.error, urllib.request, zlib
 from pathlib import Path
 
 try:
@@ -339,6 +339,38 @@ def pagina(v):
     return moldura("Changelog %s: %s | Elementais: Erddran" % (nome, tit[0]), res[0], "\n".join(o))
 
 
+def resumo_email(v, n):
+    """Corpo de uma versao no feed: o resumo e os titulos das primeiras mudancas de cada secao (n = 0 portugues, 1 ingles)."""
+    tits = []
+    for volta in range(3):   # uma de cada secao por vez, para mostrar um pouco de tudo
+        for k, _, _ in SECOES:
+            it = [m.group(1) for x in v["secoes"].get(k, []) for m in [re.match(r"\*\*(.+?)\*\*", x[n])] if m]
+            if k not in ("bugs", "plataformas") and volta < len(it):
+                tits.append(it[volta].rstrip(".,:;"))
+    o = "<p>%s</p>" % html.escape(dupla(v.get("resumo", ""))[n], quote=False)
+    return o + ("<ul>%s</ul>" % "".join("<li>%s</li>" % html.escape(x, quote=False) for x in tits[:6]) if tits else "")
+
+
+def feed(vs):
+    """changelog/feed.xml: o que o Brevo le para mandar o e-mail da versao nova. So entra versao com a Release publicada."""
+    m = re.search(r'repo:\s*"([^"/]+)/([^"]+)"', ler(SITE / "assets/js/config.js"))
+    if not m:
+        return
+    base = "https://%s.github.io/%s/" % (m.group(1).lower(), m.group(2))
+    o = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">', "<channel>",
+         "<title>Elementais: Erddran</title>", "<link>%s</link>" % base, "<description>Versões novas do jogo | New versions of the game</description>",
+         '<atom:link href="%schangelog/feed.xml" rel="self" type="application/rss+xml"/>' % base]
+    for v in [v for v in vs if data_de(v)][:10]:
+        t, url = dupla(v.get("titulo", "")), base + "changelog/%s.html" % v["id"]
+        capa = imagem(v, v["capa"]) if v.get("capa") else None
+        o += ["<item>", "<title>%s</title>" % html.escape("%s: %s | %s" % (nome_versao(v["id"]), t[0], t[1]), quote=False), "<link>%s</link>" % url,
+              '<guid isPermaLink="true">%s</guid>' % url, "<pubDate>%s</pubDate>" % email.utils.format_datetime(data_de(v))]
+        if capa:
+            o.append('<media:content url="%s" medium="image"/>' % (base + (capa[3] or capa[0])))
+        o += ["<description><![CDATA[%s<hr>%s]]></description>" % (resumo_email(v, 0), resumo_email(v, 1)), "</item>"]
+    gravar(PAGINAS / "feed.xml", "\n".join(o + ["</channel>", "</rss>", ""]))
+
+
 def montar():
     vs = [carregar(p) for p in sorted(DADOS.glob("*.txt"))]
     agora = dt.datetime.now(dt.timezone.utc)
@@ -346,11 +378,12 @@ def montar():
     n = 0
     for v in vs:
         n += gravar(PAGINAS / (v["id"] + ".html"), pagina(v))
+    feed(vs)
     lista = {v["id"]: "changelog/%s.html" % v["id"] for v in vs}
     gravar(SITE / "assets/js/changelog-lista.js", "/* gerado por ferramentas/changelog.py: versoes que tem pagina de changelog */\nwindow.CHANGELOGS = %s;\n"
            % json.dumps(lista, indent=2, ensure_ascii=False))
     h = ler(SITE / "index.html")
-    for a in ("assets/js/changelog-lista.js", "assets/js/changelog.js", "assets/css/changelog.css"):
+    for a in ("assets/js/config.js", "assets/js/changelog-lista.js", "assets/js/changelog.js", "assets/css/changelog.css"):
         h = re.sub("(" + re.escape(a) + r"\?v=)\d+", lambda m: m.group(1) + str(assinatura(SITE / a)), h)
     gravar(SITE / "index.html", h)
     cita = citacoes()
@@ -558,7 +591,7 @@ def usar_proxima(ver, rel):
     return True
 
 
-TEXTO = {".html", ".css", ".js", ".txt", ".md", ".py", ".bat", ".json", ".svg", ""}
+TEXTO = {".html", ".xml", ".css", ".js", ".txt", ".md", ".py", ".bat", ".json", ".svg", ""}
 
 
 def iguais(a, b):
@@ -667,6 +700,10 @@ def main():
     copiado = copiar()
     if vs:
         situacao(vs[0], copiado)
+    m = re.search(r"^\s*newsletter:\s*(`[^`]*`|\"[^\"\n]*\")", ler(SITE / "assets/js/config.js"), re.M)
+    x = m.group(1).strip("`\" \n") if m else ""
+    print("\n  NEWSLETTER: " + ("LIGADA" if re.search(r"https://(?:[\w-]+\.)*sibforms\.com/serve/[\w-]+", x) else
+                             "NAO LIGOU. O texto colado em newsletter (config.js) nao tem o endereco do formulario do Brevo" if x else "desligada (config.js)"))
 
 
 if __name__ == "__main__":
