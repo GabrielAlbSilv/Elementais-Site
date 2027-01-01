@@ -1,14 +1,14 @@
 # Elementais: Erddran — site oficial
 
 Site estático (HTML, CSS e JavaScript puros, sem instalar nada) para apresentar o jogo e distribuir as versões
-para **Windows**, **Android** e **Linux** (em testes, a partir da 0.4.6). Feito para o **GitHub Pages**.
+para **Windows** e **Android** (o **Linux** está pronto, mas escondido: `visivel: false` no `config.js`). Feito para o **GitHub Pages**.
 
 - Publicar: veja **[GUIA_GITHUB_PAGES.md](GUIA_GITHUB_PAGES.md)**.
 - Jogos para baixar: **Releases** do GitHub. O site mostra sozinho a release mais recente (versão, data,
   tamanho). Para conferir um envio, abra o site com **`?status`** no fim do endereço (guia, passo 6).
 - Versão única (offline + multiplayer, em beta): toda release publicada aparece nos downloads, inclusive as
   marcadas como *pre-release*. Tags antigas `mp-v…` contam como versão normal.
-- Baixar: três botões (Windows, Android, Linux) trocam o painel e o histórico; o histórico só lista as releases que
+- Baixar: um botão por plataforma visível (hoje Windows e Android) trocam o painel e o histórico; o histórico só lista as releases que
   têm o arquivo da plataforma escolhida. O site abre na plataforma do visitante.
 - Histórico: as 5 versões mais novas da plataforma em "Versões recentes", o resto em "Versões antigas".
 - Changelogs: uma mini-tela por versão, aberta pelo histórico (conteúdo em `changelog/<versão>.html`), geradas por `ferramentas/changelog.py` a partir de `changelog/dados/`

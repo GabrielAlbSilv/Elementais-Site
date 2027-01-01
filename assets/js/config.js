@@ -42,6 +42,7 @@ window.ELEMENTAIS = {
       requisitos: { pt: "APK · Android", en: "APK · Android" }
     },
     linux: {
+      visivel: false,                 // Linux ESCONDIDO no site (botao, card e etiqueta da capa). Para voltar a mostrar: true
       padrao: "linux.*\\.tar\\.gz$",  // Elementais-Erddran-Linux.tar.gz, do menu Gerar Executavel (Linux)
       desde: "0.4.6",                 // primeira versao com Linux: antes dela o botao fica "EM BREVE" e explica
       arquivo: "downloads/Elementais-Erddran-Linux.tar.gz",

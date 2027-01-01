@@ -105,8 +105,13 @@
     relcheckRender();
   }
   /* plataforma escolhida nos botoes: troca o painel e filtra o historico. Comeca pela do visitante. */
+  // plataforma com "visivel: false" no config.js fica fora do site inteiro: no HTML ela ja nasce escondida (data-so)
   var PLAT = { windows: "Windows", android: "Android", linux: "Linux" };
-  var plat = /android/i.test(navigator.userAgent) ? "android" : /linux/i.test(navigator.userAgent) ? "linux" : "windows";
+  Object.keys(PLAT).forEach(function (k) {
+    if (((CFG.downloads || {})[k] || {}).visivel === false) delete PLAT[k];
+    else $$('[data-so="' + k + '"]').forEach(function (e) { e.hidden = false; });
+  });
+  var plat = /android/i.test(navigator.userAgent) ? "android" : PLAT.linux && /linux/i.test(navigator.userAgent) ? "linux" : "windows";
   function setPlatform(k, focus) {
     plat = k;
     histOld = false;
@@ -119,7 +124,7 @@
     $$(".platform").forEach(function (p) { p.hidden = p.getAttribute("data-platform") !== k; });
     renderHistory();
   }
-  $$(".plat-tab").forEach(function (b, i, all) {
+  $$(".plat-tab").filter(function (b) { return PLAT[b.getAttribute("data-plat")]; }).forEach(function (b, i, all) {
     b.addEventListener("click", function () { setPlatform(b.getAttribute("data-plat")); });
     b.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -382,6 +387,7 @@
     ok(true, "Release mais recente: <b>" + esc(L.tag_name) + "</b> (" + esc(L.name || "sem título") + "), publicada em " +
        esc(fmtDate(new Date(L.published_at), true)));
     Object.keys(CFG.downloads || {}).forEach(function (k) {
+      if (!PLAT[k]) return;   // escondida no site
       var a = assetFor(L, k), re = patternOf(k), any = null;
       (L.assets || []).forEach(function (x) { if (re.test(x.name)) any = x; });
       var nome = PLAT[k] || k;

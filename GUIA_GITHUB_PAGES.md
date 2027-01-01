@@ -82,7 +82,8 @@ recente: versão, data, tamanho e link de cada arquivo. Não precisa editar nada
    - **Windows:** *File › Build Settings › Windows* › Build. Compacte **a pasta inteira** do build em
      `Elementais-Erddran-Windows.zip`.
    - **Android:** *File › Build Settings › Android* › Build → renomeie para `Elementais-Erddran.apk`.
-   - **Linux (a partir da 0.4.6):** no Unity, *Elementais › Gerar Executável (Linux)*. Use o
+   - **Linux (escondido no site por enquanto):** para o botão e o card voltarem, troque `visivel: false` por
+     `visivel: true` em `assets/js/config.js` (bloco `linux`). Para gerar o arquivo: no Unity, *Elementais › Gerar Executável (Linux)*. Use o
      `Elementais-Erddran-Linux.tar.gz` como sai, sem renomear nem recompactar em `.zip`.
 2. No repositório, clique em **Releases** (coluna da direita) › **Draft a new release**.
 3. Em **Choose a tag**, digite a versão (ex.: `v0.3`) e clique em **Create new tag**. Título: "Elementais v0.3".

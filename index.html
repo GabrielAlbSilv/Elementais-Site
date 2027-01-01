@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Elementais: Erddran</title>
-  <meta name="description" content="Elementais: Erddran — plataforma 2D em pixel art, sombria e metroidvania. Baixe para Windows, Android e Linux (em testes).">
+  <meta name="description" content="Elementais: Erddran — plataforma 2D em pixel art, sombria e metroidvania. Baixe para Windows e Android.">
   <meta name="theme-color" content="#0b0a12">
   <link rel="icon" type="image/png" href="assets/img/ui/icone.ico">
   <link rel="apple-touch-icon" href="assets/img/ui/icone.ico">
   <!-- cartao ao compartilhar o link (WhatsApp, Discord, redes) -->
   <meta property="og:title" content="Elementais: Erddran">
-  <meta property="og:description" content="Escolha sua classe e acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows, Android e Linux (em testes).">
-  <meta property="og:image" content="assets/img/prints/patio.png?v=4">
+  <meta property="og:description" content="Escolha sua classe e acorde sem nada nas ruínas da Fortaleza Delta. Plataforma 2D sombria em pixel art para Windows e Android.">
+  <meta property="og:image" content="assets/img/prints/patio.png?v=5">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Silkscreen&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=13">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
   <link rel="stylesheet" href="assets/css/changelog.css?v=1609219977">
 </head>
 <body>
@@ -52,8 +52,8 @@
 <section class="hero" aria-label="Elementais: Erddran">
   <div class="hero__art">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/ui/patio_vivo.png?v=2">
-      <img src="assets/img/ui/patio_vivo.webp?v=2" alt="" class="px" width="640" height="360">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/ui/mirante_vivo.png?v=1">
+      <img src="assets/img/ui/mirante_vivo.webp?v=1" alt="" class="px" width="960" height="540">
     </picture>
   </div>
   <canvas class="fx" data-fx="brasas" aria-hidden="true"></canvas>
@@ -68,7 +68,7 @@
       <a class="btn btn--gold" href="#baixar" data-i18n="hero.download">Baixar agora</a>
       <a class="btn btn--ghost" href="#galeria" data-i18n="hero.see">Ver imagens</a>
     </div>
-    <p class="hero__platforms"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip" data-i18n="hero.linux">Linux (em testes)</span><span class="chip" data-i18n="hero.players">1 a 3 jogadores</span><span class="chip" id="hero-version">v0.1</span></p>
+    <p class="hero__platforms"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip" data-i18n="hero.linux" data-so="linux" hidden>Linux (em testes)</span><span class="chip" data-i18n="hero.players">1 a 3 jogadores</span><span class="chip" id="hero-version">v0.1</span></p>
   </div>
   <a class="scroll-cue" href="#jogo" aria-label="Rolar"><span></span></a>
 </section>
@@ -76,12 +76,12 @@
 <!-- ================================================================ INTRO -->
 <section class="intro" id="jogo">
   <div class="wrap">
-    <p class="kicker reveal" data-i18n="intro.kicker">Floresta Queimada · Fortaleza Delta</p>
+    <p class="kicker reveal" data-i18n="intro.kicker">Delterian · Fortaleza Delta</p>
     <h2 class="display reveal" data-i18n="intro.title">Uma fortaleza esquecida. Uma prisioneira sem nada.</h2>
     <p class="lead reveal" data-i18n="intro.text">Um jogo de plataforma 2D em pixel art, sombrio e cheio de segredos. Acorde numa cela, encontre uma arma e abra caminho entre os mortos que ainda guardam o castelo.</p>
   </div>
   <figure class="wide lit reveal">
-    <img src="assets/img/prints/solitarias.png?v=4" alt="" class="px" loading="lazy" width="1280" height="720">
+    <img src="assets/img/prints/solitarias.png?v=5" alt="" class="px" loading="lazy" width="1280" height="720">
     <figcaption data-i18n="cap.cells">As Solitárias, onde tudo começa</figcaption>
   </figure>
 </section>
@@ -110,8 +110,8 @@
     </div>
   </div>
   <div class="duo wrap">
-    <div class="lit reveal"><img src="assets/img/prints/armazem.png?v=4" alt="" class="px" loading="lazy" width="1280" height="720"></div>
-    <div class="lit reveal"><img src="assets/img/prints/ossuario.png?v=4" alt="" class="px" loading="lazy" width="1280" height="720"></div>
+    <div class="lit reveal"><img src="assets/img/prints/armazem.png?v=5" alt="" class="px" loading="lazy" width="1280" height="720"></div>
+    <div class="lit reveal"><img src="assets/img/prints/ossuario.png?v=5" alt="" class="px" loading="lazy" width="1280" height="720"></div>
   </div>
 </section>
 
@@ -200,7 +200,7 @@
 
 <!-- ================================================================ SALA SEGURA -->
 <section class="banner" id="convergencia">
-  <img src="assets/img/ui/salao_vivo.png?v=2" data-anim alt="" class="px banner__img" loading="lazy" width="640" height="360">
+  <img src="assets/img/ui/salao_vivo.png?v=3" data-anim alt="" class="px banner__img" loading="lazy" width="640" height="360">
   <canvas class="fx" data-fx="runas" aria-hidden="true"></canvas>
   <div class="banner__text wrap">
     <p class="kicker reveal" data-i18n="safe.kicker">Salão da Convergência</p>
@@ -212,22 +212,34 @@
 <!-- ================================================================ FORTALEZA (AREAS) -->
 <section class="areas" id="fortaleza">
   <div class="wrap">
-    <p class="kicker reveal" data-i18n="areas.kicker">Dez áreas e um salão</p>
+    <p class="kicker reveal" data-i18n="areas.kicker">Dezoito áreas e um salão</p>
     <h2 class="display reveal" data-i18n="areas.title">A Fortaleza Delta</h2>
-    <p class="lead reveal" data-i18n="areas.text">Uma masmorra só, toda ligada por passagens, atalhos e paredes que escondem alguma coisa.</p>
+    <p class="lead reveal" data-i18n="areas.text">Ela se ergue em Delterian, uma cidade em ruínas perto da Floresta Queimada. Por dentro, tudo se liga por passagens, atalhos e paredes que escondem alguma coisa.</p>
   </div>
+  <figure class="wide lit reveal">
+    <img src="assets/img/prints/torre_oeste.png?v=5" alt="" class="px" loading="lazy" width="1280" height="720">
+    <figcaption data-i18n="cap.city">Delterian, vista do alto da Torre Oeste</figcaption>
+  </figure>
   <div class="rail" id="rail" tabindex="0" aria-label="Áreas">
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/patio.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.patio">Pátio da Fortaleza</h3><p data-i18n="area.patio.d">Um campo de batalha que ainda queima.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/solitarias.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.solitarias">Solitárias</h3><p data-i18n="area.solitarias.d">O começo de tudo, e a primeira arma.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/celas.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.celas">Celas</h3><p data-i18n="area.celas.d">Três portas, e nem toda cela está vazia.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/poco.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.poco">Poço</h3><p data-i18n="area.poco.d">Água funda, limo e pouco fôlego.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/quartel.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.quartel">Quartel</h3><p data-i18n="area.quartel.d">O treino nunca terminou.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/biblioteca.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.biblioteca">Biblioteca</h3><p data-i18n="area.biblioteca.d">Livros antigos e um mapa perdido.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/galeria.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.galeria">Galeria das Armadilhas</h3><p data-i18n="area.galeria.d">Espinhos no chão, lâminas no teto.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/armazem.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.armazem">Armazém</h3><p data-i18n="area.armazem.d">Caixas até o teto e, logo abaixo, a cozinha.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/ossuario.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.ossuario">Ossuário</h3><p data-i18n="area.ossuario.d">Paredes de crânios à luz de vela.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/cripta.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.cripta">Cripta</h3><p data-i18n="area.cripta.d">O sono do Cavaleiro Morto.</p></article>
-    <article class="area spot"><div class="area__img"><img src="assets/img/areas/convergencia.png?v=4" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.convergencia">Sala Segura</h3><p data-i18n="area.convergencia.d">O coração aceso da fortaleza.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/solitarias.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.solitarias">Solitárias</h3><p data-i18n="area.solitarias.d">O começo de tudo, e a primeira arma.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/celas.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.celas">Celas</h3><p data-i18n="area.celas.d">Três portas, e nem toda cela está vazia.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/patio_oeste.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.patio_oeste">Pátio Oeste</h3><p data-i18n="area.patio_oeste.d">O portão caiu. O pelourinho ficou.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/torre_oeste.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.torre_oeste">Torre Oeste</h3><p data-i18n="area.torre_oeste.d">A catedral em frente, a queda logo abaixo.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/ala_oeste.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.ala_oeste">Ala Oeste</h3><p data-i18n="area.ala_oeste.d">Quartos da guarda, com a guarda ainda dentro.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/poco.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.poco">Fosso</h3><p data-i18n="area.poco.d">Água funda, limo e pouco fôlego.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/quartel.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.quartel">Quartel</h3><p data-i18n="area.quartel.d">As velas acesas, a guarda de pé.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/armazem.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.armazem">Armazém</h3><p data-i18n="area.armazem.d">Caixas até o teto e carga que ninguém veio buscar.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/cozinha.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.cozinha">Cozinhas</h3><p data-i18n="area.cozinha.d">Lenha no fogão e carne na panela.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/comedouro.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.comedouro">Comedouro</h3><p data-i18n="area.comedouro.d">Um banquete servido para ninguém.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/convergencia.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.convergencia">Sala Segura</h3><p data-i18n="area.convergencia.d">O coração aceso da fortaleza.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/biblioteca.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.biblioteca">Biblioteca</h3><p data-i18n="area.biblioteca.d">Livros antigos e um mapa perdido.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/torre.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.torre">Torre do Observatório</h3><p data-i18n="area.torre.d">A lua inteira dentro de uma janela.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/ameias.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.ameias">Ameias</h3><p data-i18n="area.ameias.d">Muralha quebrada, cidade em chamas.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/galeria.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.galeria">Ala Leste</h3><p data-i18n="area.galeria.d">Espinhos no chão, lâminas no teto.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/torre_leste.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.torre_leste">Torre Leste</h3><p data-i18n="area.torre_leste.d">Uma bandeira queimada ainda ao vento.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/patio.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.patio">Pátio Queimado</h3><p data-i18n="area.patio.d">Um campo de batalha que ainda queima.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/ossuario.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.ossuario">Ossuário</h3><p data-i18n="area.ossuario.d">Paredes de crânios à luz de vela.</p></article>
+    <article class="area spot"><div class="area__img"><img src="assets/img/areas/cripta.png?v=5" alt="" class="px" loading="lazy" width="640" height="320"></div><h3 data-i18n="area.cripta">Cripta</h3><p data-i18n="area.cripta.d">O sono do Cavaleiro Morto.</p></article>
   </div>
   <div class="rail-nav wrap">
     <button type="button" class="arrow" data-rail="-1" aria-label="Anterior">‹</button>
@@ -267,7 +279,7 @@
       <article class="card spot reveal"><h3 data-i18n="feat.3.t">Segredos</h3><p data-i18n="feat.3.d">Paredes falsas, túneis alagados e salas que não estão no mapa.</p></article>
       <article class="card spot reveal"><h3 data-i18n="feat.4.t">Forja Rúnica</h3><p data-i18n="feat.4.d">Restaure o que quebrou e melhore suas armas e armaduras.</p></article>
       <article class="card spot reveal"><h3 data-i18n="feat.5.t">Morrer tem preço</h3><p data-i18n="feat.5.d">Suas moedas ficam com a sua sombra. Volte para buscá-las.</p></article>
-      <article class="card spot reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse ou controle no Windows e no Linux. Toque no Android.</p></article>
+      <article class="card spot reveal"><h3 data-i18n="feat.6.t">PC e celular</h3><p data-i18n="feat.6.d">Teclado, mouse ou controle no PC. Toque no celular.</p></article>
     </div>
   </div>
 </section>
@@ -295,7 +307,7 @@
       <li class="step spot reveal"><h3 data-i18n="net.s3.t">Joguem juntos</h3><p data-i18n="net.s3.d">Todos dividem o mundo de quem abriu a sala, cada um com a própria câmera, até em salas diferentes.</p></li>
     </ol>
     <div class="online__shots">
-      <figure class="lit reveal"><img src="assets/img/prints/online.png?v=4" alt="" class="px" loading="lazy" width="1280" height="720"><figcaption data-i18n="net.cap1">Três contra a Fagulha Perdida</figcaption></figure>
+      <figure class="lit reveal"><img src="assets/img/prints/online.png?v=5" alt="" class="px" loading="lazy" width="1280" height="720"><figcaption data-i18n="net.cap1">Três contra a Fagulha Perdida</figcaption></figure>
       <figure class="lit reveal"><img src="assets/img/telas/modo.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"><figcaption data-i18n="net.cap2">Offline ou multiplayer, no Novo Jogo</figcaption></figure>
     </div>
     <h3 class="online__sub reveal" data-i18n="net.rules">O que muda em grupo</h3>
@@ -307,7 +319,7 @@
       <div><dt data-i18n="net.r5.t">Descansem juntos</dt><dd data-i18n="net.r5.d">Os inimigos só voltam quando todos descansam ou todos caem.</dd></div>
       <div><dt data-i18n="net.r6.t">Se o anfitrião sair</dt><dd data-i18n="net.r6.d">A sala fecha, e o personagem de cada um fica salvo.</dd></div>
     </dl>
-    <p class="fine reveal" data-i18n="net.fine">Todos precisam da mesma versão do jogo, no Windows, no Linux ou no Android. Na mesma rede local, também dá para entrar pelo endereço IP.</p>
+    <p class="fine reveal" data-i18n="net.fine">Todos precisam da mesma versão do jogo, no PC ou no celular. Na mesma rede local, também dá para entrar pelo endereço IP.</p>
   </div>
 </section>
 
@@ -318,13 +330,13 @@
       <p class="kicker reveal" data-i18n="gal.kicker">Imagens do jogo</p>
       <h2 class="display reveal" data-i18n="gal.title">Galeria</h2>
     </div>
-    <p class="gallery__count reveal" aria-hidden="true"><span id="g-cur">01</span><span class="gallery__sep">/</span><span id="g-total">17</span></p>
+    <p class="gallery__count reveal" aria-hidden="true"><span id="g-cur">01</span><span class="gallery__sep">/</span><span id="g-total">22</span></p>
   </div>
 
   <!-- imagem em destaque: troca sozinha (pausa ao passar o mouse/tocar), setas, arrastar e tela cheia -->
   <div class="stage wrap reveal" id="stage" aria-roledescription="carrossel" aria-label="Galeria">
     <div class="stage__frame">
-      <img class="px stage__img is-on" alt="" src="assets/img/prints/patio.png?v=4" width="1280" height="720">
+      <img class="px stage__img is-on" alt="" src="assets/img/prints/patio.png?v=5" width="1280" height="720">
       <img class="px stage__img" alt="" aria-hidden="true">
       <button type="button" class="stage__nav prev" aria-label="Anterior">‹</button>
       <button type="button" class="stage__nav next" aria-label="Próximo">›</button>
@@ -345,43 +357,53 @@
 
   <!-- miniaturas: a ordem aqui e a ordem da galeria. data-key = textos em gal.<key>.* (pt aqui, en no i18n.js) -->
   <div class="thumbs" id="thumbs" role="tablist" aria-label="Imagens">
-    <button type="button" class="thumb" role="tab" data-key="patio" data-full="assets/img/prints/patio.png?v=4"><img src="assets/img/prints/patio_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="salao" data-full="assets/img/prints/salao.png?v=4"><img src="assets/img/prints/salao_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="torre" data-full="assets/img/prints/torre.png?v=4"><img src="assets/img/prints/torre_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="cripta" data-full="assets/img/prints/cripta.png?v=4"><img src="assets/img/prints/cripta_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="ameias" data-full="assets/img/prints/ameias.png?v=4"><img src="assets/img/prints/ameias_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="online_salao" data-full="assets/img/prints/online_salao.png?v=4"><img src="assets/img/prints/online_salao_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="galeria" data-full="assets/img/prints/galeria.png?v=4"><img src="assets/img/prints/galeria_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="poco" data-full="assets/img/prints/poco.png?v=4"><img src="assets/img/prints/poco_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="comedouro" data-full="assets/img/prints/comedouro.png?v=4"><img src="assets/img/prints/comedouro_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="biblioteca" data-full="assets/img/prints/biblioteca.png?v=4"><img src="assets/img/prints/biblioteca_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="armazem" data-full="assets/img/prints/armazem.png?v=4"><img src="assets/img/prints/armazem_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="cozinha" data-full="assets/img/prints/cozinha.png?v=4"><img src="assets/img/prints/cozinha_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="solitarias" data-full="assets/img/prints/solitarias.png?v=4"><img src="assets/img/prints/solitarias_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="celas" data-full="assets/img/prints/celas.png?v=4"><img src="assets/img/prints/celas_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="ossuario" data-full="assets/img/prints/ossuario.png?v=4"><img src="assets/img/prints/ossuario_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="arquivo" data-full="assets/img/prints/arquivo.png?v=4"><img src="assets/img/prints/arquivo_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
-    <button type="button" class="thumb" role="tab" data-key="quartel" data-full="assets/img/prints/quartel.png?v=4"><img src="assets/img/prints/quartel_mini.png?v=4" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="patio" data-full="assets/img/prints/patio.png?v=5"><img src="assets/img/prints/patio_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="mirante" data-full="assets/img/prints/mirante.png?v=5"><img src="assets/img/prints/mirante_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="salao" data-full="assets/img/prints/salao.png?v=5"><img src="assets/img/prints/salao_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="torre" data-full="assets/img/prints/torre.png?v=5"><img src="assets/img/prints/torre_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="ameias" data-full="assets/img/prints/ameias.png?v=5"><img src="assets/img/prints/ameias_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="cripta" data-full="assets/img/prints/cripta.png?v=5"><img src="assets/img/prints/cripta_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="torre_leste" data-full="assets/img/prints/torre_leste.png?v=5"><img src="assets/img/prints/torre_leste_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="online_salao" data-full="assets/img/prints/online_salao.png?v=5"><img src="assets/img/prints/online_salao_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="patio_oeste" data-full="assets/img/prints/patio_oeste.png?v=5"><img src="assets/img/prints/patio_oeste_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="galeria" data-full="assets/img/prints/galeria.png?v=5"><img src="assets/img/prints/galeria_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="poco" data-full="assets/img/prints/poco.png?v=5"><img src="assets/img/prints/poco_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="comedouro" data-full="assets/img/prints/comedouro.png?v=5"><img src="assets/img/prints/comedouro_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="ala_oeste" data-full="assets/img/prints/ala_oeste.png?v=5"><img src="assets/img/prints/ala_oeste_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="ameias_leste" data-full="assets/img/prints/ameias_leste.png?v=5"><img src="assets/img/prints/ameias_leste_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="biblioteca" data-full="assets/img/prints/biblioteca.png?v=5"><img src="assets/img/prints/biblioteca_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="armazem" data-full="assets/img/prints/armazem.png?v=5"><img src="assets/img/prints/armazem_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="cozinha" data-full="assets/img/prints/cozinha.png?v=5"><img src="assets/img/prints/cozinha_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="solitarias" data-full="assets/img/prints/solitarias.png?v=5"><img src="assets/img/prints/solitarias_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="celas" data-full="assets/img/prints/celas.png?v=5"><img src="assets/img/prints/celas_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="ossuario" data-full="assets/img/prints/ossuario.png?v=5"><img src="assets/img/prints/ossuario_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="arquivo" data-full="assets/img/prints/arquivo.png?v=5"><img src="assets/img/prints/arquivo_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
+    <button type="button" class="thumb" role="tab" data-key="quartel" data-full="assets/img/prints/quartel.png?v=5"><img src="assets/img/prints/quartel_mini.png?v=5" alt="" class="px" loading="lazy" width="640" height="360"></button>
   </div>
   <!-- textos de cada imagem (portugues); o ingles fica no i18n.js -->
   <div hidden>
-    <span data-i18n="gal.patio.a">Pátio da Fortaleza</span><span data-i18n="gal.patio.t">Fagulha Perdida</span><span data-i18n="gal.patio.d">Uma armadura vazia, movida só pela chama que restou.</span>
+    <span data-i18n="gal.patio.a">Pátio Queimado</span><span data-i18n="gal.patio.t">Fagulha Perdida</span><span data-i18n="gal.patio.d">Uma armadura vazia, movida só pela chama que restou.</span>
+    <span data-i18n="gal.mirante.a">Torre do Observatório</span><span data-i18n="gal.mirante.t">Mirante</span><span data-i18n="gal.mirante.d">O ponto mais alto da fortaleza. Embaixo, Delterian ainda queima.</span>
     <span data-i18n="gal.salao.a">Sala Segura</span><span data-i18n="gal.salao.t">Salão da Convergência</span><span data-i18n="gal.salao.d">Três espadas cravadas na mesa do conselho mantêm as runas acesas.</span>
+    <span data-i18n="gal.torre.a">Torre do Observatório</span><span data-i18n="gal.torre.t">Salão da Rosácea</span><span data-i18n="gal.torre.d">Uma janela do tamanho da lua, e a lua inteira dentro dela.</span>
+    <span data-i18n="gal.ameias.a">Ameias</span><span data-i18n="gal.ameias.t">Ameias da Fortaleza</span><span data-i18n="gal.ameias.d">Do alto da muralha, uma flecha chega antes do inimigo.</span>
     <span data-i18n="gal.cripta.a">Cripta</span><span data-i18n="gal.cripta.t">Cripta dos Caídos</span><span data-i18n="gal.cripta.d">O Cavaleiro Morto desperta quando alguém chega perto demais.</span>
+    <span data-i18n="gal.torre_leste.a">Torre Leste</span><span data-i18n="gal.torre_leste.t">Alto da Torre Leste</span><span data-i18n="gal.torre_leste.d">Não há parede dos lados. Um passo a mais e acabou.</span>
     <span data-i18n="gal.online_salao.a">Multiplayer</span><span data-i18n="gal.online_salao.t">Três na mesma mesa</span><span data-i18n="gal.online_salao.d">Cada jogador traz a sua classe e o seu equipamento.</span>
-    <span data-i18n="gal.galeria.a">Galeria das Armadilhas</span><span data-i18n="gal.galeria.t">Galeria das Armadilhas</span><span data-i18n="gal.galeria.d">Lâminas balançam em cima. Embaixo, espinhos.</span>
-    <span data-i18n="gal.poco.a">Poço</span><span data-i18n="gal.poco.t">Grande Reservatório</span><span data-i18n="gal.poco.d">Nadar gasta fôlego, e a armadura não ajuda.</span>
+    <span data-i18n="gal.patio_oeste.a">Pátio Oeste</span><span data-i18n="gal.patio_oeste.t">Pátio do Pelourinho</span><span data-i18n="gal.patio_oeste.d">O portão desabou junto com a muralha. Por ali ninguém mais sai.</span>
+    <span data-i18n="gal.galeria.a">Ala Leste</span><span data-i18n="gal.galeria.t">Galeria das Armadilhas</span><span data-i18n="gal.galeria.d">Lâminas balançam em cima. Embaixo, espinhos.</span>
+    <span data-i18n="gal.poco.a">Fosso</span><span data-i18n="gal.poco.t">Grande Reservatório</span><span data-i18n="gal.poco.d">Nadar gasta fôlego, e a armadura não ajuda.</span>
+    <span data-i18n="gal.comedouro.a">Comedouro</span><span data-i18n="gal.comedouro.t">Comedouro</span><span data-i18n="gal.comedouro.d">O banquete ficou servido. Ninguém voltou para terminar.</span>
+    <span data-i18n="gal.ala_oeste.a">Ala Oeste</span><span data-i18n="gal.ala_oeste.t">Galeria da Guarda</span><span data-i18n="gal.ala_oeste.d">Beliches arrumados, e alguém que ainda faz a ronda.</span>
+    <span data-i18n="gal.ameias_leste.a">Ameias</span><span data-i18n="gal.ameias_leste.t">Ameias do Leste</span><span data-i18n="gal.ameias_leste.d">Quanto mais a leste, mais fogo e menos muralha.</span>
     <span data-i18n="gal.biblioteca.a">Biblioteca</span><span data-i18n="gal.biblioteca.t">Biblioteca Arruinada</span><span data-i18n="gal.biblioteca.d">Os livros ficaram. Os leitores também.</span>
     <span data-i18n="gal.armazem.a">Armazém</span><span data-i18n="gal.armazem.t">Armazém</span><span data-i18n="gal.armazem.d">A carga da fortaleza continua aqui. Os carregadores também.</span>
+    <span data-i18n="gal.cozinha.a">Cozinhas</span><span data-i18n="gal.cozinha.t">Cozinhas</span><span data-i18n="gal.cozinha.d">Com lenha no fogão, carne crua vira uma refeição que cura.</span>
+    <span data-i18n="gal.solitarias.a">Solitárias</span><span data-i18n="gal.solitarias.t">Solitárias</span><span data-i18n="gal.solitarias.d">Hanna acorda atrás de uma destas portas.</span>
     <span data-i18n="gal.celas.a">Celas</span><span data-i18n="gal.celas.t">Bloco das Celas</span><span data-i18n="gal.celas.d">Três portas numeradas. Nem todas dão numa cela vazia.</span>
     <span data-i18n="gal.ossuario.a">Ossuário</span><span data-i18n="gal.ossuario.t">Ossuário</span><span data-i18n="gal.ossuario.d">Fileiras de crânios assistem à luta.</span>
     <span data-i18n="gal.arquivo.a">Biblioteca</span><span data-i18n="gal.arquivo.t">Arquivo Proibido</span><span data-i18n="gal.arquivo.d">Livros que ninguém deveria ler, guardados por quem já não lê mais nada.</span>
-    <span data-i18n="gal.quartel.a">Quartel</span><span data-i18n="gal.quartel.t">Pátio de Treino</span><span data-i18n="gal.quartel.d">O Batedor mira nos bonecos. E no que anda entre eles.</span>
-    <span data-i18n="gal.torre.a">Biblioteca</span><span data-i18n="gal.torre.t">Torre do Observatório</span><span data-i18n="gal.torre.d">Uma janela do tamanho da lua, e a lua inteira dentro dela.</span>
-    <span data-i18n="gal.ameias.a">Quartel</span><span data-i18n="gal.ameias.t">Ameias da Fortaleza</span><span data-i18n="gal.ameias.d">Do alto da muralha, uma flecha chega antes do inimigo.</span>
-    <span data-i18n="gal.comedouro.a">Armazém</span><span data-i18n="gal.comedouro.t">Comedouro</span><span data-i18n="gal.comedouro.d">O banquete ficou servido. Ninguém voltou para terminar.</span>
-    <span data-i18n="gal.cozinha.a">Armazém</span><span data-i18n="gal.cozinha.t">Cozinha</span><span data-i18n="gal.cozinha.d">Com lenha no fogão, carne crua vira uma refeição que cura.</span>
-    <span data-i18n="gal.solitarias.a">Solitárias</span><span data-i18n="gal.solitarias.t">Solitárias</span><span data-i18n="gal.solitarias.d">Hanna acorda atrás de uma destas portas.</span>
+    <span data-i18n="gal.quartel.a">Quartel</span><span data-i18n="gal.quartel.t">Quartel dos Guardas</span><span data-i18n="gal.quartel.d">As velas continuam acesas. A guarda nunca foi rendida.</span>
   </div>
 
   <div class="trailer wrap" id="trailer" hidden>
@@ -439,7 +461,7 @@
 
 <!-- ================================================================ DOWNLOAD -->
 <section class="download" id="baixar">
-  <div class="download__bg" style="background-image:url(assets/img/ui/patio_vivo.png?v=2)"></div>
+  <div class="download__bg" style="background-image:url(assets/img/ui/mirante_vivo.png?v=1)"></div>
   <canvas class="fx" data-fx="brasas" aria-hidden="true"></canvas>
   <div class="wrap">
     <img src="assets/img/ui/ponto.png" alt="" class="px download__icon reveal" loading="lazy" width="216" height="220">
@@ -460,7 +482,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.66-.38L16.9 9.13a11.4 11.4 0 0 0-9.8 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/></svg>
         <span class="plat-tab__name">Android</span>
       </button>
-      <button type="button" class="plat-tab" role="tab" id="tab-linux" data-plat="linux" aria-controls="plat-linux" aria-selected="false" tabindex="-1">
+      <button type="button" class="plat-tab" role="tab" id="tab-linux" data-so="linux" hidden data-plat="linux" aria-controls="plat-linux" aria-selected="false" tabindex="-1">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C9.4 2 7.9 3.9 7.9 6.4c0 2.3-.3 3.5-1.500 5.300C5.200 13.500 4.600 15.200 4.700 17L3 19.600c-.4.6 0 1.200.7 1.300l3.500.7c.8.2 1.600-.1 2-.8h5.600c.4.7 1.200 1 2 .8l3.500-.7c.7-.1 1.100-.7.7-1.300L19.300 17c.1-1.800-.5-3.500-1.700-5.300-1.200-1.800-1.500-3-1.500-5.300C16.100 3.900 14.600 2 12 2Zm-1.500 3.300a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200Zm3 0a.9 1.100 0 1 1 0 2.200.9 1.100 0 0 1 0-2.200ZM12 8l1.900 1.100L12 10.500l-1.900-1.400L12 8Zm0 3.700c2.200 0 3.700 2.300 3.700 4.700 0 1.200-.4 2.100-1 2.700H9.300c-.6-.6-1-1.500-1-2.700 0-2.400 1.500-4.700 3.700-4.700Z"/></svg>
         <span class="plat-tab__name">Linux</span>
         <span class="test-tag" data-i18n="dl.lin.tag">EM TESTES</span>
@@ -555,10 +577,10 @@
   <button type="button" class="lightbox__nav next" aria-label="Próximo">›</button>
 </div>
 
-<script src="assets/js/config.js?v=6"></script>
-<script src="assets/js/i18n.js?v=13"></script>
+<script src="assets/js/config.js?v=7"></script>
+<script src="assets/js/i18n.js?v=14"></script>
 <script src="assets/js/changelog-lista.js?v=335184663"></script>
-<script src="assets/js/main.js?v=14"></script>
+<script src="assets/js/main.js?v=15"></script>
 <script src="assets/js/changelog.js?v=1582343170"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 titulo = A Fortaleza reerguida || The Fortress Rebuilt
+plataformas = Windows, Android
+publicada = 2027-01-01T18:52Z
 versao = 0.5.0
 resumo = A Fortaleza Delta foi reorganizada de ponta a ponta, ganhou torres a céu aberto e agora fica no meio de uma cidade inteira: Delterian. || Delta Fortress has been rearranged from end to end, gained open-air towers and now stands in the middle of a whole city: Delterian.
 capa = mirante
