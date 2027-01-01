@@ -71,6 +71,13 @@
     var p = CFG.data.split("-");
     return new Date(+p[0], +p[1] - 1, +p[2]);
   }
+  // downloads de uma plataforma em todas as releases, menos os de antes de o contador comecar (config.js, "contador")
+  function countOf(k) {
+    return REL.list.reduce(function (n, r) {
+      var a = assetFor(r, k), old = ((CFG.contador || {})[r.tag_name] || {})[k] || 0;
+      return n + (a ? Math.max(0, (a.download_count || 0) - old) : 0);
+    }, 0);
+  }
   function refreshDownloads() {
     var ver = REL ? REL.ver : (CFG.versao || "0.1"), date = REL ? REL.date : cfgDate();
     $("#hero-version").textContent = "v" + ver;
@@ -100,6 +107,12 @@
       } else if (s && s.ok && /\/releases\/latest\//.test(s.href)) info.textContent = T("dl.info.latest");   // reserva: sempre a mais nova
       else if (s && s.ok) info.textContent = fill("dl.info.ok", { v: ver, d: fmtDate(date) });   // reserva do config.js
       else info.textContent = notYet(k, ver) ? fill("dl.info.from", { n: CFG.downloads[k].desde }) : REL ? fill("dl.info.none", { n: ver }) : "";
+    });
+    $$("[data-count]").forEach(function (el) {   // sem resposta do GitHub = escondido
+      el.hidden = !REL;
+      if (!REL) return;
+      var n = countOf(el.getAttribute("data-count"));
+      el.textContent = n === 1 ? T("dl.count.1") : fill("dl.count", { n: n.toLocaleString(T("date.locale")) });
     });
     renderHistory();
     relcheckRender();

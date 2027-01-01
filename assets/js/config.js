@@ -52,6 +52,31 @@ window.ELEMENTAIS = {
     }
   },
 
+  // CONTADOR DE DOWNLOADS (botoes das plataformas): soma o que o GitHub conta em todas as Releases, menos os numeros abaixo.
+  // Estes sao os downloads que ja existiam em 01/01/2027 (testes da equipe): por isso o contador comecou do zero.
+  // Baixou uma versao para testar? Some aqui (versao nova = linha nova, com o nome da tag). Zerar de novo: numeros de hoje.
+  contador: {
+    "v.0.5.0": { windows: 1, android: 2 },
+    "0.4.9": { windows: 1, android: 1 },
+    "0.4.8": { windows: 1, android: 2 },
+    "0.4.7": { windows: 1, android: 4, linux: 1 },
+    "0.4.6": { windows: 1, android: 2, linux: 1 },
+    "v.0.4.5": { windows: 2, android: 3 },
+    "v.0.4.2": { windows: 2, android: 1 },
+    "v.0.4.0": { windows: 1, android: 2 },
+    "v.0.3.19": { windows: 1, android: 4 },
+    "mp-v0.1.0": { windows: 0, android: 3 },
+    "0.3.10": { windows: 2, android: 3 },
+    "v.0.3.18": { windows: 6, android: 8 },
+    "v.0.3.17": { windows: 1, android: 3 },
+    "v.0.3.14": { windows: 1, android: 3 },
+    "v.0.3.13": { windows: 1, android: 3 },
+    "v.0.3.12": { windows: 1, android: 3 },
+    "v.0.3.11": { windows: 1, android: 2 },
+    "v0.2": { windows: 1, android: 3 },
+    "v0.1": { windows: 1, android: 4 }
+  },
+
   trailer: "",                        // ID de um video do YouTube (ex.: "dQw4w9WgXcQ"); vazio = sem trailer
   github: ""                          // link do repositorio (aparece no rodape); vazio = escondido
 };
