@@ -13,7 +13,7 @@ capa = fundos
 ! modo || A escolha entre offline e multijogador || Choosing between offline and multiplayer
 
 [mundo]
-- **Mapa de baixo.** A Cripta e as áreas vizinhas desceram para as profundezas da Fortaleza. || **Lower map.** The Crypt and its neighbors moved down into the depths of the Fortress.
+- **Mapa de baixo.** Parte das áreas desceu para as profundezas da Fortaleza. || **Lower map.** Some areas moved down into the depths of the Fortress.
 - **Escadaria das Profundezas,** com 22 degraus que se sobem e descem andando. || **Stairway of the Depths,** with 22 steps that can be walked up and down.
 - **Grade gigante selada** no fim da escadaria, cercada de luz verde. || **Giant sealed gate** at the bottom, surrounded by green light.
 - O peitoral de placas e o capuz de malha mudaram de lugar. || The plate chestpiece and the chainmail coif moved to new places.

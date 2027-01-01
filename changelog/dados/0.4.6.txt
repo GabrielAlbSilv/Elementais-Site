@@ -18,7 +18,6 @@ capa = salao
 ! vento || Túnel de vento || Wind tunnel
 ! inventario || Inventário em formato de livro || The book-style inventory
 ! subir-de-nivel || Subir de nível || Leveling up
-! viagem || Viagem rápida com imagem de cada lugar || Fast travel with a picture of each place
 ! equipamento-solary || Equipamento dos Solaris || Solaris gear
 ! rastro || Rastro da investida: antes e depois || Dash trail: before and after
 

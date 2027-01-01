@@ -14,14 +14,14 @@ capa = mirante
 - **Brasão Lunari (Esquerdo).** Amuleto raro do Acólito, com 10% a mais de defesa. Só um por save. || **Lunari Crest (Left).** A rare amulet carried by the Acolyte, with 10% more defense. Only one per save.
 
 [mundo]
-- **Um novo mapa.** As áreas foram reposicionadas: pátio a oeste, torres nas pontas, Salão no centro, Biblioteca e Observatório no alto, prisões e criptas embaixo da terra. Saves antigos continuam valendo. || **A new map.** Areas have been repositioned: a courtyard to the west, towers at both ends, the Hall in the center, Library and Observatory on top, prisons and crypts underground. Old saves still work.
+- **Um novo mapa.** As áreas foram reposicionadas: pátio a oeste, torres nas pontas, Salão no centro, Biblioteca e Observatório no alto, prisões embaixo da terra. Saves antigos continuam valendo. || **A new map.** Areas have been repositioned: a courtyard to the west, towers at both ends, the Hall in the center, Library and Observatory on top, prisons underground. Old saves still work.
 - **Delterian.** Das ameias se vê a cidade em ruínas, diferente a oeste e a leste, com fumaça, casas em chamas, janelas acesas, bandeiras e corvos. || **Delterian.** From the battlements you can see the ruined city, different to the west and to the east, with smoke, burning houses, lit windows, banners and crows.
 - **No alto das torres.** As Torres Leste e Oeste e o topo do Observatório são abertos dos lados: quem cai não volta. || **Atop the towers.** The East and West Towers and the top of the Observatory are open on both sides: a fall is deadly.
 - **Novos lugares.** Portão arruinado no Pátio Oeste, escada em ruínas atrás de um bloco rachado e Ponto de Convergência na Ala Oeste. || **New places.** A ruined gate in the West Courtyard, a ruined ladder behind a cracked block and a Convergence Point in the West Wing.
 
 [arte]
 - **Ameias destruídas.** Os muros quebrados ganharam acabamento novo, pedra por pedra. || **Ruined battlements.** The broken walls have a new finish, stone by stone.
-- **O fundo ganhou profundidade.** Pelos rombos do subsolo agora se vê uma cisterna alagada, a nave das catacumbas, a caverna dos ossos, as fornalhas apagadas e os andares da prisão. Das janelas, as casas da guarnição encostadas na muralha. || **Deeper backgrounds.** Through the gaps underground you can now see a flooded cistern, the nave of the catacombs, the cave of bones, the cold furnaces and the tiers of the prison. From the windows, the garrison's houses leaning against the wall.
+- **O fundo ganhou profundidade.** Pelos rombos do subsolo agora se vê uma cisterna alagada, as fornalhas apagadas e os andares da prisão. Das janelas, as casas da guarnição encostadas na muralha. || **Deeper backgrounds.** Through the gaps underground you can now see a flooded cistern, the cold furnaces and the tiers of the prison. From the windows, the garrison's houses leaning against the wall.
 - **Tudo balança.** Estandartes, correntes, gaiolas, lustres e cargas penduradas se movem com o vento e com quem passa. || **Everything sways.** Banners, chains, cages, chandeliers and hanging loads move with the wind and with whoever walks by.
 
 [bugs]

@@ -207,10 +207,9 @@ a { color: var(--gold); }
 .foe small { display: block; color: var(--blood); margin-top: .4em; }
 .foe img[src*="morcego"] { height: clamp(50px, 6.4vw, 88px); margin-bottom: clamp(30px, 4vw, 60px); }
 .foe img[src*="rato"] { height: clamp(44px, 5.6vw, 78px); }
-.bosses { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); margin-top: clamp(40px, 5vw, 70px); }
+.bosses { display: grid; gap: clamp(12px, 2vw, 24px); margin-top: clamp(40px, 5vw, 70px); }
 .boss { --cc: 240, 149, 74; position: relative; overflow: hidden; margin: 0; padding: clamp(24px, 4vw, 54px) 16px 22px; text-align: center; border-radius: var(--radius);
   background: radial-gradient(ellipse at 50% 72%, rgba(var(--cc), .3), transparent 62%), #0d0b15; box-shadow: inset 0 0 0 1px rgba(var(--cc), .28); }
-.boss--knight { --cc: 96, 200, 196; }
 .boss img { position: relative; height: clamp(200px, 28vw, 372px); width: auto; margin: 0 auto; filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .8)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .boss:hover img { transform: scale(1.04); }
 .boss figcaption { position: relative; font: 700 clamp(19px, 1.6vw + 10px, 32px)/1.15 var(--display); color: var(--ink); margin-top: .8em; }

@@ -8,11 +8,9 @@ capa = salao
 
 [imagens]
 ! titulo || A primeira tela inicial com o nome Elementais: Erddran || The first title screen under the name Elementais: Erddran
-! cripta || Cripta dos Caídos || Crypt of the Fallen
 ! biblioteca || Biblioteca, com correntes e estantes || The Library, with its chains and shelves
 ! salao || A primeira versão do Salão da Convergência || The first version of the Hall of Convergence
 ! saves || Carregar jogo, com a imagem da área em cada save || Load game, with the area's picture on each save
-! forja || Forja Rúnica: melhorar armas e armaduras || Runic Forge: upgrading weapons and armor
 ! toque || Controles de toque no celular || Touch controls on phones
 
 [jogabilidade]
@@ -43,7 +41,7 @@ capa = salao
 - Inimigos mortos só voltam ao descansar, morrer ou abrir o jogo de novo. || Dead enemies only return after resting, dying or reopening the game.
 
 [mundo]
-- Cada área ganhou paleta, fundo e decoração próprios; Ossuário e Engrenagens viraram áreas. || Every area got its own palette, background and decoration; the Ossuary and the Gears became areas.
+- Cada área ganhou paleta, fundo e decoração próprios; as Engrenagens viraram uma área. || Every area got its own palette, background and decoration; the Gears became an area.
 - **Salão da Convergência,** a sala segura, com forja, baú rúnico e viagem rápida. || **Hall of Convergence,** the safe room, with a forge, a runic chest and fast travel.
 - **Pontos de Convergência** no lugar das fogueiras. || **Convergence Points** replaced the bonfires.
 - Primeira sala secreta: o Gabinete do Arquivista, com chave e parede falsa. || First secret room: the Archivist's Study, with a key and a false wall.
