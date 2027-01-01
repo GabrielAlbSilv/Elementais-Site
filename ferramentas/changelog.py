@@ -4,7 +4,8 @@ CHANGELOGS DO SITE (guia: GUIA_GITHUB_PAGES.md, secao 9)
 
   python ferramentas/changelog.py                    FAZ TUDO: a versao fechada no jogo (GameInfo.Version) que ainda nao tem
                                                      pagina sai do proxima.txt, sem esperar a Release; depois confere as
-                                                     Releases do GitHub e monta as paginas
+                                                     Releases do GitHub, monta as paginas e copia o site para a pasta do
+                                                     repositorio (Elementais-Changelog/repositorio.txt diz onde ela fica)
   python ferramentas/changelog.py publicar 0.4.9     leva o rascunho revisado para o site e monta as paginas
   python ferramentas/changelog.py rascunho 0.4.9     escreve o rascunho antes de publicar a Release
   python ferramentas/changelog.py paginas            so monta as paginas (sem internet)
@@ -557,7 +558,49 @@ def usar_proxima(ver, rel):
     return True
 
 
-def situacao(v):
+TEXTO = {".html", ".css", ".js", ".txt", ".md", ".py", ".bat", ".json", ".svg", ""}
+
+
+def iguais(a, b):
+    """Mesmo conteudo? Nos textos, CRLF e LF valem igual (o git troca um pelo outro)."""
+    if not b.exists():
+        return False
+    x, y = a.read_bytes(), b.read_bytes()
+    return x == y or (a.suffix.lower() in TEXTO and x.replace(b"\r\n", b"\n") == y.replace(b"\r\n", b"\n"))
+
+
+def copiar():
+    """Leva o site para a pasta do repositorio (caminho em Elementais-Changelog/repositorio.txt, fora do site). So copia o que
+    mudou, nunca apaga nada e nunca mexe na .git. Devolve True se a pasta do repositorio ficou igual ao site."""
+    cfg = RASC / "repositorio.txt"
+    linhas = [l.strip() for l in ler(cfg).split("\n") if l.strip() and not l.startswith("#")] if cfg.exists() else []
+    if not linhas:
+        return False
+    dest = Path(linhas[0])
+    dest = (dest if dest.is_absolute() else RASC / dest).resolve()
+    if not (dest / ".git").exists() or dest == SITE:
+        print("\n  NAO COPIEI: esta pasta nao e a do repositorio:\n    %s\n    Arrume o caminho em %s" % (dest, cfg))
+        return False
+    n = 0
+    try:
+        for raiz, pastas, arqs in os.walk(SITE):
+            pastas[:] = [p for p in pastas if p not in (".git", "__pycache__")]
+            for a in arqs:
+                f = Path(raiz) / a
+                d = dest / f.relative_to(SITE)
+                if a != ".git" and not iguais(f, d):
+                    d.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(f, d)
+                    n += 1
+    except OSError as x:
+        print("\n  A COPIA PAROU NO MEIO: %s\n    Feche o arquivo que estiver aberto e rode de novo" % x)
+        return False
+    topo = SITE.parent.parent
+    print("\n  PASTA DO REPOSITORIO: %s\n    %s" % ("%d arquivos copiados" % n if n else "ja estava igual", dest.relative_to(topo) if topo in dest.parents else dest))
+    return True
+
+
+def situacao(v, copiado=False):
     """Diz se a pagina da versao mais nova esta pronta aqui e se o site publicado ja tem ela."""
     p = PAGINAS / (v["id"] + ".html")
     print("\n  PAGINA DA %s: PRONTA\n    %s" % (v["id"], p.relative_to(SITE.parent.parent)))
@@ -578,8 +621,9 @@ def situacao(v):
         print("  NO SITE PUBLICADO: nao consegui conferir (sem internet?)")
     else:
         print("  NO SITE PUBLICADO: %s\n" % ("AINDA NAO ESTA" if igual is None else "ESTA A VERSAO ANTIGA DELA") +
-              "    Falta: 1) copiar este site para a pasta do repositorio (tudo, menos .git)\n"
-              "           2) no VS Code: Commit e Sync Changes\n"
+              ("    Falta: no VS Code, Commit e Sync Changes\n" if copiado else
+               "    Falta: 1) copiar este site para a pasta do repositorio (tudo, menos .git)\n"
+               "           2) no VS Code: Commit e Sync Changes\n") +
               "    Se voce acabou de enviar, espere uns 3 minutos.")
 
 
@@ -593,7 +637,7 @@ def main():
     if not JOGO.is_dir():   # copia do site (a do repositorio): sem o jogo e o proxima.txt ao lado, sairia so um rascunho inutil
         sys.exit("\n  PASTA ERRADA: este e o site copiado para o repositorio.\n"
                  "  Abra o .bat que fica em 2-Projetos_Claude\\Elementais-Site\\ferramentas\n"
-                 "  e depois copie o site para ca. Nada foi alterado.")
+                 "  Ele mesmo copia o site para ca. Nada foi alterado.")
     if arg[0] in ("publicar", "rascunho") and len(arg) < 2:
         sys.exit("Diga a versao. Ex.: python ferramentas/changelog.py %s 0.4.9" % arg[0])
     rel = releases()
@@ -620,8 +664,9 @@ def main():
     vs = montar()
     sobe = sorted({Path(p).resolve().relative_to(SITE).as_posix() for p in MUDOU if SITE in Path(p).resolve().parents})
     print("\n  Nenhum arquivo mudou agora (o changelog ja tinha sido gerado)." if not sobe else "\n  Arquivos que mudaram:\n    " + "\n    ".join(sobe))
+    copiado = copiar()
     if vs:
-        situacao(vs[0])
+        situacao(vs[0], copiado)
 
 
 if __name__ == "__main__":

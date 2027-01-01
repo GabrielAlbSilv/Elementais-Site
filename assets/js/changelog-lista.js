@@ -1,5 +1,6 @@
 /* gerado por ferramentas/changelog.py: versoes que tem pagina de changelog */
 window.CHANGELOGS = {
+  "0.5.0": "changelog/0.5.0.html",
   "0.4.9": "changelog/0.4.9.html",
   "0.4.8": "changelog/0.4.8.html",
   "0.4.7": "changelog/0.4.7.html",

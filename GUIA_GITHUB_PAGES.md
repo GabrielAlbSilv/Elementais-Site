@@ -139,14 +139,15 @@ Link direto para uma versão: endereço do site + `#changelog-0.4.8`.
 Quando você manda **fechar a versão** (subir o número), o Claude roda o gerador e a página fica pronta na pasta do site, antes mesmo da Release.
 O que você faz:
 
-1. Copie o site de `2-Projetos_Claude/Elementais-Site` para a pasta do repositório (tudo, menos `.git`) e envie pelo VS Code: **Commit** e **Sync Changes**.
+1. No VS Code, na pasta do repositório: **Commit** e **Sync Changes**. O gerador já copiou o site para ela.
 2. Publique a Release, como no passo 5. O botão **Changelog** aparece sozinho na linha dela, com a data e as plataformas.
 
 A ordem dos dois passos não importa. A tag da Release precisa ter o mesmo número da versão do jogo.
 
-**Fazer sem o Claude:** dois cliques em `ferramentas/Atualizar changelogs.bat`, **o da pasta `2-Projetos_Claude`** (o da pasta do repositório só avisa PASTA ERRADA). Ele faz tudo de uma vez e, no fim, lista os arquivos que mudaram
+**Fazer sem o Claude:** dois cliques em `ferramentas/Atualizar changelogs.bat`, **o da pasta `2-Projetos_Claude`** (o da pasta do repositório só avisa PASTA ERRADA). Ele faz tudo de uma vez, copia o site para a pasta do repositório (só o que mudou; não apaga nada nem mexe na `.git`) e, no fim, lista os arquivos que mudaram
 no site. Pode abrir quantas vezes quiser: sem novidade, não muda nada.
 No fim ele diz se a página da versão mais nova está pronta na pasta e se ela **já está no site publicado**.
+O caminho da pasta do repositório fica em `Elementais-Changelog/repositorio.txt`. Mudou a pasta de lugar: corrija ali.
 
 - Se aparecer **AINDA NÃO FOI PARA O SITE**, ele diz as linhas com problema (texto em `??` ou citação proibida). Arrume no arquivo indicado e abra o
   `.bat` de novo.
